@@ -8,31 +8,32 @@
 <meta name="description" content="منصة قفزة التعليمية — كورسات، محاضرات مباشرة، فيديوهات مسجلة ومسابقات">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0d14;--bg2:#0f141e;--surface:#141a26;--surface2:#1b2332;--border:#263043;--border2:#33405a;
-  --text:#eef1f7;--muted:#8d98ad;--faint:#5d687e;
-  --primary:#ffb020;--primary-ink:#1b1200;--primary-soft:rgba(255,176,32,.14);
-  --accent:#3dd6c6;--accent-soft:rgba(61,214,198,.14);
-  --danger:#ff5d6c;--danger-soft:rgba(255,93,108,.14);
-  --ok:#35d08a;--ok-soft:rgba(53,208,138,.14);
-  --warn:#ffc857;--info:#7aa7ff;--info-soft:rgba(122,167,255,.14);
-  --radius:14px;--radius-sm:9px;
-  --shadow:0 10px 30px rgba(0,0,0,.35);
-  --font-h:'Cairo',system-ui,sans-serif;--font-b:'IBM Plex Sans Arabic','Cairo',system-ui,sans-serif;
-  --grid-line:rgba(255,255,255,.035);
+  --bg:#150F33;--bg2:#1A1340;--surface:#211A4A;--surface2:#2A2258;--border:#342B66;--border2:#463C80;
+  --text:#EDEAFF;--muted:#ABA5D8;--faint:#8079B5;
+  --primary:#7B4DFF;--primary-ink:#FFFFFF;--primary-soft:rgba(123,77,255,.2);
+  --accent:#1FD1C1;--accent-soft:rgba(31,209,193,.16);
+  --pink:#FF9EC4;
+  --danger:#FF6B8B;--danger-soft:rgba(255,107,139,.15);
+  --ok:#2FE0A0;--ok-soft:rgba(47,224,160,.14);
+  --warn:#FFD166;--info:#8FB2FF;--info-soft:rgba(143,178,255,.15);
+  --radius:18px;--radius-sm:12px;
+  --shadow:0 14px 34px rgba(5,2,20,.45);
+  --font-h:'Baloo Bhaijaan 2','Tajawal',system-ui,sans-serif;--font-b:'Tajawal','Baloo Bhaijaan 2',system-ui,sans-serif;
+  --grid-line:rgba(255,255,255,.03);
 }
 [data-theme="light"]{
-  --bg:#f6f4ef;--bg2:#efece5;--surface:#ffffff;--surface2:#f7f5f0;--border:#e3ddd1;--border2:#d3cbbb;
-  --text:#17130b;--muted:#625a4b;--faint:#9a917f;
-  --primary:#f2a000;--primary-ink:#1b1200;--primary-soft:rgba(242,160,0,.14);
-  --accent:#0f9e90;--accent-soft:rgba(15,158,144,.12);
-  --danger:#d93445;--danger-soft:rgba(217,52,69,.1);
-  --ok:#14945d;--ok-soft:rgba(20,148,93,.1);
-  --info:#2f62d6;--info-soft:rgba(47,98,214,.1);
-  --shadow:0 10px 30px rgba(60,45,20,.1);
-  --grid-line:rgba(0,0,0,.04);
+  --bg:#F5F3FF;--bg2:#EDE9FE;--surface:#FFFFFF;--surface2:#F7F5FF;--border:#E2DDFA;--border2:#CFC7F2;
+  --text:#2A1F5C;--muted:#5E5596;--faint:#8A82BC;
+  --primary:#6A3BF0;--primary-ink:#FFFFFF;--primary-soft:rgba(106,59,240,.12);
+  --accent:#0E9F93;--accent-soft:rgba(14,159,147,.12);
+  --danger:#C2185B;--danger-soft:rgba(194,24,91,.1);
+  --ok:#0F8F62;--ok-soft:rgba(15,143,98,.1);
+  --info:#2F55C8;--info-soft:rgba(47,85,200,.1);
+  --shadow:0 14px 34px rgba(60,40,140,.12);
+  --grid-line:rgba(42,31,92,.04);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -160,7 +161,7 @@ table.table{width:100%;border-collapse:collapse;font-size:.88rem}
 .pub-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .pub-header .inner{display:flex;align-items:center;gap:1rem;height:66px}
 .logo{display:flex;align-items:center;gap:.55rem;font-family:var(--font-h);font-weight:900;font-size:1.3rem;letter-spacing:.5px}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;font-size:1.05rem;transform:skewX(-8deg)}
+.logo-mark{width:38px;height:38px;flex-shrink:0;display:block}.logo-mark svg{width:100%;height:100%;display:block}
 .logo small{font-family:var(--font-b);font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:2px;display:block;line-height:1}
 .nav{display:flex;gap:.2rem;margin-inline-start:1rem}
 .nav a{padding:.4rem .75rem;border-radius:8px;color:var(--muted);font-weight:600;font-size:.9rem}
@@ -296,41 +297,51 @@ pre.code{background:#0b0e15;color:#d6deeb;border:1px solid var(--border);border-
 .intro-scene .st{opacity:0;transform:translateY(40px);animation:stUp .55s cubic-bezier(.2,1.3,.4,1) forwards}
 .intro-scene .st:nth-of-type(2){animation-delay:.12s}.intro-scene .st:nth-of-type(3){animation-delay:.24s}.intro-scene .st:nth-of-type(4){animation-delay:.36s}
 .intro-scene .st-face{fill:var(--surface2);stroke:var(--border2);stroke-width:1.5}
-.intro-scene .st-top{fill:var(--primary)}
+.intro-scene .st-top{fill:var(--accent)}
 .intro-scene .st-txt{font-family:var(--font-h);font-weight:800;font-size:17px;fill:var(--muted);text-anchor:middle}
 .intro-scene .ground{stroke:var(--border2);stroke-width:2;stroke-dasharray:6 8}
 .intro-scene .peak{opacity:0;animation:fadeIn .5s .45s forwards}
-.intro-scene .peak-bar{fill:var(--primary)}
-.intro-scene .peak-flag{fill:var(--accent);transform-origin:152px 74px;animation:flag 1s ease-in-out infinite alternate}
+.intro-scene .peak-bar{fill:var(--accent)}
+.intro-scene .peak-flag{fill:var(--accent);transform-origin:66px 70px;animation:flag 1s ease-in-out infinite alternate}
 @keyframes stUp{to{opacity:1;transform:none}}
 @keyframes fadeIn{to{opacity:1}}
 @keyframes flag{to{transform:skewY(-8deg) scaleX(.9)}}
 #kid{opacity:0;transform:translate(520px,340px);animation:kidIn .25s .6s forwards,kidPath 2.3s .8s cubic-bezier(.45,0,.55,1) forwards}
 @keyframes kidIn{to{opacity:1}}
+#bun{opacity:0;transform:translate(560px,340px);animation:kidIn .25s .9s forwards,bunPath 2.3s 1.25s cubic-bezier(.45,0,.55,1) forwards}
+@keyframes bunPath{
+ 0%{transform:translate(560px,340px)} 9%{transform:translate(500px,256px)} 18%{transform:translate(430px,290px)} 24%{transform:translate(430px,290px)}
+ 32%{transform:translate(381px,202px)} 40%{transform:translate(330px,240px)} 46%{transform:translate(330px,240px)}
+ 54%{transform:translate(281px,152px)} 62%{transform:translate(230px,190px)} 72%{transform:translate(230px,190px)}
+ 85%{transform:translate(196px,18px)} 100%{transform:translate(146px,110px)}}
+.bun-b{transform-box:fill-box;transform-origin:50% 100%;animation:kidSquash 2.3s 1.25s linear forwards}
+.bun-ear{transform-box:fill-box;transform-origin:50% 100%;animation:bunEar .5s 3.6s ease-in-out 6 alternate}
+@keyframes bunEar{to{transform:rotate(-14deg)}}
+
 @keyframes kidPath{
  0%{transform:translate(520px,340px)} 9%{transform:translate(474px,262px)} 18%{transform:translate(420px,290px)} 24%{transform:translate(420px,290px)}
  32%{transform:translate(371px,208px)} 40%{transform:translate(320px,240px)} 46%{transform:translate(320px,240px)}
  54%{transform:translate(271px,158px)} 62%{transform:translate(220px,190px)} 72%{transform:translate(220px,190px)}
- 85%{transform:translate(160px,28px)} 100%{transform:translate(112px,110px)}}
+ 85%{transform:translate(150px,28px)} 100%{transform:translate(96px,110px)}}
 .kid-b{transform-box:fill-box;transform-origin:50% 100%;animation:kidSquash 2.3s .8s linear forwards}
 @keyframes kidSquash{
  0%{transform:scale(1,1)} 3%{transform:scale(.9,1.14)} 15%{transform:scale(1,1)} 19%{transform:scale(1.16,.8)} 23%{transform:scale(1,1)}
  26%{transform:scale(.9,1.14)} 37%{transform:scale(1,1)} 41%{transform:scale(1.16,.8)} 45%{transform:scale(1,1)}
  48%{transform:scale(.9,1.14)} 59%{transform:scale(1,1)} 63%{transform:scale(1.16,.8)} 66%{transform:scale(1,1)}
  69%{transform:scale(1.12,.82)} 72%{transform:scale(1.12,.82)} 75%{transform:scale(.86,1.22)} 86%{transform:scale(1,1)} 97%{transform:scale(1,1)} 100%{transform:scale(1.14,.84)}}
-.kid-arm-r{transform-box:fill-box;transform-origin:0% 0%;animation:wave .35s 3.15s ease-in-out 6 alternate}
+.kid-arm-r{transform-box:fill-box;transform-origin:0% 0%;animation:wave .35s 3.15s ease-in-out 8 alternate}
 @keyframes wave{to{transform:rotate(-70deg)}}
 .kid-eye{transform-box:fill-box;transform-origin:center;animation:blink 3s 1s infinite}
 @keyframes blink{0%,46%,54%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
 .puff circle{fill:var(--muted);opacity:0;transform-box:fill-box;transform-origin:center}
 .puff circle{animation:puff .5s ease-out forwards}
 @keyframes puff{0%{opacity:.5;transform:scale(.3)}100%{opacity:0;transform:scale(1.8) translateY(-6px)}}
-.spark path{fill:var(--primary);opacity:0;transform-box:fill-box;transform-origin:center;animation:spark .7s 3.08s ease-out forwards}
+.spark path{fill:var(--primary);opacity:0;transform-box:fill-box;transform-origin:center;animation:spark .7s 3.55s ease-out forwards}
 @keyframes spark{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1}100%{opacity:0;transform:scale(1.3) rotate(90deg) translate(var(--dx),var(--dy))}}
-.intro-word{display:flex;align-items:center;gap:.8rem;opacity:0;transform:translateY(16px) scale(.9);animation:wordIn .6s 3.05s cubic-bezier(.2,1.4,.4,1) forwards}
-.intro-word .logo-mark{width:56px;height:56px;font-size:1.8rem;border-radius:15px}
+.intro-word{display:flex;align-items:center;gap:.8rem;opacity:0;transform:translateY(16px) scale(.9);animation:wordIn .6s 3.6s cubic-bezier(.2,1.4,.4,1) forwards}
+.intro-word .logo-mark{width:64px;height:64px}
 .intro-word b{font-family:var(--font-h);font-weight:900;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.2}
-.intro-tag{color:var(--muted);font-weight:600;opacity:0;animation:fadeIn .5s 3.4s forwards}
+.intro-tag{color:var(--muted);font-weight:600;opacity:0;animation:fadeIn .5s 3.95s forwards}
 @keyframes wordIn{to{opacity:1;transform:none}}
 .intro-skip{position:absolute;bottom:1.4rem;inset-inline-end:1.4rem;background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:99px;padding:.35rem 1rem;cursor:pointer;font:inherit;font-size:.85rem}
 .intro-skip:hover{color:var(--text);border-color:var(--primary)}
@@ -402,30 +413,108 @@ body.cur-off .cur-ring,body.cur-off .cur-dot{display:none}
 .cur-ring.label span{inset:-22px;background:var(--text);color:var(--bg);border-color:transparent;font-size:.8rem}
 @media(prefers-reduced-motion:reduce){#preloader{display:none}.mq-track,.spin-badge svg{animation:none}}
 @media(max-width:860px){.spin-badge{width:104px;height:104px;bottom:-24px;inset-inline-start:auto;inset-inline-end:12px}.hero h1.split .ln:nth-child(2){padding-inline-start:0}}
+
+/* ===================== Qafza: bunny, auth, welcome, ladder, tour ===================== */
+.bunny{display:block;overflow:visible}
+.bunny .b-ear-l{transform-box:fill-box;transform-origin:50% 100%;animation:bEarL 2.4s ease-in-out infinite}
+.bunny .b-ear-r{transform-box:fill-box;transform-origin:50% 100%;animation:bEarR 2.4s .3s ease-in-out infinite}
+.bunny .b-eye{transform-box:fill-box;transform-origin:center;animation:blink 3.4s 1s infinite}
+.bunny .b-wave{transform-box:fill-box;transform-origin:20% 90%;animation:bWave .7s ease-in-out infinite}
+.bunny .b-cover{display:none}
+.pw .bunny .b-cover{display:inline}.pw .bunny .b-open,.pw .bunny .b-wave{display:none}
+@keyframes bEarL{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes bEarR{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+@keyframes bWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+@keyframes bHop{0%{transform:translateY(0) scale(1,1)}18%{transform:translateY(0) scale(1.14,.84)}52%{transform:translateY(-60px) scale(.9,1.12)}82%{transform:translateY(0) scale(1.1,.88)}100%{transform:none}}
+@keyframes bBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.b-hop{transform-origin:50% 100%;animation:bHop .75s cubic-bezier(.4,0,.3,1)}
+.b-bob{animation:bBob 2.6s ease-in-out infinite}
+.auth-split{min-height:calc(100vh - 66px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth-form{display:flex;flex-direction:column;justify-content:center;gap:1.1rem;padding:3rem clamp(1.2rem,6vw,5rem);max-width:620px;width:100%;box-sizing:border-box;justify-self:center}
+.auth-form h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;margin:0}
+.auth-tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:5px}
+.auth-tabs a{flex:1;text-align:center;padding:.7rem 1rem;border-radius:999px;font-weight:800;color:var(--muted)}
+.auth-tabs a.on{background:var(--primary);color:var(--primary-ink)}
+.auth-form .input{border-radius:16px;padding:.85rem 1rem;font-size:1rem;border-width:2px}
+.auth-art{background:var(--primary);border-radius:44px 0 0 44px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem}
+.auth-art:before,.auth-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.auth-art:before{width:340px;height:340px;top:-90px;inset-inline-end:-80px}.auth-art:after{width:420px;height:420px;bottom:-200px;inset-inline-start:-140px}
+.auth-bubble{position:relative;z-index:1;background:#fff;color:#2A1F5C;border-radius:24px;padding:1rem 1.6rem;font-family:var(--font-h);font-weight:700;font-size:1.45rem;max-width:360px;text-align:center;transition:transform .2s}
+.auth-bubble:after{content:"";position:absolute;bottom:-12px;left:50%;margin-left:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+.auth-art .bunny{position:relative;z-index:1}
+@media(max-width:860px){.auth-split{grid-template-columns:1fr}.auth-art{order:-1;border-radius:0 0 36px 36px;padding:1.4rem}.auth-art .bunny{width:150px;height:auto}.auth-bubble{font-size:1.1rem}}
+#welcome{position:fixed;inset:0;z-index:350;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;overflow:hidden;animation:fade .25s}
+#welcome .w-card{position:relative;z-index:2;background:#fff;color:#2A1F5C;border-radius:28px;padding:1.6rem 2.2rem;text-align:center;max-width:min(560px,90vw);animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+#welcome .w-card h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:0 0 .3rem;font-weight:800}
+#welcome .w-card p{margin:0;color:#4A4285;font-size:1.1rem;line-height:1.7}
+#welcome .bunny{position:relative;z-index:2}
+.fx{position:absolute;pointer-events:none;z-index:1}
+.fx-fall{top:-30px;animation:fxFall linear forwards}.fx-rise{bottom:-50px;animation:fxRise ease-out forwards}.fx-burst{top:42%;left:50%;animation:fxBurst ease-out forwards}
+@keyframes fxFall{to{transform:translateY(110vh) rotate(560deg)}}
+@keyframes fxRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-105vh) scale(1.1);opacity:0}}
+@keyframes fxBurst{0%{transform:translate(0,0) scale(.2);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(200deg);opacity:0}}
+@keyframes wJump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.15,.82)}50%{transform:translateY(-120px) scale(.9,1.12)}80%{transform:translateY(0) scale(1.12,.86)}}
+@keyframes wHug{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.12) rotate(-6deg)}60%{transform:scale(1.08) rotate(6deg)}}
+@keyframes wSpin{0%{transform:rotate(0) scale(.6)}60%{transform:rotate(380deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+.w-jump{transform-origin:50% 100%;animation:wJump 1s cubic-bezier(.4,0,.3,1) 2}.w-hug{animation:wHug 1.1s ease-in-out 2}.w-spin{animation:wSpin 1.2s cubic-bezier(.3,1.4,.5,1)}.w-float{animation:bBob 1.6s ease-in-out infinite}
+.ladder-card{background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:1.4rem 1.6rem;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.4rem;align-items:end}
+@media(max-width:900px){.ladder-card{grid-template-columns:1fr}}
+.ladder{display:flex;align-items:flex-end;gap:8px;min-height:300px;padding-top:120px;position:relative;overflow-x:auto}
+.ladder .rung{flex:1 1 0;min-width:38px;max-width:110px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;position:relative}
+.ladder .bar{width:100%;border-radius:14px 14px 6px 6px;background:var(--surface2);border:1px solid var(--border);display:flex;justify-content:center;padding-top:8px;box-sizing:border-box;font-weight:800;font-size:.95rem;color:var(--muted);transition:background .4s}
+.ladder .bar.done{background:var(--accent);border-color:transparent;color:#0B2B28}
+.ladder .bar.cur{background:var(--primary);border-color:transparent;color:#fff;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(123,77,255,0)}50%{box-shadow:0 0 0 9px rgba(123,77,255,.25)}}
+.ladder .rung .bunny{position:absolute;bottom:calc(var(--bh) + 4px);width:84px;height:auto;max-width:none}
+.ladder .tip{position:absolute;bottom:calc(var(--bh) + 98px);background:#fff;color:#2A1F5C;border-radius:14px;padding:.35rem .7rem;font-weight:800;font-size:.85rem;white-space:nowrap}
+.ladder .flagcol .bar{background:transparent;border:2px dashed var(--border2);color:var(--accent)}
+.badges{display:flex;flex-direction:column;gap:.6rem}
+.badge-row{display:flex;align-items:center;gap:.7rem}
+.badge-row .medal{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--faint);font-size:1.1rem;flex-shrink:0}
+.badge-row.got .medal{background:#FFD166;color:#3B2A00}
+.tour{min-height:calc(100vh - 66px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center;padding:2rem clamp(1rem,6vw,5rem);position:relative;overflow:hidden}
+.tour h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin:0}
+.tour .t-text{display:flex;flex-direction:column;gap:1.1rem;animation:pop .5s cubic-bezier(.2,1.2,.4,1)}
+.tour .t-art{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.tour-dots{display:flex;gap:8px}.tour-dots button{height:12px;border-radius:99px;border:0;padding:0;cursor:pointer;background:var(--border2);width:12px;transition:width .3s}.tour-dots button.on{width:34px;background:var(--accent)}
+@media(max-width:860px){.tour{grid-template-columns:1fr}.tour .t-art{order:-1}}
+@media (prefers-reduced-motion: reduce){.bunny *,.b-hop,.b-bob,.w-jump,.w-hug,.w-spin,.w-float,.ladder .bar.cur,.tour .t-text,#welcome .w-card{animation:none!important}.fx{display:none}}
 </style>
 </head>
 <body>
-<div id="app"><div class="boot"><div class="col center"><div class="logo" style="justify-content:center"><span class="logo-mark">ق</span>قفزة</div><div class="muted small">جارٍ تهيئة المنصة…</div></div></div></div>
+<div id="app"><div class="boot"><div class="col center"><div class="logo" style="justify-content:center"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="30" fill="#7B4DFF"/><path d="M22 74 Q54 18 86 58" stroke="#1FD1C1" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="2 13"/><ellipse cx="44" cy="44" rx="9" ry="22" transform="rotate(-14 44 44)" fill="#F4F1FF"/><ellipse cx="62" cy="44" rx="9" ry="22" transform="rotate(12 62 44)" fill="#F4F1FF"/><ellipse cx="44" cy="46" rx="4" ry="14" transform="rotate(-14 44 46)" fill="#1FD1C1"/><ellipse cx="62" cy="46" rx="4" ry="14" transform="rotate(12 62 46)" fill="#1FD1C1"/><circle cx="53" cy="74" r="17" fill="#F4F1FF"/><circle cx="47" cy="72" r="2.6" fill="#2A1F5C"/><circle cx="59" cy="72" r="2.6" fill="#2A1F5C"/><path d="M49 79 Q53 83 57 79" stroke="#2A1F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>قفزة</div><div class="muted small">جارٍ تهيئة المنصة…</div></div></div></div>
 <div id="preloader" aria-hidden="true"><svg class="intro-scene" viewBox="0 0 600 370" aria-hidden="true">
 <line class="ground" x1="20" y1="340" x2="590" y2="340"/>
 <g class="st"><rect class="st-face" x="360" y="290" width="100" height="50" rx="6"/><rect class="st-top" x="360" y="290" width="100" height="7" rx="3"/><text class="st-txt" x="410" y="324">تعلّم</text></g><g class="st"><rect class="st-face" x="260" y="240" width="100" height="100" rx="6"/><rect class="st-top" x="260" y="240" width="100" height="7" rx="3"/><text class="st-txt" x="310" y="274">طبّق</text></g><g class="st"><rect class="st-face" x="160" y="190" width="100" height="150" rx="6"/><rect class="st-top" x="160" y="190" width="100" height="7" rx="3"/><text class="st-txt" x="210" y="224">انطلق</text></g>
-<g class="peak"><rect class="peak-bar" x="56" y="110" width="112" height="9" rx="4.5"/><path d="M150 110 V62" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path class="peak-flag" d="M152 62 L178 70 L152 80 Z"/></g>
-<g class="puff"><circle cx="406" cy="287" r="5" style="animation-delay:1.214s"/><circle cx="434" cy="287" r="5" style="animation-delay:1.214s"/><circle cx="420" cy="285" r="4" style="animation-delay:1.254s"/></g><g class="puff"><circle cx="306" cy="237" r="5" style="animation-delay:1.72s"/><circle cx="334" cy="237" r="5" style="animation-delay:1.72s"/><circle cx="320" cy="235" r="4" style="animation-delay:1.76s"/></g><g class="puff"><circle cx="206" cy="187" r="5" style="animation-delay:2.226s"/><circle cx="234" cy="187" r="5" style="animation-delay:2.226s"/><circle cx="220" cy="185" r="4" style="animation-delay:2.266s"/></g><g class="puff"><circle cx="98" cy="107" r="5" style="animation-delay:3.1s"/><circle cx="126" cy="107" r="5" style="animation-delay:3.1s"/><circle cx="112" cy="105" r="4" style="animation-delay:3.14s"/></g>
+<g class="peak"><rect class="peak-bar" x="56" y="110" width="112" height="9" rx="4.5"/><path d="M64 110 V62" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path class="peak-flag" d="M66 62 L92 70 L66 80 Z"/></g>
+<g class="puff"><circle cx="406" cy="287" r="5" style="animation-delay:1.214s"/><circle cx="434" cy="287" r="5" style="animation-delay:1.214s"/><circle cx="420" cy="285" r="4" style="animation-delay:1.254s"/></g><g class="puff"><circle cx="306" cy="237" r="5" style="animation-delay:1.72s"/><circle cx="334" cy="237" r="5" style="animation-delay:1.72s"/><circle cx="320" cy="235" r="4" style="animation-delay:1.76s"/></g><g class="puff"><circle cx="206" cy="187" r="5" style="animation-delay:2.226s"/><circle cx="234" cy="187" r="5" style="animation-delay:2.226s"/><circle cx="220" cy="185" r="4" style="animation-delay:2.266s"/></g><g class="puff"><circle cx="82" cy="107" r="5" style="animation-delay:3.1s"/><circle cx="110" cy="107" r="5" style="animation-delay:3.1s"/><circle cx="132" cy="107" r="5" style="animation-delay:3.55s"/><circle cx="160" cy="107" r="5" style="animation-delay:3.55s"/></g>
 <g class="spark"><path d="M104.0 78.0 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:-40px;--dy:-30px"/><path d="M119.6 77.2 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:38px;--dy:-34px"/><path d="M101.6 85.2 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:-52px;--dy:6px"/><path d="M122.0 84.8 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:50px;--dy:4px"/><path d="M112.0 74.4 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:0px;--dy:-48px"/><path d="M107.2 90.0 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:-24px;--dy:30px"/><path d="M117.2 89.6 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:26px;--dy:28px"/></g>
+<g id="bun"><g transform="translate(-48,-106) scale(.48)"><g class="bun-b">
+<g class="bun-ear"><ellipse cx="72" cy="48" rx="17" ry="44" transform="rotate(-12 72 48)" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="5"/><ellipse cx="72" cy="52" rx="8" ry="30" transform="rotate(-12 72 52)" fill="#1FD1C1"/></g>
+<ellipse cx="128" cy="48" rx="17" ry="44" transform="rotate(12 128 48)" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="5"/><ellipse cx="128" cy="52" rx="8" ry="30" transform="rotate(12 128 52)" fill="#1FD1C1"/>
+<ellipse cx="100" cy="180" rx="46" ry="36" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="5"/>
+<circle cx="100" cy="108" r="54" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="5"/>
+<path d="M58 146 Q100 166 142 146 L144 156 Q100 176 56 156 Z" fill="#1FD1C1"/>
+<ellipse class="kid-eye" cx="80" cy="104" rx="8" ry="10" fill="#2A1F5C"/><ellipse class="kid-eye" cx="120" cy="104" rx="8" ry="10" fill="#2A1F5C"/>
+<circle cx="83" cy="100" r="3" fill="#FFFFFF"/><circle cx="123" cy="100" r="3" fill="#FFFFFF"/>
+<ellipse cx="68" cy="124" rx="9" ry="6" fill="#FF9EC4"/><ellipse cx="132" cy="124" rx="9" ry="6" fill="#FF9EC4"/>
+<path d="M90 128 Q100 138 110 128" stroke="#2A1F5C" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="76" cy="212" rx="18" ry="8" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="5"/><ellipse cx="124" cy="212" rx="18" ry="8" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="5"/>
+</g></g></g>
 <g id="kid"><g transform="scale(1.3)"><g class="kid-b">
-<rect x="9" y="-44" width="11" height="22" rx="4" fill="#2bb3a6"/>
+<rect x="9" y="-44" width="11" height="22" rx="4" fill="#1FD1C1"/>
 <rect x="-10" y="-20" width="7" height="20" rx="3.5" fill="#2a3550"/><rect x="3" y="-20" width="7" height="20" rx="3.5" fill="#2a3550"/>
-<rect x="-13" y="-44" width="26" height="28" rx="10" fill="#ffb020"/>
-<path d="M-10 -36 L-21 -27" stroke="#e8960a" stroke-width="6" stroke-linecap="round"/>
-<path class="kid-arm-r" d="M10 -38 L19 -29" stroke="#e8960a" stroke-width="6" stroke-linecap="round"/>
+<rect x="-13" y="-44" width="26" height="28" rx="10" fill="#7B4DFF"/>
+<path d="M-10 -36 L-21 -27" stroke="#5A2FE0" stroke-width="6" stroke-linecap="round"/>
+<path class="kid-arm-r" d="M10 -38 L19 -29" stroke="#5A2FE0" stroke-width="6" stroke-linecap="round"/>
 <circle cx="-1" cy="-58" r="15" fill="#f6c9a0"/><circle cx="-9" cy="-53" r="3" fill="#ff8f7d" opacity=".55"/>
 <ellipse class="kid-eye" cx="-7" cy="-60" rx="2" ry="2.7" fill="#1b2232"/><ellipse class="kid-eye" cx="2" cy="-60" rx="2" ry="2.7" fill="#1b2232"/>
 <path d="M-10 -52 Q-5 -47 0 -52" stroke="#1b2232" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 <polygon points="-21,-70 -1,-79 19,-70 -1,-62" fill="#1b2232"/><rect x="-10" y="-70" width="18" height="6" rx="2" fill="#1b2232"/>
-<path d="M19 -70 L21 -60" stroke="#ffb020" stroke-width="1.8"/><circle cx="21" cy="-59" r="2.4" fill="#ffb020"/>
+<path d="M19 -70 L21 -60" stroke="#1FD1C1" stroke-width="1.8"/><circle cx="21" cy="-59" r="2.4" fill="#1FD1C1"/>
 </g></g></g>
 </svg>
-<div class="intro-word"><span class="logo-mark">ق</span><b>قفزة</b></div><div class="intro-tag">كل درجة تقرّبك من هدفك</div>
+<div class="intro-word"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="30" fill="#7B4DFF"/><path d="M22 74 Q54 18 86 58" stroke="#1FD1C1" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="2 13"/><ellipse cx="44" cy="44" rx="9" ry="22" transform="rotate(-14 44 44)" fill="#F4F1FF"/><ellipse cx="62" cy="44" rx="9" ry="22" transform="rotate(12 62 44)" fill="#F4F1FF"/><ellipse cx="44" cy="46" rx="4" ry="14" transform="rotate(-14 44 46)" fill="#1FD1C1"/><ellipse cx="62" cy="46" rx="4" ry="14" transform="rotate(12 62 46)" fill="#1FD1C1"/><circle cx="53" cy="74" r="17" fill="#F4F1FF"/><circle cx="47" cy="72" r="2.6" fill="#2A1F5C"/><circle cx="59" cy="72" r="2.6" fill="#2A1F5C"/><path d="M49 79 Q53 83 57 79" stroke="#2A1F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><b>قفزة</b></div><div class="intro-tag">قفّوز وأنت… درجة درجة لحد القمة</div>
 <button class="intro-skip" type="button" onclick="window.__skipIntro&&window.__skipIntro()">تخطي</button></div>
 <script>(function(){try{var k='qafza_intro',p=document.getElementById('preloader');if(sessionStorage.getItem(k)){p.classList.add('quick');window.__introQuick=true}else sessionStorage.setItem(k,'1')}catch(e){}})();</script>
 <div id="scroll-progress" aria-hidden="true"></div>
@@ -616,11 +705,12 @@ const STATUS_BADGE = {
 /* Field types: text, email, tel, password, textarea, number, select, rel, multirel, date, time, datetime, bool, image, video, files, images, tags, secret, lines, rating */
 const RESOURCES = {
   students: {
-    label: 'الطلاب', single: 'طالب', icon: '👥', table: 'users', where: { role: 'STUDENT' }, search: ['name', 'email', 'phone'],
+    label: 'الطلاب', single: 'طالب', icon: '👥', table: 'users', where: { role: 'STUDENT' }, search: ['name', 'username', 'email', 'phone'],
     fields: [
       { key: 'avatarFileId', label: 'الصورة', type: 'image', list: true, visibility: 'public' },
       { key: 'name', label: 'الاسم', type: 'text', required: true, min: 2, max: 80, list: true },
-      { key: 'email', label: 'البريد الإلكتروني', type: 'email', required: true, unique: true, list: true },
+      { key: 'username', label: 'اسم المستخدم', type: 'text', required: true, min: 3, max: 24, pattern: '^[A-Za-z0-9_.]{3,24}$', list: true },
+      { key: 'email', label: 'البريد الإلكتروني', type: 'email', unique: true },
       { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$', list: true },
       { key: 'password', label: 'كلمة المرور', type: 'password', min: 8, requiredOnCreate: true, hint: 'اتركها فارغة للإبقاء على الحالية', noList: true },
       { key: 'status', label: 'الحالة', type: 'select', options: 'userStatus', default: 'ACTIVE', list: true, filter: true },
@@ -881,11 +971,11 @@ const Server = (() => {
   const TABLES = ['users', 'sessions', 'packages', 'courses', 'lectures', 'videoGroups', 'videos', 'contests', 'submissions', 'albums', 'photos',
     'reviews', 'paymentMethods', 'payments', 'subscriptions', 'notifications', 'broadcasts', 'files', 'auditLogs',
     'packageCourseAccess', 'packageLectureAccess', 'packageVideoAccess', 'packageContestAccess', 'packageFiles',
-    'lectureStudentAccess', 'lectureFiles', 'videoAttachments', 'contestFiles', 'contestStudentAccess'];
+    'lectureStudentAccess', 'lectureFiles', 'videoAttachments', 'contestFiles', 'contestStudentAccess', 'courseCompletions', 'videoViews'];
   let db = null;
   const rate = new Map();
 
-  const emptyDB = () => { const d = { _meta: { version: 3, createdAt: nowISO() }, settings: defaultSettings(), layout: null }; TABLES.forEach(t => d[t] = []); d.layout = { draft: defaultLayout(), published: defaultLayout(), updatedAt: nowISO(), publishedAt: nowISO() }; return d; };
+  const emptyDB = () => { const d = { _meta: { version: 4, createdAt: nowISO() }, settings: defaultSettings(), layout: null }; TABLES.forEach(t => d[t] = []); d.layout = { draft: defaultLayout(), published: defaultLayout(), updatedAt: nowISO(), publishedAt: nowISO() }; return d; };
   const persist = () => { if (!ls.set(CONFIG.DB_KEY, db)) console.error('Persist failed: storage quota?'); };
   async function tx(fn) { const snap = clone(db); try { const r = await fn(); persist(); return r; } catch (e) { db = snap; throw e; } }
   const T = (name) => db[name];
@@ -915,12 +1005,12 @@ const Server = (() => {
       nav: [{ key: 'home', label: 'الرئيسية', href: '#/', visible: true }, { key: 'programs', label: 'البرامج', href: '#/s/programs', visible: true },
       { key: 'packages', label: 'الباقات', href: '#/packages', visible: true }, { key: 'lectures', label: 'المحاضرات', href: '#/s/lectures', visible: true },
       { key: 'gallery', label: 'المعرض', href: '#/gallery', visible: true }, { key: 'reviews', label: 'الآراء', href: '#/reviews', visible: true },
-      { key: 'contests', label: 'المسابقات', href: '#/s/contests', visible: true }, { key: 'faq', label: 'الأسئلة', href: '#/s/faq', visible: false }],
+      { key: 'contests', label: 'المسابقات', href: '#/s/contests', visible: true }, { key: 'tour', label: 'جولة مع قفّوز', href: '#/tour', visible: true }, { key: 'faq', label: 'الأسئلة', href: '#/s/faq', visible: false }],
     };
   }
 
   /* ----------------------------- Helpers ----------------------------- */
-  const publicUser = (u) => u && ({ id: u.id, name: u.name, email: u.email, phone: u.phone, role: u.role, status: u.status, avatarFileId: u.avatarFileId, createdAt: u.createdAt, devProfile: IS_DEV ? u.devProfile : undefined });
+  const publicUser = (u) => u && ({ id: u.id, name: u.name, username: u.username, email: u.email, phone: u.phone, role: u.role, status: u.status, avatarFileId: u.avatarFileId, createdAt: u.createdAt, devProfile: IS_DEV ? u.devProfile : undefined });
   function audit(ctx, action, entity, entityId, before = null, after = null) {
     const strip = (o) => { if (!o) return o; const c = { ...o }; delete c.passwordHash; delete c.salt; delete c.secrets; return c; };
     db.auditLogs.unshift({ id: uid('al_'), actorId: ctx?.user?.id || null, actorName: ctx?.user?.name || ctx?.actor || 'SYSTEM', action, entity, entityId, before: strip(before), after: strip(after), at: nowISO() });
@@ -1156,18 +1246,24 @@ const Server = (() => {
   }
 
   /* ============================ AUTH ROUTES ============================ */
-  const REG_FIELDS = [{ key: 'name', label: 'الاسم', type: 'text', required: true, min: 2, max: 80 }, { key: 'email', label: 'البريد', type: 'email', required: true },
-  { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'password', label: 'كلمة المرور', type: 'password', required: true, min: 8, max: 128 }];
+  const REG_FIELDS = [{ key: 'name', label: 'الاسم', type: 'text', required: true, min: 2, max: 80 }, { key: 'username', label: 'اسم المستخدم', type: 'text', required: true, min: 3, max: 24, pattern: '^[A-Za-z0-9_.]{3,24}$' },
+  { key: 'email', label: 'البريد', type: 'email' }, { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'password', label: 'كلمة المرور', type: 'password', required: true, min: 8, max: 128 }];
+  const normU = (x) => String(x || '').trim().toLowerCase();
+  function checkUnique(data, selfId = null) {
+    if (db.users.some(x => x.id !== selfId && normU(x.username) === normU(data.username))) throw new HttpError(409, 'USERNAME_TAKEN', 'اسم المستخدم محجوز، اختر اسمًا آخر', { username: 'محجوز' });
+    if (data.email && db.users.some(x => x.id !== selfId && x.email === data.email)) throw new HttpError(409, 'EMAIL_TAKEN', 'البريد الإلكتروني مسجل بالفعل', { email: 'مسجل بالفعل' });
+  }
   route('POST', '/api/auth/register', rateMw('register', 5, 60e3), body(REG_FIELDS, { isCreate: true }), async (ctx) => {
-    if (db.users.some(x => x.email === ctx.data.email)) throw new HttpError(409, 'EMAIL_TAKEN', 'البريد الإلكتروني مسجل بالفعل', { email: 'مسجل بالفعل' });
+    checkUnique(ctx.data);
     const { hash, salt } = await Crypto.hashPassword(ctx.data.password);
-    const user = await tx(async () => { const u = { id: uid('us_'), name: ctx.data.name, email: ctx.data.email, phone: ctx.data.phone || '', role: 'STUDENT', status: 'ACTIVE', passwordHash: hash, salt, avatarFileId: null, createdAt: nowISO(), updatedAt: nowISO() }; db.users.push(u); audit({ user: u }, 'REGISTER', 'users', u.id); return u; });
+    const user = await tx(async () => { const u = { id: uid('us_'), name: ctx.data.name, username: normU(ctx.data.username), email: ctx.data.email || '', phone: ctx.data.phone || '', role: 'STUDENT', status: 'ACTIVE', passwordHash: hash, salt, avatarFileId: null, createdAt: nowISO(), updatedAt: nowISO() }; db.users.push(u); audit({ user: u }, 'REGISTER', 'users', u.id); return u; });
     createSession(user); return { __status: 201, data: publicUser(user) };
   });
-  route('POST', '/api/auth/login', rateMw('login', 6, 60e3), body([{ key: 'email', label: 'البريد', type: 'email', required: true }, { key: 'password', label: 'كلمة المرور', type: 'password', required: true }]), async (ctx) => {
-    const u = db.users.find(x => x.email === ctx.data.email);
+  route('POST', '/api/auth/login', rateMw('login', 6, 60e3), body([{ key: 'identifier', label: 'اسم المستخدم', type: 'text', required: true, max: 120 }, { key: 'password', label: 'كلمة المرور', type: 'password', required: true }]), async (ctx) => {
+    const idf = normU(ctx.data.identifier);
+    const u = db.users.find(x => normU(x.username) === idf || (x.email && x.email === idf));
     const { hash } = await Crypto.hashPassword(ctx.data.password, u?.salt || '00000000000000000000000000000000');
-    if (!u || !Crypto.safeEqual(hash, u.passwordHash)) throw new HttpError(401, 'BAD_CREDENTIALS', 'البريد أو كلمة المرور غير صحيحة');
+    if (!u || !Crypto.safeEqual(hash, u.passwordHash)) throw new HttpError(401, 'BAD_CREDENTIALS', 'اسم المستخدم أو كلمة المرور غير صحيحة');
     if (u.status === 'SUSPENDED') throw new HttpError(403, 'SUSPENDED', 'هذا الحساب موقوف، تواصل مع الإدارة');
     createSession(u); audit({ user: u }, 'LOGIN', 'users', u.id); persist(); return publicUser(u);
   });
@@ -1176,8 +1272,9 @@ const Server = (() => {
   route('GET', '/api/setup/status', () => ({ needsSetup: !db.users.some(u => u.role === 'ADMIN'), env: CONFIG.ENV }));
   route('POST', '/api/setup/admin', body(REG_FIELDS, { isCreate: true }), async (ctx) => {
     if (db.users.some(u => u.role === 'ADMIN')) throw new HttpError(409, 'ALREADY_SETUP', 'تم إعداد المنصة مسبقًا');
+    checkUnique(ctx.data);
     const { hash, salt } = await Crypto.hashPassword(ctx.data.password);
-    const u = await tx(async () => { const u = { id: uid('us_'), name: ctx.data.name, email: ctx.data.email, phone: ctx.data.phone || '', role: 'ADMIN', status: 'ACTIVE', passwordHash: hash, salt, createdAt: nowISO(), updatedAt: nowISO() }; db.users.push(u); audit({ user: u }, 'SETUP_ADMIN', 'users', u.id); return u; });
+    const u = await tx(async () => { const u = { id: uid('us_'), name: ctx.data.name, username: normU(ctx.data.username), email: ctx.data.email || '', phone: ctx.data.phone || '', role: 'ADMIN', status: 'ACTIVE', passwordHash: hash, salt, createdAt: nowISO(), updatedAt: nowISO() }; db.users.push(u); audit({ user: u }, 'SETUP_ADMIN', 'users', u.id); return u; });
     createSession(u); return publicUser(u);
   });
   route('PATCH', '/api/me/profile', authMw, body([{ key: 'name', label: 'الاسم', type: 'text', min: 2, max: 80 }, { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'avatarFileId', label: 'الصورة', type: 'text' }], { partial: true }), (ctx) => tx(() => {
@@ -1265,7 +1362,38 @@ const Server = (() => {
       pendingPayments: db.payments.filter(p => p.userId === u.id && p.status === 'PENDING').length,
     };
   });
-  route('GET', '/api/me/courses', authMw, (ctx) => db.courses.filter(c => c.status === 'PUBLISHED').sort((a, b) => a.order - b.order).map(c => ({ ...pubCourse(c), locked: !Access.course(ctx.user, c.id) })));
+
+  /* ------------------------- Course progress ------------------------- */
+  const courseVideos = (cid) => db.videos.filter(v => v.courseId === cid && v.status === 'PUBLISHED').map(v => v.id);
+  const isDone = (uid_, cid) => db.courseCompletions.some(c => c.userId === uid_ && c.courseId === cid);
+  function autoComplete(u, cid) {
+    const vids = courseVideos(cid); if (!vids.length || isDone(u.id, cid)) return false;
+    const seen = new Set(db.videoViews.filter(v => v.userId === u.id).map(v => v.videoId));
+    if (vids.every(id => seen.has(id))) { db.courseCompletions.push({ userId: u.id, courseId: cid, at: nowISO(), auto: true }); return true; }
+    return false;
+  }
+  function packageLadders(u) {
+    return Access.activeSubs(u.id).map(s => {
+      const pkg = find('packages', s.packageId); if (!pkg) return null;
+      const courses = joinIds('packageCourseAccess', 'packageId', pkg.id, 'courseId').map(id => find('courses', id)).filter(c => c && c.status === 'PUBLISHED').sort((a, b) => a.order - b.order);
+      const seen = new Set(db.videoViews.filter(v => v.userId === u.id).map(v => v.videoId));
+      const items = courses.map(c => { const vids = courseVideos(c.id); return { id: c.id, title: c.title, done: isDone(u.id, c.id), videos: vids.length, seen: vids.filter(id => seen.has(id)).length }; });
+      return { packageId: pkg.id, packageName: pkg.name, endAt: s.endAt, total: items.length, completed: items.filter(i => i.done).length, courses: items };
+    }).filter(Boolean);
+  }
+  route('GET', '/api/me/progress', authMw, (ctx) => packageLadders(ctx.user));
+  route('POST', '/api/me/courses/:id/complete', studentMw, (ctx) => {
+    const c = must('courses', ctx.params.id, 'الكورس');
+    if (!Access.course(ctx.user, c.id)) throw new HttpError(403, 'SUBSCRIPTION_REQUIRED', 'هذا الكورس غير متاح في اشتراكك');
+    return tx(() => {
+      const done = ctx.body?.done !== false;
+      db.courseCompletions = db.courseCompletions.filter(x => !(x.userId === ctx.user.id && x.courseId === c.id));
+      if (done) db.courseCompletions.push({ userId: ctx.user.id, courseId: c.id, at: nowISO() });
+      audit(ctx, done ? 'COURSE_COMPLETE' : 'COURSE_UNCOMPLETE', 'courses', c.id);
+      return { done, ladders: packageLadders(ctx.user) };
+    });
+  });
+  route('GET', '/api/me/courses', authMw, (ctx) => db.courses.filter(c => c.status === 'PUBLISHED').sort((a, b) => a.order - b.order).map(c => { const vids = courseVideos(c.id); const seen = new Set(db.videoViews.filter(v => v.userId === ctx.user.id).map(v => v.videoId)); return { ...pubCourse(c), locked: !Access.course(ctx.user, c.id), done: isDone(ctx.user.id, c.id), seenVideos: vids.filter(id => seen.has(id)).length }; }));
   route('GET', '/api/me/lectures', authMw, (ctx) => db.lectures.slice().sort((a, b) => a.startAt.localeCompare(b.startAt)).map(l => {
     const allowed = Access.lecture(ctx.user, l); const st = lectureState(l); const soon = new Date(l.startAt) - Date.now() < 15 * 60e3;
     return { ...pubLecture(l), locked: !allowed, canJoin: allowed && (st === 'LIVE' || ((st === 'UPCOMING' || st === 'POSTPONED') && soon)), files: allowed ? joinIds('lectureFiles', 'lectureId', l.id, 'fileId').length : 0 };
@@ -1292,7 +1420,9 @@ const Server = (() => {
     if (v.status !== 'PUBLISHED' && !Access.isAdmin(ctx.user)) throw new HttpError(404, 'NOT_FOUND', 'الفيديو غير متاح');
     if (!Access.video(ctx.user, v)) throw new HttpError(403, 'SUBSCRIPTION_REQUIRED', 'هذا الفيديو غير متاح في اشتراكك الحالي', { packages: joinIds('packageVideoAccess', 'videoId', v.id, 'packageId').map(id => find('packages', id)?.name).filter(Boolean) });
     const files = (ids) => Promise.all(ids.map(id => fileInfo(id, ctx.user))).then(a => a.filter(Boolean));
-    return {
+    let justCompleted = false;
+    if (ctx.user.role === 'STUDENT') { if (!db.videoViews.some(x => x.userId === ctx.user.id && x.videoId === v.id)) db.videoViews.push({ userId: ctx.user.id, videoId: v.id, at: nowISO() }); justCompleted = autoComplete(ctx.user, v.courseId); persist(); }
+    return { justCompleted,
       ...pubVideo(v), stream: v.videoFileId ? await fileInfo(v.videoFileId, ctx.user) : null, externalUrl: v.externalUrl || null,
       attachments: await files(joinIds('videoAttachments', 'videoId', v.id, 'fileId', { kind: 'ATTACHMENT' })),
       images: await files(joinIds('videoAttachments', 'videoId', v.id, 'fileId', { kind: 'IMAGE' })),
@@ -1431,6 +1561,7 @@ const Server = (() => {
       async beforeSave(ctx, row, data, isCreate) {
         row.role = 'STUDENT';
         if (data.email && db.users.some(u => u.email === data.email && u.id !== row.id)) throw new HttpError(409, 'EMAIL_TAKEN', 'البريد مستخدم', { email: 'البريد مسجل لحساب آخر' });
+        if (data.username) { row.username = normU(data.username); if (db.users.some(u => u.id !== row.id && normU(u.username) === row.username)) throw new HttpError(409, 'USERNAME_TAKEN', 'اسم المستخدم محجوز', { username: 'محجوز' }); }
         if (data.password) { const { hash, salt } = await Crypto.hashPassword(data.password); row.passwordHash = hash; row.salt = salt; }
         delete row.password;
       },
@@ -1727,7 +1858,7 @@ const Server = (() => {
   }
   async function seed() {
     const sctx = { actor: 'SEED' };
-    const mkUser = async (name, email, password, role, devProfile, phone = '') => { const { hash, salt } = await Crypto.hashPassword(password); const u = { id: uid('us_'), name, email, phone, role, status: 'ACTIVE', passwordHash: hash, salt, devProfile, avatarFileId: null, createdAt: new Date(Date.now() - Math.random() * 90 * 864e5).toISOString(), updatedAt: nowISO() }; db.users.push(u); return u; };
+    const mkUser = async (name, email, password, role, devProfile, phone = '') => { const { hash, salt } = await Crypto.hashPassword(password); const u = { id: uid('us_'), name, username: email.split('@')[0], email, phone, role, status: 'ACTIVE', passwordHash: hash, salt, devProfile, avatarFileId: null, createdAt: new Date(Date.now() - Math.random() * 90 * 864e5).toISOString(), updatedAt: nowISO() }; db.users.push(u); return u; };
     const admin = await mkUser('م. أحمد سامي', 'admin@qafza.local', 'Admin@12345', 'ADMIN', 'ADMIN');
     const sBasic = await mkUser('سارة محمود', 'basic@qafza.local', 'Student@123', 'STUDENT', 'BASIC', '01011112222');
     const sPro = await mkUser('محمد علي حسن', 'pro@qafza.local', 'Student@123', 'STUDENT', 'PRO', '01022223333');
@@ -1735,10 +1866,10 @@ const Server = (() => {
     const sExp = await mkUser('عمر فتحي', 'expired@qafza.local', 'Student@123', 'STUDENT', 'EXPIRED', '01044445555');
     const sNew = await mkUser('نور الهدى إبراهيم', 'new@qafza.local', 'Student@123', 'STUDENT', 'NOSUB', '01055556666');
     const extra = []; for (const [n, e] of [['كريم مصطفى', 'karim@qafza.local'], ['هالة عبد الرحمن', 'hala@qafza.local'], ['يوسف شريف', 'youssef@qafza.local']]) extra.push(await mkUser(n, e, 'Student@123', 'STUDENT', null));
-    db.settings.coachImageFileId = await seedFile('coach.svg', svgCover('م. أحمد سامي', 30, 45, '👨‍🏫'));
-    db.settings.heroImageFileId = await seedFile('hero.svg', svgCover('قفزة', 220, 38, '📈'));
+    db.settings.coachImageFileId = await seedFile('coach.svg', svgCover('م. أحمد سامي', 262, 174, '👨‍🏫'));
+    db.settings.heroImageFileId = await seedFile('hero.svg', svgCover('قفزة', 258, 175, '📈'));
 
-    const cdefs = [['أساسيات تحليل البيانات', 'مبتدئ', 210, 190, '📊', 'ابدأ من الصفر: فهم البيانات، تنظيفها، وطرح الأسئلة الصحيحة.'], ['Excel الاحترافي', 'متوسط', 140, 120, '📗', 'Pivot Tables، Power Query، والدوال المتقدمة لبناء تقارير احترافية.'], ['Power BI للوحات المعلومات', 'متوسط', 45, 30, '📈', 'بناء Dashboards تفاعلية ونماذج بيانات و DAX.'], ['Python لتحليل البيانات', 'متقدم', 260, 300, '🐍', 'Pandas وNumPy وMatplotlib لتحليل بيانات حقيقية.']];
+    const cdefs = [['أساسيات تحليل البيانات', 'مبتدئ', 210, 190, '📊', 'ابدأ من الصفر: فهم البيانات، تنظيفها، وطرح الأسئلة الصحيحة.'], ['Excel الاحترافي', 'متوسط', 140, 120, '📗', 'Pivot Tables، Power Query، والدوال المتقدمة لبناء تقارير احترافية.'], ['Power BI للوحات المعلومات', 'متوسط', 172, 250, '📈', 'بناء Dashboards تفاعلية ونماذج بيانات و DAX.'], ['Python لتحليل البيانات', 'متقدم', 260, 300, '🐍', 'Pandas وNumPy وMatplotlib لتحليل بيانات حقيقية.']];
     const courses = []; let i = 0;
     for (const [t, lv, h1, h2, g, d] of cdefs) { const c = { id: uid('co_'), title: t, level: lv, description: d, imageFileId: await seedFile(t, svgCover(t, h1, h2, g)), status: 'PUBLISHED', order: i++, createdAt: nowISO(), updatedAt: nowISO() }; db.courses.push(c); courses.push(c); }
     const pk = (name, price, featured, features, courseIdx, order, extraP = {}) => { const p = { id: uid('pa_'), name, description: '', price, durationType: 'MONTHS', durationValue: 3, activation: 'ON_PAYMENT', startDate: null, endDate: null, renewable: true, upgradable: true, featured, features, status: 'PUBLISHED', order, createdAt: nowISO(), updatedAt: nowISO(), ...extraP }; db.packages.push(p); courseIdx.forEach(ci => db.packageCourseAccess.push({ packageId: p.id, courseId: courses[ci].id })); return p; };
@@ -1767,7 +1898,7 @@ const Server = (() => {
     const vdefs = [[0, 0, 'ما هو تحليل البيانات؟', 14], [0, 0, 'أنواع البيانات والمتغيرات', 22], [0, 1, 'تنظيف البيانات خطوة بخطوة', 35], [1, 0, 'Power Query: دمج الملفات', 28], [2, 0, 'العلاقات وStar Schema', 40], [3, 0, 'DataFrames والفلترة', 33]];
     let vo = 0; for (const [ci, gi, t, dur] of vdefs) { const v = { id: uid('vi_'), title: t, courseId: courses[ci].id, groupId: groups[ci][gi].id, lectureId: null, description: `درس مسجل من كورس ${courses[ci].title}.`, duration: dur, status: 'PUBLISHED', order: vo++, coverFileId: await seedFile(t, svgCover(t, 200 + vo * 25, 260 + vo * 20, '▶')), videoFileId: null, externalUrl: null, createdAt: nowISO(), updatedAt: nowISO() }; db.videos.push(v); pkgsFor(ci).forEach(p => db.packageVideoAccess.push({ packageId: p.id, videoId: v.id })); }
 
-    const mkContest = async (title, type, startTs, endTs, status, pkgs, extraC = {}) => { const c = { id: uid('ct_'), title, type, description: 'نافس زملاءك وأظهر مهاراتك.', terms: 'مشاركة واحدة لكل طالب. يمنع النسخ.', prizes: 'المركز الأول: اشتراك Premium مجاني 6 أشهر\nالثاني والثالث: جلسة إرشاد', startAt: new Date(startTs).toISOString(), endAt: new Date(endTs).toISOString(), scoring: 'MANUAL', maxScore: 100, status, requireActive: true, eligibleCourseId: null, questions: [], imageFileId: await seedFile(title, svgCover(title, 330, 20, '🏆')), createdAt: nowISO(), updatedAt: nowISO(), ...extraC }; db.contests.push(c); pkgs.forEach(p => db.packageContestAccess.push({ packageId: p.id, contestId: c.id })); return c; };
+    const mkContest = async (title, type, startTs, endTs, status, pkgs, extraC = {}) => { const c = { id: uid('ct_'), title, type, description: 'نافس زملاءك وأظهر مهاراتك.', terms: 'مشاركة واحدة لكل طالب. يمنع النسخ.', prizes: 'المركز الأول: اشتراك Premium مجاني 6 أشهر\nالثاني والثالث: جلسة إرشاد', startAt: new Date(startTs).toISOString(), endAt: new Date(endTs).toISOString(), scoring: 'MANUAL', maxScore: 100, status, requireActive: true, eligibleCourseId: null, questions: [], imageFileId: await seedFile(title, svgCover(title, 265, 320, '🏆')), createdAt: nowISO(), updatedAt: nowISO(), ...extraC }; db.contests.push(c); pkgs.forEach(p => db.packageContestAccess.push({ packageId: p.id, contestId: c.id })); return c; };
     await mkContest('تحدي الأسئلة السريعة', 'QUESTIONS', now - day, now + 6 * day, 'OPEN', [pPrem], { questions: ['ما الفرق بين المتوسط والوسيط؟ ومتى تستخدم كلًا منهما؟', 'اذكر ثلاث خطوات أساسية في تنظيف البيانات.', 'ما هو Pivot Table وما فائدته؟'] });
     await mkContest('مشروع Dashboard للمبيعات', 'PRACTICAL_PROJECT', now - 2 * day, now + 12 * day, 'OPEN', []);
     const cDone = await mkContest('مسابقة تحليل ملف رمضان', 'FILE_UPLOAD', now - 40 * day, now - 20 * day, 'RESULTS', [pPro, pPrem], { resultsAt: new Date(now - 15 * day).toISOString() });
@@ -1776,7 +1907,7 @@ const Server = (() => {
     const albumsDef = [['ورش العمل الحضورية', 'لقطات من الورش', 20, ['ورشة القاهرة', 'ورشة الإسكندرية', 'تطبيق عملي', 'فريق العمل']], ['حفل التخرج 2026', 'تكريم الدفعة الأولى', 280, ['تسليم الشهادات', 'صورة جماعية', 'كلمة المدرب']]];
     let ao = 0; for (const [t, d, h, photos] of albumsDef) { const a = { id: uid('al_'), title: t, description: d, visible: true, order: ao++, coverFileId: null, createdAt: nowISO() }; db.albums.push(a); let po = 0; for (const pt of photos) { db.photos.push({ id: uid('ph_'), albumId: a.id, fileId: await seedFile(pt, svgCover(pt, h + po * 18, h + 40 + po * 12, '📷')), title: pt, description: t, order: po++, createdAt: nowISO() }); } }
     const ach = { id: uid('al_'), title: 'إنجازات الطلاب', description: 'الفائزون في مسابقات قفزة', visible: true, order: 99, system: 'ACHIEVEMENTS', createdAt: nowISO() }; db.albums.push(ach);
-    for (const [pt, h] of [['ياسمين — المركز الأول', 45], ['محمد — المركز الثاني', 190]]) db.photos.push({ id: uid('ph_'), albumId: ach.id, fileId: await seedFile(pt, svgCover(pt, h, h + 30, '🥇')), title: pt, description: cDone.title, contestId: cDone.id, order: 0, createdAt: nowISO() });
+    for (const [pt, h] of [['ياسمين — المركز الأول', 45], ['محمد — المركز الثاني', 190]]) db.photos.push({ id: uid('ph_'), albumId: ach.id, fileId: await seedFile(pt, svgCover(pt, 262, 175, '🥇')), title: pt, description: cDone.title, contestId: cDone.id, order: 0, createdAt: nowISO() });
 
     [[sPro, 5, 'أفضل استثمار عملته في نفسي، المحاضرات المباشرة فرقت معايا جدًا وقدرت أشتغل محلل بيانات.', true], [sPrem, 5, 'شرح منظم وبسيط ومتابعة مستمرة، والمسابقات بتخليك تطبق بجد.', true], [sBasic, 4, 'بداية ممتازة لأي حد بيبدأ من الصفر، مستنية الكورسات المتقدمة.', true], [extra[1], 5, 'الـ Dashboard اللي عملته في الكورس عرضته في الإنترفيو واتقبلت!', true], [extra[2], 3, 'محتوى جيد لكن أتمنى محاضرات أكثر في المساء.', false]]
       .forEach(([u, r, c, ok], idx) => db.reviews.push({ id: uid('rv_'), userId: u.id, displayName: '', rating: r, comment: c, photoFileId: null, status: ok ? 'APPROVED' : 'PENDING', featured: ok && idx < 3, order: idx, createdAt: new Date(now - (10 - idx) * day).toISOString(), updatedAt: nowISO() }));
@@ -1799,6 +1930,7 @@ const Server = (() => {
     mkSub(extra[1], pPrem, 140, 6, mkPay(extra[1], pPrem, mInsta, 140, 'APPROVED'));
     mkPay(extra[2], pBasic, mInsta, 160, 'APPROVED'); mkPay(extra[0], pBasic, mVoda, 100, 'APPROVED');
     mkPay(sNew, pPro, mInsta, 0.2, 'PENDING'); mkPay(extra[2], pPrem, mVoda, 0.6, 'PENDING'); mkPay(sExp, pPro, mVoda, 3, 'REJECTED', { rejectReason: 'صورة الإثبات غير واضحة' });
+    [[sPro, [0, 1]], [sPrem, [0, 1, 2]], [sBasic, []]].forEach(([u, idxs]) => idxs.forEach(i => db.courseCompletions.push({ userId: u.id, courseId: courses[i].id, at: nowISO() })));
     db.subscriptions.filter(s => s.status === 'EXPIRED').forEach(s => notify([s.userId], { title: 'انتهى اشتراكك', body: 'انتهت صلاحية اشتراكك. جدّد الآن لاستعادة الوصول.', link: '#/me', type: 'WARNING' }));
     notify(db.users.filter(u => u.role === 'STUDENT').map(u => u.id), { title: 'مرحبًا بك في قفزة 👋', body: 'تابع جدول المحاضرات القادمة وفعّل إشعاراتك.', link: '#/me/lectures' });
     audit(sctx, 'SEED', 'system', null, null, { env: CONFIG.ENV });
@@ -1806,7 +1938,7 @@ const Server = (() => {
 
   async function init() {
     db = ls.get(CONFIG.DB_KEY);
-    if (!db || !db._meta || db._meta.version !== 3) { db = emptyDB(); if (IS_DEV) await seed(); persist(); }
+    if (!db || !db._meta || db._meta.version !== 4) { db = emptyDB(); if (IS_DEV) await seed(); persist(); }
     TABLES.forEach(t => { if (!Array.isArray(db[t])) db[t] = []; });
   }
   return { init, handle, storage };
@@ -1985,7 +2117,8 @@ function devBar() {
   const opts = [['GUEST', 'زائر (GUEST)'], ['NOSUB', 'طالب بدون اشتراك'], ['BASIC', 'طالب BASIC'], ['PRO', 'طالب PRO'], ['PREMIUM', 'طالب PREMIUM'], ['EXPIRED', 'اشتراك منتهي EXPIRED'], ['ADMIN', 'المدير ADMIN']];
   return `<div class="dev-bar"><div class="container row between wrap"><span>🧪 وضع التطوير — لا يظهر هذا الشريط في الإنتاج (<span class="mono">?env=production</span>)</span><span class="row"><label for="dev-sim">محاكي الحساب:</label><select id="dev-sim" data-change="impersonate">${cur === 'CUSTOM' ? '<option>حساب مخصص</option>' : ''}${opts.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn btn-sm btn-ghost" style="color:inherit" data-action="dev-reset">↺ إعادة ضبط</button></span></div></div>`;
 }
-function logoHtml(name) { const n = (name || 'QAFZA | قفزة').split('|'); return `<a href="#/" class="logo" aria-label="الرئيسية"><span class="logo-mark">ق</span><span class="logo-text">${esc((n[1] || n[0]).trim())}<small>${esc((n[1] ? n[0] : 'QAFZA').trim())}</small></span></a>`; }
+const LOGO_MARK = `<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="30" fill="#7B4DFF"/><path d="M22 74 Q54 18 86 58" stroke="#1FD1C1" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="2 13"/><ellipse cx="44" cy="44" rx="9" ry="22" transform="rotate(-14 44 44)" fill="#F4F1FF"/><ellipse cx="62" cy="44" rx="9" ry="22" transform="rotate(12 62 44)" fill="#F4F1FF"/><ellipse cx="44" cy="46" rx="4" ry="14" transform="rotate(-14 44 46)" fill="#1FD1C1"/><ellipse cx="62" cy="46" rx="4" ry="14" transform="rotate(12 62 46)" fill="#1FD1C1"/><circle cx="53" cy="74" r="17" fill="#F4F1FF"/><circle cx="47" cy="72" r="2.6" fill="#2A1F5C"/><circle cx="59" cy="72" r="2.6" fill="#2A1F5C"/><path d="M49 79 Q53 83 57 79" stroke="#2A1F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>`;
+function logoHtml(name) { const n = (name || 'QAFZA | قفزة').split('|'); return `<a href="#/" class="logo" aria-label="الرئيسية">${LOGO_MARK}<span class="logo-text">${esc((n[1] || n[0]).trim())}<small>${esc((n[1] ? n[0] : 'QAFZA').trim())}</small></span></a>`; }
 function publicHeader(home, path) {
   const nav = (home?.layout?.nav || []).filter(n => n.visible);
   const u = State.user; const unread = State.summary?.unread || 0;
@@ -2068,7 +2201,7 @@ page('/login', async (p, q) => { if (State.user) { go(State.user.role === 'ADMIN
   <p class="small center mt2">ليس لديك حساب؟ <a href="#/register" style="color:var(--primary)">أنشئ حسابًا</a></p>
   ${IS_DEV ? `<div class="banner warn mt2 small"><div>بيانات التطوير: <span class="mono">admin@qafza.local / Admin@12345</span><br>طلاب: <span class="mono">pro@qafza.local / Student@123</span></div></div>` : ''}</div></div>`; }, { noFooter: true });
 Forms.login = async (f) => { const d = formObj(f); const v = validate([{ key: 'email', label: 'البريد', type: 'email', required: true }, { key: 'password', label: 'كلمة المرور', type: 'text', required: true }], d); if (!v.ok) { showFormErrors(f, v.errors); return; } await POST('/api/auth/login', d); clearMediaCache(); await refreshAuth(); toast(`أهلًا ${State.user.name}`); go(f.dataset.next || (State.user.role === 'ADMIN' ? '#/admin' : '#/me')); };
-const REGISTER_FIELDS = [{ key: 'name', label: 'الاسم', type: 'text', required: true, min: 2, max: 80 }, { key: 'email', label: 'البريد', type: 'email', required: true }, { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'password', label: 'كلمة المرور', type: 'password', required: true, min: 8 }];
+const REGISTER_FIELDS = [{ key: 'name', label: 'الاسم', type: 'text', required: true, min: 2, max: 80 }, { key: 'username', label: 'اسم المستخدم', type: 'text', required: true, min: 3, max: 24, pattern: '^[A-Za-z0-9_.]{3,24}$' }, { key: 'email', label: 'البريد', type: 'email' }, { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'password', label: 'كلمة المرور', type: 'password', required: true, min: 8 }];
 const regForm = (form, btn) => `<form data-form="${form}" novalidate>${REGISTER_FIELDS.map(f => `<div class="field" data-field="${f.key}"><label>${f.label}${f.required ? ' <span class="req">*</span>' : ''}</label><input class="input" name="${f.key}" type="${f.type === 'text' ? 'text' : f.type}" ${f.key === 'password' ? 'autocomplete="new-password"' : ''}></div>`).join('')}<button class="btn btn-primary btn-lg" style="width:100%" type="submit">${btn}</button></form>`;
 page('/register', async () => State.user ? (go('#/me'), '') : `<div class="auth-wrap"><div class="card auth-card reveal"><h2>إنشاء حساب</h2><p class="muted small">ابدأ رحلتك مع قفزة</p>${regForm('register', 'إنشاء الحساب')}<p class="small center mt2">لديك حساب؟ <a href="#/login" style="color:var(--primary)">سجّل الدخول</a></p></div></div>`, { noFooter: true });
 Forms.register = async (f) => { const d = formObj(f); const v = validate(REGISTER_FIELDS, d, { isCreate: true }); if (!v.ok) { showFormErrors(f, v.errors); return; } await POST('/api/auth/register', d); await refreshAuth(); toast('تم إنشاء حسابك بنجاح'); go('#/packages'); };
@@ -2163,6 +2296,7 @@ page('/me/videos', async (p, q) => {
 }, S);
 page('/me/videos/:id', async (p) => {
   let v; try { v = await GET(`/api/me/videos/${p.id}`); } catch (e) { if (e.status === 403) return meWrap('videos', lockedCta(e.message + (e.details?.packages?.length ? ` — متاح في: ${e.details.packages.join('، ')}` : ''))); throw e; }
+  if (v.justCompleted) setTimeout(() => toast('خلّصت كل فيديوهات الكورس! قفّوز طلع درجة 🎉'), 400);
   const yt = v.externalUrl && v.externalUrl.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); const vm = v.externalUrl && v.externalUrl.match(/vimeo\.com\/(\d+)/);
   const player = v.stream ? `<video controls controlsList="nodownload" data-surl="${esc(v.stream.url)}" oncontextmenu="return false"></video>` : yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" allowfullscreen title="${esc(v.title)}"></iframe>` : vm ? `<iframe src="https://player.vimeo.com/video/${vm[1]}" allowfullscreen title="${esc(v.title)}"></iframe>` : v.externalUrl ? `<a class="btn" href="${esc(v.externalUrl)}" target="_blank" rel="noopener">فتح الفيديو ↗</a>` : '<div>لم يُرفع ملف الفيديو بعد</div>';
   return meWrap('videos', `<a href="#/me/videos?course=${v.courseId}" class="muted small">→ ${esc(v.courseTitle)}</a><div class="grid mt1 split-21"><div><div class="video-frame">${player}</div><h2 class="mt2">${esc(v.title)}</h2><div class="xs faint">${esc(v.groupTitle || '')} · ⏱ ${fmtNum(v.duration || 0)} دقيقة</div><p class="muted" style="white-space:pre-line">${esc(v.description || '')}</p>
@@ -2249,7 +2383,7 @@ const Motion = (() => {
     let closed = false;
     const close = () => { if (closed) return; closed = true; pl.classList.add('done'); document.documentElement.classList.add('loaded'); $$('.hero').forEach(h => h.classList.remove('go')); setTimeout(() => $$('.hero').forEach(h => h.classList.add('go')), 250); setTimeout(() => pl.remove(), 1000); };
     window.__skipIntro = close;
-    const total = reduced() ? 0 : (window.__introQuick ? 1100 : 4300);
+    const total = reduced() ? 0 : (window.__introQuick ? 1100 : 4900);
     setTimeout(close, Math.max(0, total - (performance.now() - (window.__plStart || 0))));
   }
 
@@ -2258,7 +2392,7 @@ const Motion = (() => {
     const ctx = canvas.getContext('2d'); if (!ctx) return;
     const css = getComputedStyle(document.documentElement);
     const light = document.documentElement.dataset.theme === 'light';
-    const [r, g, b] = light ? [196, 122, 0] : [255, 176, 32];
+    const [r, g, b] = light ? [106, 59, 240] : [31, 209, 193];
     let w = 0, h = 0, dpr = 1, parts = [], visible = true, mouse = { x: -999, y: -999 };
     void css;
     const make = (fresh) => ({ x: Math.random() * (w + 200), y: fresh ? h + Math.random() * 60 : Math.random() * h, len: 18 + Math.random() * 70, sp: .35 + Math.random() * 1.1, a: .08 + Math.random() * .38, lw: Math.random() < .12 ? 1.6 : .8 });
@@ -2358,13 +2492,177 @@ const Motion = (() => {
       if (el.dataset.count) count(el);
     }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
     $$('.reveal,.h-reveal,[data-count],.marquee,.cta-band', root).forEach(el => io.observe(el));
-    const hero = $('.hero', root); if (hero) { requestAnimationFrame(() => setTimeout(() => hero.classList.add('go'), document.documentElement.classList.contains('loaded') ? 60 : 4400)); const cv = $('.hero-field', hero); if (cv) field(cv); }
+    const hero = $('.hero', root); if (hero) { requestAnimationFrame(() => setTimeout(() => hero.classList.add('go'), document.documentElement.classList.contains('loaded') ? 60 : 5000)); const cv = $('.hero-field', hero); if (cv) field(cv); }
     $$('[data-magnetic]', root).forEach(magnetic);
     fillEls = $$('.word-fill', root); fillEls.forEach(prepFill);
     onScroll();
   }
   return { mount, ready, enabled };
 })();
+
+/* =====================================================================
+   QAFZA — الأرنب قفّوز: الدخول/الحساب الجديد، الترحيب المتحرك، سلم التقدم، الجولة
+   ===================================================================== */
+function bunnySvg({ size = 220, scarf = '#7B4DFF', mood = 'open', cls = '', wave = false, label = 'الأرنب قفّوز' } = {}) {
+  const h = Math.round(size * 1.1);
+  const eyesOpen = `<g class="b-open"><ellipse class="b-eye" cx="80" cy="104" rx="8" ry="10" fill="#2A1F5C"/><ellipse class="b-eye" cx="120" cy="104" rx="8" ry="10" fill="#2A1F5C"/><circle cx="83" cy="100" r="3" fill="#fff"/><circle cx="123" cy="100" r="3" fill="#fff"/></g>`;
+  const eyesHappy = `<path d="M72 104 Q80 94 88 104 M112 104 Q120 94 128 104" stroke="#2A1F5C" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const cover = `<g class="b-cover"><ellipse cx="80" cy="104" rx="20" ry="16" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/><ellipse cx="120" cy="104" rx="20" ry="16" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/><path d="M70 100v8M80 98v10M90 100v8M110 100v8M120 98v10M130 100v8" stroke="#2A1F5C" stroke-width="2.5" stroke-linecap="round"/></g>`;
+  const mouth = mood === 'happy' ? `<path d="M86 126 Q100 146 114 126 Z" fill="#2A1F5C"/>` : `<path d="M94 118 Q100 124 106 118 Q100 114 94 118 Z" fill="#FF7EB0"/><path d="M100 123v6M92 131 Q100 137 108 131" stroke="#2A1F5C" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const arms = mood === 'happy' ? `<ellipse cx="46" cy="160" rx="13" ry="18" transform="rotate(30 46 160)" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/><ellipse cx="154" cy="160" rx="13" ry="18" transform="rotate(-30 154 160)" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/>`
+    : (wave ? `<g class="b-wave"><ellipse cx="150" cy="168" rx="13" ry="18" transform="rotate(-30 150 168)" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/></g>` : '');
+  return `<svg class="bunny ${cls}" width="${size}" height="${h}" viewBox="0 0 200 220" role="img" aria-label="${esc(label)}">
+    <g class="b-ear-l"><ellipse cx="72" cy="48" rx="17" ry="44" transform="rotate(-12 72 48)" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/><ellipse cx="72" cy="52" rx="8" ry="30" transform="rotate(-12 72 52)" fill="#1FD1C1"/></g>
+    <g class="b-ear-r"><ellipse cx="128" cy="48" rx="17" ry="44" transform="rotate(12 128 48)" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/><ellipse cx="128" cy="52" rx="8" ry="30" transform="rotate(12 128 52)" fill="#1FD1C1"/></g>
+    <ellipse cx="100" cy="180" rx="46" ry="36" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/><ellipse cx="100" cy="186" rx="24" ry="20" fill="#fff"/>
+    <circle cx="100" cy="108" r="54" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/>
+    <path d="M58 146 Q100 166 142 146 L144 156 Q100 176 56 156 Z" fill="${scarf}"/><path d="M126 158 L140 186 L124 182 Z" fill="${scarf}"/>
+    ${mood === 'happy' ? eyesHappy : eyesOpen + cover}
+    <ellipse cx="68" cy="124" rx="9" ry="6" fill="#FF9EC4" opacity=".8"/><ellipse cx="132" cy="124" rx="9" ry="6" fill="#FF9EC4" opacity=".8"/>
+    ${mouth}${arms}
+    <ellipse cx="76" cy="212" rx="18" ry="8" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/><ellipse cx="124" cy="212" rx="18" ry="8" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/>
+  </svg>`;
+}
+
+/* ------------------------------ صفحة الدخول ------------------------------ */
+['/login', '/register'].forEach(p => { const i = ROUTES.findIndex(r => !r.keys.length && r.re.test(p)); if (i >= 0) ROUTES.splice(i, 1); });
+const AUTH_BUBBLE = { login: 'دخّل بياناتك ونكمل', register: 'أهلًا! هاخدك في جولة', pw: 'مش هبص… وعد!', err: 'لحظة… فيه حاجة ناقصة' };
+function authPage(tab, q) {
+  if (State.user) { go(State.user.role === 'ADMIN' ? '#/admin' : '#/me'); return ''; }
+  const reg = tab === 'register'; const next = esc(q.next || '');
+  const f = (name, label, type = 'text', extra = '') => `<div class="field" data-field="${name}"><label for="a-${name}">${label}</label><input id="a-${name}" class="input" name="${name}" type="${type}" ${extra}></div>`;
+  return `<div class="auth-split" data-tab="${tab}">
+    <section class="auth-form">
+      <h1>${reg ? 'أنشئ حسابك في دقيقة' : 'أهلًا بيك تاني'}</h1>
+      <nav class="auth-tabs" aria-label="نوع الدخول"><a href="#/login${next ? '?next=' + encodeURIComponent(q.next) : ''}" class="${reg ? '' : 'on'}" aria-current="${reg ? 'false' : 'page'}">تسجيل الدخول</a><a href="#/register${next ? '?next=' + encodeURIComponent(q.next) : ''}" class="${reg ? 'on' : ''}" aria-current="${reg ? 'page' : 'false'}">حساب جديد</a></nav>
+      <form data-form="${reg ? 'qregister' : 'qlogin'}" data-next="${next}" novalidate>
+        ${reg ? f('name', 'الاسم', 'text', 'autocomplete="name" placeholder="مثال: سارة محمود"') : ''}
+        ${f(reg ? 'username' : 'identifier', 'اسم المستخدم', 'text', 'dir="ltr" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="sara_m"')}
+        ${f('password', 'كلمة المرور', 'password', `dir="ltr" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="${reg ? '8 حروف أو أكتر' : '••••••••'}"`)}
+        ${reg ? `<details class="mb2"><summary class="small muted" style="cursor:pointer">بيانات اختيارية (الهاتف والبريد)</summary><div class="mt1">${f('phone', 'الهاتف', 'tel', 'dir="ltr" placeholder="01xxxxxxxxx"')}${f('email', 'البريد الإلكتروني', 'email', 'dir="ltr"')}</div></details>` : ''}
+        <button class="btn btn-primary btn-lg" style="width:100%" type="submit">${reg ? 'إنشاء الحساب' : 'دخول'}</button>
+      </form>
+      <p class="small muted center">تقدر تتصفح الموقع والكورسات من غير حساب — <a href="#/" style="color:var(--primary)">رجوع للرئيسية</a></p>
+      ${IS_DEV ? `<div class="banner warn small"><div>حسابات التجربة: <span class="mono">admin / Admin@12345</span> · <span class="mono">pro / Student@123</span></div></div>` : ''}
+    </section>
+    <section class="auth-art"><div class="auth-bubble" aria-live="polite">${reg ? AUTH_BUBBLE.register : AUTH_BUBBLE.login}</div>${bunnySvg({ size: 280, scarf: '#1FD1C1', wave: true, label: 'الأرنب قفّوز يرحّب بك' })}</section>
+  </div>`;
+}
+page('/login', async (p, q) => authPage('login', q), { noFooter: true });
+page('/register', async (p, q) => authPage('register', q), { noFooter: true });
+function authMood(key) { const s = $('.auth-split'); if (!s) return; s.classList.toggle('pw', key === 'pw'); const b = $('.auth-bubble', s); if (b) b.textContent = AUTH_BUBBLE[key] || AUTH_BUBBLE[s.dataset.tab]; }
+document.addEventListener('focusin', (e) => { if (e.target.closest?.('.auth-split')) authMood(e.target.type === 'password' ? 'pw' : null); });
+document.addEventListener('focusout', (e) => { if (e.target.type === 'password' && e.target.closest?.('.auth-split')) setTimeout(() => { if (!document.activeElement || document.activeElement.type !== 'password') authMood(null); }, 0); });
+const QREG_FIELDS = [{ key: 'name', label: 'الاسم', type: 'text', required: true, min: 2, max: 80 }, { key: 'username', label: 'اسم المستخدم', type: 'text', required: true, min: 3, max: 24, pattern: '^[A-Za-z0-9_.]{3,24}$' }, { key: 'password', label: 'كلمة المرور', type: 'password', required: true, min: 8 }, { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'email', label: 'البريد', type: 'email' }];
+Forms.qlogin = async (f) => {
+  const d = formObj(f); const v = validate([{ key: 'identifier', label: 'اسم المستخدم', type: 'text', required: true }, { key: 'password', label: 'كلمة المرور', type: 'text', required: true }], d);
+  if (!v.ok) { showFormErrors(f, v.errors); authMood('err'); return; }
+  try { await POST('/api/auth/login', d); } catch (e) { authMood('err'); throw e; }
+  clearMediaCache(); await refreshAuth();
+  await showWelcome('login', State.user.name.split(' ')[0]);
+  go(f.dataset.next || (State.user.role === 'ADMIN' ? '#/admin' : '#/me'));
+};
+Forms.qregister = async (f) => {
+  const d = formObj(f); const v = validate(QREG_FIELDS, d, { isCreate: true });
+  if (!v.ok) { showFormErrors(f, Object.fromEntries(Object.entries(v.errors).map(([k, m]) => [k, k === 'username' && /صيغة/.test(m) ? 'حروف إنجليزية وأرقام و _ فقط' : m]))); authMood('err'); if (v.errors.phone || v.errors.email) $('details', f)?.setAttribute('open', ''); return; }
+  try { await POST('/api/auth/register', d); } catch (e) { authMood('err'); throw e; }
+  await refreshAuth();
+  await showWelcome('register', State.user.name.split(' ')[0]);
+  go(f.dataset.next || '#/packages');
+};
+
+/* ------------------------------ الترحيب المتحرك ------------------------------ */
+const WELCOMES = {
+  login: [
+    { t: (n) => `أهلًا بعودتك يا ${n}!`, x: 'قفّوز كان مستنيك. يلا نكمل من الدرجة اللي وقفت عندها.', bg: '#150F33', m: 'w-jump', p: 'fall', cta: 'كمّل التعلم' },
+    { t: (n) => `وحشتنا يا ${n}!`, x: 'غيابك كان باين. شوف الجديد في محاضراتك وفيديوهاتك.', bg: '#2A1A5E', m: 'w-hug', p: 'hearts', cta: 'شوف الجديد' },
+    { t: () => 'جاهز للقفزة الجاية؟', x: 'كل درجة بتقرّبك من الشهادة. خطوة كمان النهارده.', bg: '#0F3B47', m: 'w-spin', p: 'burst', cta: 'اطلع درجة' },
+  ],
+  register: [
+    { t: (n) => `مبروك يا ${n}!`, x: 'انضممت لعائلة قفزة. اتفرج على الكورسات، واشترك وقت ما تحب.', bg: '#3A1F8F', m: 'w-float', p: 'balloons', cta: 'اختار باقتك' },
+    { t: () => 'أول قفزة ليك بدأت!', x: 'حسابك جاهز. قفّوز هيمشي معاك درجة درجة لحد القمة.', bg: '#14424A', m: 'w-jump', p: 'burst', cta: 'يلا بينا' },
+  ],
+};
+function particlesHtml(kind) {
+  const cols = ['#7B4DFF', '#1FD1C1', '#FF9EC4', '#FFD166', '#FFFFFF']; let out = '';
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 2, c = cols[i % cols.length];
+    if (kind === 'fall') out += `<i class="fx fx-fall" style="left:${(i * 37) % 100}%;width:10px;height:16px;background:${c};border-radius:3px;animation-duration:${(2.2 + (i % 5) * .35).toFixed(2)}s;animation-delay:${((i % 7) * .12).toFixed(2)}s"></i>`;
+    else if (kind === 'hearts') out += `<i class="fx fx-rise" style="left:${(i * 41) % 100}%;width:22px;height:22px;background:${i % 2 ? '#FF7EB0' : '#FF9EC4'};border-radius:50% 50% 50% 0;transform:rotate(-45deg);animation-duration:${(2.6 + (i % 4) * .4).toFixed(2)}s;animation-delay:${((i % 6) * .18).toFixed(2)}s"></i>`;
+    else if (kind === 'balloons') out += `<i class="fx fx-rise" style="left:${(i * 29) % 100}%;width:34px;height:42px;background:${c === '#FFFFFF' ? '#7B4DFF' : c};border-radius:50%;animation-duration:${(3.4 + (i % 4) * .5).toFixed(2)}s;animation-delay:${((i % 8) * .2).toFixed(2)}s"></i>`;
+    else out += `<i class="fx fx-burst" style="--dx:${Math.round(Math.cos(a) * (240 + (i % 3) * 90))}px;--dy:${Math.round(Math.sin(a) * (190 + (i % 3) * 70))}px;width:16px;height:16px;background:${c};border-radius:4px;animation-duration:${(1.2 + (i % 3) * .2).toFixed(2)}s;animation-delay:${((i % 4) * .08).toFixed(2)}s"></i>`;
+  }
+  return out;
+}
+function showWelcome(kind, name) {
+  return new Promise(res => {
+    const list = WELCOMES[kind]; const key = 'qafza_w_' + kind; const n = (ls.get(key, 0) || 0); ls.set(key, n + 1);
+    const w = list[n % list.length]; const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = document.createElement('div'); el.id = 'welcome'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.style.background = w.bg;
+    el.innerHTML = `${reduced ? '' : particlesHtml(w.p)}${bunnySvg({ size: 220, mood: 'happy', cls: w.m, label: 'قفّوز يحتفل بيك' })}<div class="w-card"><h2>${esc(w.t(name || 'صديقي'))}</h2><p>${esc(w.x)}</p><button class="btn btn-primary btn-lg mt2" type="button">${esc(w.cta)}</button></div>`;
+    document.body.appendChild(el);
+    let done = false; const close = () => { if (done) return; done = true; el.style.transition = 'opacity .3s'; el.style.opacity = '0'; setTimeout(() => { el.remove(); res(); }, 300); };
+    $('button', el).addEventListener('click', close); $('button', el).focus();
+    setTimeout(close, reduced ? 2500 : 4200);
+  });
+}
+
+/* ------------------------------ سلم التقدم ------------------------------ */
+const LADDER_TIPS = ['يلا أول درجة!', 'بداية حلوة', 'كمّل كده', 'أنت ماشي صح', 'شدّ حيلك', 'قربت جدًا', 'فاضل شوية', 'آخر درجات!'];
+function ladderHtml(l) {
+  const n = l.total; if (!n) return '';
+  const cur = Math.min(l.completed, n); const atTop = l.completed >= n; const step = Math.max(14, Math.min(34, Math.floor(260 / n)));
+  const tip = atTop ? 'عملتها!' : (cur === n - 1 ? 'آخر درجة!' : LADDER_TIPS[Math.min(LADDER_TIPS.length - 1, Math.floor(cur / Math.max(1, n) * LADDER_TIPS.length))]);
+  const nextC = l.courses.find(c => !c.done);
+  const ths = [...new Set([Math.ceil(n / 3), Math.ceil(2 * n / 3), n])];
+  const names = ['المنطلق', 'المتقدم', 'بطل الباقة'];
+  const rung = (c, i) => { const bh = 34 + i * step; const isCur = !atTop && i === l.courses.findIndex(x => !x.done); return `<div class="rung" style="--bh:${bh}px" title="${esc(c.title)}">${isCur ? `<span class="tip">${esc(tip)}</span>${bunnySvg({ size: 84, cls: 'b-hop', label: 'قفّوز على درجتك الحالية' })}` : ''}<div class="bar ${c.done ? 'done' : isCur ? 'cur' : ''}" style="height:${bh}px">${i + 1}</div></div>`; };
+  const fh = 34 + n * step;
+  return `<div class="ladder-card mb2">
+    <div><div class="row between wrap"><h3 class="mt0" style="margin:0">سلمك في باقة ${esc(l.packageName)}</h3><span class="small muted">كل كورس = درجة</span></div>
+      <div class="ladder" role="img" aria-label="أكملت ${fmtNum(l.completed)} من ${fmtNum(n)} كورسات">${l.courses.map(rung).join('')}
+        <div class="rung flagcol" style="--bh:${fh}px">${atTop ? `<span class="tip">${esc(tip)}</span>${bunnySvg({ size: 84, mood: 'happy', cls: 'b-hop', label: 'قفّوز وصل للقمة' })}` : `<svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true" style="position:absolute;bottom:${fh + 4}px"><path d="M8 44V4" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M10 5 L36 12 L10 20Z" fill="var(--accent)"/></svg>`}<div class="bar" style="height:${fh}px;font-size:.75rem">الشهادة</div></div>
+      </div></div>
+    <div class="col" style="gap:.9rem">
+      <div><div class="xs muted">${esc(l.packageName)}</div><div style="font-family:var(--font-h);font-weight:800;font-size:1.9rem;line-height:1.2">${atTop ? 'خلّصت الباقة!' : (n - l.completed === 1 ? 'فاضل كورس واحد' : n - l.completed === 2 ? 'فاضل كورسين' : `فاضل ${fmtNum(n - l.completed)} كورسات`)}</div></div>
+      <div><div class="row between small" style="font-weight:700"><span>${fmtNum(l.completed)} من ${fmtNum(n)}</span><span>${fmtNum(Math.round(l.completed / n * 100))}٪</span></div><div style="height:12px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:.3rem"><div style="height:100%;width:${l.completed / n * 100}%;background:var(--accent);border-radius:99px"></div></div></div>
+      ${nextC ? `<div class="card" style="padding:.9rem 1rem;background:var(--bg2)"><div class="xs muted">الدرجة الجاية</div><b>${esc(nextC.title)}</b><div class="xs faint">${fmtNum(nextC.seen)} من ${fmtNum(nextC.videos)} فيديو</div><div class="row mt1 wrap"><a class="btn btn-sm" href="#/me/videos?course=${nextC.id}">افتح الكورس</a><button class="btn btn-sm btn-primary" data-action="course-done" data-id="${nextC.id}">أكملت الكورس</button></div></div>` : `<div class="banner info small">مبروك! تواصل مع المدرب لاستلام شهادة إتمام الباقة.</div>`}
+      <div class="badges">${ths.map((t, i) => `<div class="badge-row ${l.completed >= t ? 'got' : ''}"><span class="medal" aria-hidden="true">★</span><div><b class="small">${names[ths.length === 3 ? i : i + (3 - ths.length)]}</b><div class="xs muted">${fmtNum(t)} ${t === 1 ? 'كورس' : 'كورسات'}</div></div></div>`).join('')}</div>
+    </div></div>`;
+}
+Actions['course-done'] = async (el) => { setBusy(el, true); try { await POST(`/api/me/courses/${el.dataset.id}/complete`, { done: el.dataset.undo ? false : true }); toast(el.dataset.undo ? 'تم إلغاء الإكمال' : 'برافو! قفّوز طلع درجة 🎉'); render(true); } finally { setBusy(el, false); } };
+{
+  const r = ROUTES.find(x => !x.keys.length && x.re.test('/me'));
+  const base = r.fn;
+  r.fn = async (...a) => {
+    const html = await base(...a); const ladders = await GET('/api/me/progress').catch(() => []);
+    const block = ladders.length ? `<h3 class="mt3">رحلتك درجة درجة</h3>${ladders.map(ladderHtml).join('')}` : '';
+    return html.replace('<div class="grid g4 mt3">', block + '<div class="grid g4 mt3">');
+  };
+  const rc = ROUTES.find(x => !x.keys.length && x.re.test('/me/courses'));
+  rc.fn = async () => { const cs = await GET('/api/me/courses'); return meWrap('courses', cs.length ? `<div class="grid g3">${cs.map(c => `<div class="card"><div class="card-media">${img(c.imageFileId, c.title)}${c.locked ? '<div class="lock-overlay">🔒 غير متاح في باقتك</div>' : ''}</div><div class="row between"><span class="badge">${esc(c.level || '')}</span>${c.done ? '<span class="badge b-ok">✓ مكتمل</span>' : (c.locked ? '' : `<span class="xs muted">${fmtNum(c.seenVideos)} من ${fmtNum(c.videos)} فيديو</span>`)}</div><h3 class="mt1" style="font-size:1.1rem">${esc(c.title)}</h3><p class="small muted">${esc(c.description || '')}</p>${c.locked ? '<a class="btn btn-sm" href="#/packages">ترقية الباقة</a>' : `<div class="row wrap"><a class="btn btn-sm btn-primary" href="#/me/videos?course=${c.id}">ابدأ التعلم</a>${c.done ? `<button class="btn btn-sm btn-ghost" data-action="course-done" data-id="${c.id}" data-undo="1">إلغاء الإكمال</button>` : `<button class="btn btn-sm" data-action="course-done" data-id="${c.id}">أكملت الكورس</button>`}</div>`}</div>`).join('')}</div>` : empty('لا توجد كورسات')); };
+}
+
+/* ------------------------------ جولة مع قفّوز ------------------------------ */
+const TOUR = [
+  { t: 'أهلًا بيك في قفزة', b: 'منصة بتنقلك من الأساسيات للاحتراف بخطة واضحة ومدرب بيتابعك.', bub: 'أهلًا! أنا قفّوز', extra: '' },
+  { t: 'اختار الباقة اللي تناسبك', b: 'كل باقة بتفتحلك مجموعة كورسات. تقدر تتصفح كل حاجة الأول من غير اشتراك.', bub: 'ابدأ بالباقة اللي تريحك', extra: '<a class="btn" href="#/packages">شوف الباقات</a>' },
+  { t: 'محاضرات مباشرة وفيديوهات', b: 'احضر المحاضرات أونلاين مع المدرب، وارجع للفيديوهات المسجلة في أي وقت.', bub: 'مش هيفوتك درس', extra: '<span class="badge b-danger"><span class="dot live-dot"></span> مباشر</span> <span class="badge b-accent">▶ مسجل</span>' },
+  { t: 'اطلع السلم درجة درجة', b: 'كل كورس تخلّصه بيرفعك درجة. شوف وصلت لفين وكام فاضل على الشهادة.', bub: 'كل درجة بتقرّبك', extra: `<div style="display:flex;align-items:flex-end;gap:6px;height:80px" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i style="display:block;width:24px;height:${16 + i * 6}px;border-radius:7px 7px 3px 3px;background:${i < 3 ? 'var(--accent)' : i === 3 ? 'var(--primary)' : 'var(--surface2)'}"></i>`).join('')}</div>` },
+  { t: 'جاهز تقفز؟', b: 'أنشئ حسابك في دقيقة واحدة، أو اتفرج على الموقع الأول.', bub: 'يلا نقفز سوا!', extra: '<div class="row wrap"><a class="btn btn-primary btn-lg" href="#/register">أنشئ حسابك مجانًا</a><a class="btn btn-lg" href="#/">تصفح الموقع</a></div>' },
+];
+let tourStep = 0, tourTimer = null;
+function tourBody() {
+  const s = TOUR[tourStep];
+  return `<div class="t-text" key="${tourStep}"><span style="color:var(--accent);font-weight:800">الخطوة ${fmtNum(tourStep + 1)} من ${fmtNum(TOUR.length)}</span><h1>${esc(s.t)}</h1><p class="muted" style="font-size:1.2rem;line-height:1.8;max-width:520px;margin:0">${esc(s.b)}</p>${s.extra}
+    <div class="row between wrap mt2"><div class="tour-dots">${TOUR.map((_, i) => `<button type="button" class="${i === tourStep ? 'on' : ''}" data-action="tour-go" data-i="${i}" aria-label="الخطوة ${i + 1}"></button>`).join('')}</div>
+    <div class="row"><button class="btn" data-action="tour-go" data-i="${tourStep - 1}" ${tourStep ? '' : 'disabled'}>السابق</button><button class="btn btn-accent" data-action="tour-go" data-i="${tourStep === TOUR.length - 1 ? 0 : tourStep + 1}">${tourStep === TOUR.length - 1 ? 'من البداية' : 'التالي'}</button></div></div></div>`;
+}
+function tourArt() { return `<div class="auth-bubble">${esc(TOUR[tourStep].bub)}</div>${bunnySvg({ size: 260, wave: tourStep === 0 || tourStep === 4, mood: tourStep === 4 ? 'happy' : 'open', cls: 'b-hop', label: 'قفّوز يعرّفك بالموقع' })}`; }
+function tourPaint() { const t = $('#tour-text'), a = $('#tour-art'); if (!t || !a) { clearInterval(tourTimer); return; } t.innerHTML = tourBody(); a.innerHTML = tourArt(); }
+function tourArm() { clearInterval(tourTimer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; tourTimer = setInterval(() => { if (!$('#tour-text')) return clearInterval(tourTimer); if (tourStep < TOUR.length - 1) { tourStep++; tourPaint(); } else clearInterval(tourTimer); }, 4200); }
+Actions['tour-go'] = (el) => { tourStep = Math.max(0, Math.min(TOUR.length - 1, +el.dataset.i)); tourPaint(); tourArm(); };
+page('/tour', async () => { tourStep = 0; return `<section class="tour"><div id="tour-text">${tourBody()}</div><div class="t-art" id="tour-art">${tourArt()}</div></section>`; }, { after: () => tourArm(), noFooter: true });
 
 /* ============================== ADMIN UI ============================== */
 const ADMIN_NAV = [
