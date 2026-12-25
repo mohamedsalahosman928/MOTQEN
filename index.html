@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="Hk05YnpaWIFF6L5L9PIerOtFJ6-BUvjNPH-3SU7VASY" />
-<title>NAQLA | نقلة</title>
-<meta name="description" content="منصة نقلة التعليمية — كورسات، محاضرات مباشرة، فيديوهات مسجلة ومسابقات">
+<title>QAFZA | قفزة</title>
+<meta name="description" content="منصة قفزة التعليمية — كورسات، محاضرات مباشرة، فيديوهات مسجلة ومسابقات">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -289,16 +289,55 @@ pre.code{background:#0b0e15;color:#d6deeb;border:1px solid var(--border);border-
 
 /* ===================== Motion layer ===================== */
 #scroll-progress{position:fixed;top:0;inset-inline:0;height:3px;background:var(--primary);transform:scaleX(0);transform-origin:right;z-index:120;pointer-events:none}
-#preloader{position:fixed;inset:0;z-index:400;background:var(--bg);display:grid;place-items:center;transition:transform .85s cubic-bezier(.76,0,.24,1)}
+
+#preloader{position:fixed;inset:0;z-index:400;background:radial-gradient(ellipse at 50% 40%,var(--bg2),var(--bg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;overflow:hidden;transition:transform .9s cubic-bezier(.76,0,.24,1)}
 #preloader.done{transform:translateY(-100%)}
-#preloader .pl-inner{display:flex;align-items:center;gap:1rem}
-#preloader .pl-mark{width:64px;height:64px;font-size:2rem;border-radius:16px;animation:plpop .6s cubic-bezier(.2,1.4,.4,1) both}
-#preloader .pl-word{font-family:var(--font-h);font-weight:900;font-size:clamp(3rem,10vw,6.5rem);line-height:1.3;clip-path:inset(0 0 0 100%);animation:plwipe .8s .25s cubic-bezier(.65,0,.35,1) forwards}
-#preloader .pl-bar{position:absolute;bottom:12vh;width:min(260px,60vw);height:2px;background:var(--border)}
-#preloader .pl-bar i{display:block;height:100%;background:var(--primary);transform:scaleX(0);transform-origin:right;animation:plbar 1.05s ease-out forwards}
-@keyframes plpop{from{transform:scale(.4) rotate(-20deg);opacity:0}}
-@keyframes plwipe{to{clip-path:inset(0 0 0 0)}}
-@keyframes plbar{to{transform:scaleX(1)}}
+.intro-scene{width:min(760px,96vw);max-height:62vh;height:auto;overflow:visible}
+.intro-scene .st{opacity:0;transform:translateY(40px);animation:stUp .55s cubic-bezier(.2,1.3,.4,1) forwards}
+.intro-scene .st:nth-of-type(2){animation-delay:.12s}.intro-scene .st:nth-of-type(3){animation-delay:.24s}.intro-scene .st:nth-of-type(4){animation-delay:.36s}
+.intro-scene .st-face{fill:var(--surface2);stroke:var(--border2);stroke-width:1.5}
+.intro-scene .st-top{fill:var(--primary)}
+.intro-scene .st-txt{font-family:var(--font-h);font-weight:800;font-size:17px;fill:var(--muted);text-anchor:middle}
+.intro-scene .ground{stroke:var(--border2);stroke-width:2;stroke-dasharray:6 8}
+.intro-scene .peak{opacity:0;animation:fadeIn .5s .45s forwards}
+.intro-scene .peak-bar{fill:var(--primary)}
+.intro-scene .peak-flag{fill:var(--accent);transform-origin:152px 74px;animation:flag 1s ease-in-out infinite alternate}
+@keyframes stUp{to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes flag{to{transform:skewY(-8deg) scaleX(.9)}}
+#kid{opacity:0;transform:translate(520px,340px);animation:kidIn .25s .6s forwards,kidPath 2.3s .8s cubic-bezier(.45,0,.55,1) forwards}
+@keyframes kidIn{to{opacity:1}}
+@keyframes kidPath{
+ 0%{transform:translate(520px,340px)} 9%{transform:translate(474px,262px)} 18%{transform:translate(420px,290px)} 24%{transform:translate(420px,290px)}
+ 32%{transform:translate(371px,208px)} 40%{transform:translate(320px,240px)} 46%{transform:translate(320px,240px)}
+ 54%{transform:translate(271px,158px)} 62%{transform:translate(220px,190px)} 72%{transform:translate(220px,190px)}
+ 85%{transform:translate(160px,28px)} 100%{transform:translate(112px,110px)}}
+.kid-b{transform-box:fill-box;transform-origin:50% 100%;animation:kidSquash 2.3s .8s linear forwards}
+@keyframes kidSquash{
+ 0%{transform:scale(1,1)} 3%{transform:scale(.9,1.14)} 15%{transform:scale(1,1)} 19%{transform:scale(1.16,.8)} 23%{transform:scale(1,1)}
+ 26%{transform:scale(.9,1.14)} 37%{transform:scale(1,1)} 41%{transform:scale(1.16,.8)} 45%{transform:scale(1,1)}
+ 48%{transform:scale(.9,1.14)} 59%{transform:scale(1,1)} 63%{transform:scale(1.16,.8)} 66%{transform:scale(1,1)}
+ 69%{transform:scale(1.12,.82)} 72%{transform:scale(1.12,.82)} 75%{transform:scale(.86,1.22)} 86%{transform:scale(1,1)} 97%{transform:scale(1,1)} 100%{transform:scale(1.14,.84)}}
+.kid-arm-r{transform-box:fill-box;transform-origin:0% 0%;animation:wave .35s 3.15s ease-in-out 6 alternate}
+@keyframes wave{to{transform:rotate(-70deg)}}
+.kid-eye{transform-box:fill-box;transform-origin:center;animation:blink 3s 1s infinite}
+@keyframes blink{0%,46%,54%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+.puff circle{fill:var(--muted);opacity:0;transform-box:fill-box;transform-origin:center}
+.puff circle{animation:puff .5s ease-out forwards}
+@keyframes puff{0%{opacity:.5;transform:scale(.3)}100%{opacity:0;transform:scale(1.8) translateY(-6px)}}
+.spark path{fill:var(--primary);opacity:0;transform-box:fill-box;transform-origin:center;animation:spark .7s 3.08s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1}100%{opacity:0;transform:scale(1.3) rotate(90deg) translate(var(--dx),var(--dy))}}
+.intro-word{display:flex;align-items:center;gap:.8rem;opacity:0;transform:translateY(16px) scale(.9);animation:wordIn .6s 3.05s cubic-bezier(.2,1.4,.4,1) forwards}
+.intro-word .logo-mark{width:56px;height:56px;font-size:1.8rem;border-radius:15px}
+.intro-word b{font-family:var(--font-h);font-weight:900;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.2}
+.intro-tag{color:var(--muted);font-weight:600;opacity:0;animation:fadeIn .5s 3.4s forwards}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.intro-skip{position:absolute;bottom:1.4rem;inset-inline-end:1.4rem;background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:99px;padding:.35rem 1rem;cursor:pointer;font:inherit;font-size:.85rem}
+.intro-skip:hover{color:var(--text);border-color:var(--primary)}
+#preloader.quick .intro-scene,#preloader.quick .intro-skip{display:none}
+#preloader.quick .intro-word{animation-delay:.05s}#preloader.quick .intro-tag{animation-delay:.3s}
+@media(prefers-reduced-motion:reduce){#preloader{display:none}}
+
 .pub-header{transition:background .3s,box-shadow .3s}
 .pub-header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
 /* hero */
@@ -366,8 +405,29 @@ body.cur-off .cur-ring,body.cur-off .cur-dot{display:none}
 </style>
 </head>
 <body>
-<div id="app"><div class="boot"><div class="col center"><div class="logo" style="justify-content:center"><span class="logo-mark">ن</span>نقلة</div><div class="muted small">جارٍ تهيئة المنصة…</div></div></div></div>
-<div id="preloader" aria-hidden="true"><div class="pl-inner"><span class="logo-mark pl-mark">ن</span><span class="pl-word">نقلة</span></div><div class="pl-bar"><i></i></div></div>
+<div id="app"><div class="boot"><div class="col center"><div class="logo" style="justify-content:center"><span class="logo-mark">ق</span>قفزة</div><div class="muted small">جارٍ تهيئة المنصة…</div></div></div></div>
+<div id="preloader" aria-hidden="true"><svg class="intro-scene" viewBox="0 0 600 370" aria-hidden="true">
+<line class="ground" x1="20" y1="340" x2="590" y2="340"/>
+<g class="st"><rect class="st-face" x="360" y="290" width="100" height="50" rx="6"/><rect class="st-top" x="360" y="290" width="100" height="7" rx="3"/><text class="st-txt" x="410" y="324">تعلّم</text></g><g class="st"><rect class="st-face" x="260" y="240" width="100" height="100" rx="6"/><rect class="st-top" x="260" y="240" width="100" height="7" rx="3"/><text class="st-txt" x="310" y="274">طبّق</text></g><g class="st"><rect class="st-face" x="160" y="190" width="100" height="150" rx="6"/><rect class="st-top" x="160" y="190" width="100" height="7" rx="3"/><text class="st-txt" x="210" y="224">انطلق</text></g>
+<g class="peak"><rect class="peak-bar" x="56" y="110" width="112" height="9" rx="4.5"/><path d="M150 110 V62" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path class="peak-flag" d="M152 62 L178 70 L152 80 Z"/></g>
+<g class="puff"><circle cx="406" cy="287" r="5" style="animation-delay:1.214s"/><circle cx="434" cy="287" r="5" style="animation-delay:1.214s"/><circle cx="420" cy="285" r="4" style="animation-delay:1.254s"/></g><g class="puff"><circle cx="306" cy="237" r="5" style="animation-delay:1.72s"/><circle cx="334" cy="237" r="5" style="animation-delay:1.72s"/><circle cx="320" cy="235" r="4" style="animation-delay:1.76s"/></g><g class="puff"><circle cx="206" cy="187" r="5" style="animation-delay:2.226s"/><circle cx="234" cy="187" r="5" style="animation-delay:2.226s"/><circle cx="220" cy="185" r="4" style="animation-delay:2.266s"/></g><g class="puff"><circle cx="98" cy="107" r="5" style="animation-delay:3.1s"/><circle cx="126" cy="107" r="5" style="animation-delay:3.1s"/><circle cx="112" cy="105" r="4" style="animation-delay:3.14s"/></g>
+<g class="spark"><path d="M104.0 78.0 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:-40px;--dy:-30px"/><path d="M119.6 77.2 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:38px;--dy:-34px"/><path d="M101.6 85.2 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:-52px;--dy:6px"/><path d="M122.0 84.8 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:50px;--dy:4px"/><path d="M112.0 74.4 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:0px;--dy:-48px"/><path d="M107.2 90.0 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:-24px;--dy:30px"/><path d="M117.2 89.6 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style="--dx:26px;--dy:28px"/></g>
+<g id="kid"><g transform="scale(1.3)"><g class="kid-b">
+<rect x="9" y="-44" width="11" height="22" rx="4" fill="#2bb3a6"/>
+<rect x="-10" y="-20" width="7" height="20" rx="3.5" fill="#2a3550"/><rect x="3" y="-20" width="7" height="20" rx="3.5" fill="#2a3550"/>
+<rect x="-13" y="-44" width="26" height="28" rx="10" fill="#ffb020"/>
+<path d="M-10 -36 L-21 -27" stroke="#e8960a" stroke-width="6" stroke-linecap="round"/>
+<path class="kid-arm-r" d="M10 -38 L19 -29" stroke="#e8960a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="-1" cy="-58" r="15" fill="#f6c9a0"/><circle cx="-9" cy="-53" r="3" fill="#ff8f7d" opacity=".55"/>
+<ellipse class="kid-eye" cx="-7" cy="-60" rx="2" ry="2.7" fill="#1b2232"/><ellipse class="kid-eye" cx="2" cy="-60" rx="2" ry="2.7" fill="#1b2232"/>
+<path d="M-10 -52 Q-5 -47 0 -52" stroke="#1b2232" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<polygon points="-21,-70 -1,-79 19,-70 -1,-62" fill="#1b2232"/><rect x="-10" y="-70" width="18" height="6" rx="2" fill="#1b2232"/>
+<path d="M19 -70 L21 -60" stroke="#ffb020" stroke-width="1.8"/><circle cx="21" cy="-59" r="2.4" fill="#ffb020"/>
+</g></g></g>
+</svg>
+<div class="intro-word"><span class="logo-mark">ق</span><b>قفزة</b></div><div class="intro-tag">كل درجة تقرّبك من هدفك</div>
+<button class="intro-skip" type="button" onclick="window.__skipIntro&&window.__skipIntro()">تخطي</button></div>
+<script>(function(){try{var k='qafza_intro',p=document.getElementById('preloader');if(sessionStorage.getItem(k)){p.classList.add('quick');window.__introQuick=true}else sessionStorage.setItem(k,'1')}catch(e){}})();</script>
 <div id="scroll-progress" aria-hidden="true"></div>
 <div id="modal-root"></div>
 <div id="toasts" role="status" aria-live="polite"></div>
@@ -382,7 +442,7 @@ body.cur-off .cur-ring,body.cur-off .cur-dot{display:none}
 window.__plStart = performance.now();
 'use strict';
 /* =====================================================================
-   NAQLA | نقلة — منصة تعليمية لمدرب واحد
+   QAFZA | قفزة — منصة تعليمية لمدرب واحد
    هذا الملف تطبيق كامل يعمل في المتصفح:
    - طبقة "خادم" معزولة (Server) تحاكي الـ Backend: Router + RBAC + Subscription
      Middleware + Validation + Transactions + Audit Log + Webhooks + Signed URLs.
@@ -397,8 +457,8 @@ const CONFIG = {
   ENV: (new URLSearchParams(location.search).get('env') === 'production') ? 'production' : 'development',
   APP_VERSION: '2.0.0',
   LATENCY_MS: 180,
-  DB_KEY: 'naqla_db_v2_' + ((new URLSearchParams(location.search).get('env') === 'production') ? 'prod' : 'dev'),
-  SESSION_KEY: 'naqla_sid',
+  DB_KEY: 'qafza_db_v2_' + ((new URLSearchParams(location.search).get('env') === 'production') ? 'prod' : 'dev'),
+  SESSION_KEY: 'qafza_sid',
   SESSION_TTL_H: 24 * 7,
   SIGNED_URL_TTL_S: 300,
   DEFAULT_TZ: 'Africa/Cairo',
@@ -484,7 +544,7 @@ const Crypto = {
   safeEqual(a, b) { if (!a || !b || a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; },
   async aesKey(secret) {
     const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('naqla-secrets-v1'), iterations: 50000 }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('qafza-secrets-v1'), iterations: 50000 }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   },
   async encrypt(secret, plaintext) {
     const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -506,7 +566,7 @@ const BlobStore = (() => {
     if (dbp) return dbp;
     dbp = new Promise((res) => {
       try {
-        const r = indexedDB.open('naqla_storage', 1);
+        const r = indexedDB.open('qafza_storage', 1);
         r.onupgradeneeded = () => r.result.createObjectStore('blobs');
         r.onsuccess = () => res(r.result);
         r.onerror = () => res(null);
@@ -817,7 +877,7 @@ class HttpError extends Error { constructor(status, code, message, details) { su
 
 const Server = (() => {
   // في الإنتاج: process.env.SERVER_SECRET (لا يُخزّن في الواجهة أبدًا)
-  const SERVER_SECRET = 'naqla::server-secret::rotate-me';
+  const SERVER_SECRET = 'qafza::server-secret::rotate-me';
   const TABLES = ['users', 'sessions', 'packages', 'courses', 'lectures', 'videoGroups', 'videos', 'contests', 'submissions', 'albums', 'photos',
     'reviews', 'paymentMethods', 'payments', 'subscriptions', 'notifications', 'broadcasts', 'files', 'auditLogs',
     'packageCourseAccess', 'packageLectureAccess', 'packageVideoAccess', 'packageContestAccess', 'packageFiles',
@@ -825,7 +885,7 @@ const Server = (() => {
   let db = null;
   const rate = new Map();
 
-  const emptyDB = () => { const d = { _meta: { version: 2, createdAt: nowISO() }, settings: defaultSettings(), layout: null }; TABLES.forEach(t => d[t] = []); d.layout = { draft: defaultLayout(), published: defaultLayout(), updatedAt: nowISO(), publishedAt: nowISO() }; return d; };
+  const emptyDB = () => { const d = { _meta: { version: 3, createdAt: nowISO() }, settings: defaultSettings(), layout: null }; TABLES.forEach(t => d[t] = []); d.layout = { draft: defaultLayout(), published: defaultLayout(), updatedAt: nowISO(), publishedAt: nowISO() }; return d; };
   const persist = () => { if (!ls.set(CONFIG.DB_KEY, db)) console.error('Persist failed: storage quota?'); };
   async function tx(fn) { const snap = clone(db); try { const r = await fn(); persist(); return r; } catch (e) { db = snap; throw e; } }
   const T = (name) => db[name];
@@ -834,9 +894,9 @@ const Server = (() => {
 
   function defaultSettings() {
     return {
-      siteName: 'NAQLA | نقلة', tagline: 'نقلة حقيقية في مهاراتك — من الأساسيات إلى الاحتراف',
+      siteName: 'QAFZA | قفزة', tagline: 'قفزة حقيقية في مهاراتك — من الأساسيات إلى الاحتراف',
       coachName: 'م. أحمد سامي', coachTitle: 'مدرب تحليل بيانات وذكاء أعمال', coachBio: 'أكثر من 10 سنوات خبرة في تحليل البيانات وبناء لوحات المعلومات للشركات، درّب أكثر من 5,000 متدرب في مصر والوطن العربي.',
-      coachImageFileId: null, heroImageFileId: null, email: 'hello@naqla.local', whatsapp: '+201000000000', facebook: '', youtube: '', instagram: '',
+      coachImageFileId: null, heroImageFileId: null, email: 'hello@qafza.local', whatsapp: '+201000000000', facebook: '', youtube: '', instagram: '',
       footerText: 'جميع الحقوق محفوظة', animations: true, reviewsAllowEdit: true, reviewsMaxPerStudent: 1, currency: 'ج.م', timezone: 'Africa/Cairo',
       faq: [
         { q: 'كيف أشترك في باقة؟', a: 'اختر الباقة المناسبة، ثم ادفع عبر InstaPay أو Vodafone Cash وارفع إثبات الدفع، أو ادفع إلكترونيًا ويتم التفعيل تلقائيًا.' },
@@ -848,10 +908,10 @@ const Server = (() => {
   function defaultLayout() {
     const s = (type, title, subtitle = '', limit = 6) => ({ id: uid('sec_'), type, visible: true, title, subtitle, limit, bgFileId: null, body: '' });
     return {
-      sections: [s('hero', 'نقلة حقيقية في مهاراتك', 'تعلّم بخطة واضحة، محاضرات مباشرة، وفيديوهات مسجلة تحت إشراف مدربك.'), s('about', 'نبذة عن المدرب'), s('programs', 'البرامج التعليمية', 'كورسات مصممة لتنقلك خطوة بخطوة'),
+      sections: [s('hero', 'قفزة حقيقية في مهاراتك', 'تعلّم بخطة واضحة، محاضرات مباشرة، وفيديوهات مسجلة تحت إشراف مدربك.'), s('about', 'نبذة عن المدرب'), s('programs', 'البرامج التعليمية', 'كورسات مصممة لتنقلك خطوة بخطوة'),
       s('packages', 'الباقات', 'اختر ما يناسب هدفك'), s('lectures', 'المحاضرات القادمة', 'مواعيد البث المباشر', 4), s('videos', 'الفيديوهات المسجلة', 'شاهد في أي وقت', 6),
       s('reviews', 'آراء الطلاب', 'تجارب حقيقية', 6), s('gallery', 'معرض الصور', '', 6), s('contests', 'المسابقات', 'نافس واربح', 3), s('achievements', 'إنجازات الطلاب', '', 8),
-      s('faq', 'الأسئلة الشائعة'), s('cta', 'ابدأ نقلتك الآن'), s('footer', 'تواصل معنا')],
+      s('faq', 'الأسئلة الشائعة'), s('cta', 'ابدأ قفزتك الآن'), s('footer', 'تواصل معنا')],
       nav: [{ key: 'home', label: 'الرئيسية', href: '#/', visible: true }, { key: 'programs', label: 'البرامج', href: '#/s/programs', visible: true },
       { key: 'packages', label: 'الباقات', href: '#/packages', visible: true }, { key: 'lectures', label: 'المحاضرات', href: '#/s/lectures', visible: true },
       { key: 'gallery', label: 'المعرض', href: '#/gallery', visible: true }, { key: 'reviews', label: 'الآراء', href: '#/reviews', visible: true },
@@ -1062,7 +1122,7 @@ const Server = (() => {
 
   async function handle(method, url, payload) {
     await sleep(CONFIG.LATENCY_MS * (0.6 + Math.random() * 0.8));
-    const u = new URL(url, 'http://naqla.local');
+    const u = new URL(url, 'http://qafza.local');
     const ctx = { method, path: u.pathname, query: Object.fromEntries(u.searchParams), body: payload, params: {}, user: null };
     try {
       housekeeping();
@@ -1082,7 +1142,7 @@ const Server = (() => {
     }
   }
   async function storage(url) {
-    const u = new URL(url, 'http://naqla.local');
+    const u = new URL(url, 'http://qafza.local');
     const key = decodeURIComponent(u.pathname.replace(/^\/storage\//, ''));
     const f = db.files.find(x => x.key === key); if (!f) throw new HttpError(404, 'NOT_FOUND', 'الملف غير موجود');
     if (f.visibility !== 'public') {
@@ -1616,7 +1676,7 @@ const Server = (() => {
   });
   route('POST', '/api/admin/contests/:id/achievements', adminMw, (ctx) => {
     const c = must('contests', ctx.params.id, 'المسابقة'); const fileIds = ctx.body?.fileIds || []; if (!fileIds.length) throw new HttpError(400, 'VALIDATION', 'ارفع صورة واحدة على الأقل');
-    return tx(() => { let a = achievementsAlbum(); if (!a) { a = { id: uid('al_'), title: 'إنجازات الطلاب', description: 'الفائزون في مسابقات نقلة', visible: true, order: 99, system: 'ACHIEVEMENTS', createdAt: nowISO() }; db.albums.push(a); }
+    return tx(() => { let a = achievementsAlbum(); if (!a) { a = { id: uid('al_'), title: 'إنجازات الطلاب', description: 'الفائزون في مسابقات قفزة', visible: true, order: 99, system: 'ACHIEVEMENTS', createdAt: nowISO() }; db.albums.push(a); }
       fileIds.forEach((fid, i) => { const f = must('files', fid, 'الملف'); f.ownerType = 'photos'; f.visibility = 'public'; db.photos.push({ id: uid('ph_'), albumId: a.id, fileId: fid, title: ctx.body?.caption || `الفائزون — ${c.title}`, description: c.title, contestId: c.id, order: db.photos.filter(p => p.albumId === a.id).length + i, createdAt: nowISO() }); });
       audit(ctx, 'ACHIEVEMENTS_ADD', 'contests', c.id, null, { count: fileIds.length }); return { albumId: a.id }; });
   });
@@ -1668,15 +1728,15 @@ const Server = (() => {
   async function seed() {
     const sctx = { actor: 'SEED' };
     const mkUser = async (name, email, password, role, devProfile, phone = '') => { const { hash, salt } = await Crypto.hashPassword(password); const u = { id: uid('us_'), name, email, phone, role, status: 'ACTIVE', passwordHash: hash, salt, devProfile, avatarFileId: null, createdAt: new Date(Date.now() - Math.random() * 90 * 864e5).toISOString(), updatedAt: nowISO() }; db.users.push(u); return u; };
-    const admin = await mkUser('م. أحمد سامي', 'admin@naqla.local', 'Admin@12345', 'ADMIN', 'ADMIN');
-    const sBasic = await mkUser('سارة محمود', 'basic@naqla.local', 'Student@123', 'STUDENT', 'BASIC', '01011112222');
-    const sPro = await mkUser('محمد علي حسن', 'pro@naqla.local', 'Student@123', 'STUDENT', 'PRO', '01022223333');
-    const sPrem = await mkUser('ياسمين خالد', 'premium@naqla.local', 'Student@123', 'STUDENT', 'PREMIUM', '01033334444');
-    const sExp = await mkUser('عمر فتحي', 'expired@naqla.local', 'Student@123', 'STUDENT', 'EXPIRED', '01044445555');
-    const sNew = await mkUser('نور الهدى إبراهيم', 'new@naqla.local', 'Student@123', 'STUDENT', 'NOSUB', '01055556666');
-    const extra = []; for (const [n, e] of [['كريم مصطفى', 'karim@naqla.local'], ['هالة عبد الرحمن', 'hala@naqla.local'], ['يوسف شريف', 'youssef@naqla.local']]) extra.push(await mkUser(n, e, 'Student@123', 'STUDENT', null));
+    const admin = await mkUser('م. أحمد سامي', 'admin@qafza.local', 'Admin@12345', 'ADMIN', 'ADMIN');
+    const sBasic = await mkUser('سارة محمود', 'basic@qafza.local', 'Student@123', 'STUDENT', 'BASIC', '01011112222');
+    const sPro = await mkUser('محمد علي حسن', 'pro@qafza.local', 'Student@123', 'STUDENT', 'PRO', '01022223333');
+    const sPrem = await mkUser('ياسمين خالد', 'premium@qafza.local', 'Student@123', 'STUDENT', 'PREMIUM', '01033334444');
+    const sExp = await mkUser('عمر فتحي', 'expired@qafza.local', 'Student@123', 'STUDENT', 'EXPIRED', '01044445555');
+    const sNew = await mkUser('نور الهدى إبراهيم', 'new@qafza.local', 'Student@123', 'STUDENT', 'NOSUB', '01055556666');
+    const extra = []; for (const [n, e] of [['كريم مصطفى', 'karim@qafza.local'], ['هالة عبد الرحمن', 'hala@qafza.local'], ['يوسف شريف', 'youssef@qafza.local']]) extra.push(await mkUser(n, e, 'Student@123', 'STUDENT', null));
     db.settings.coachImageFileId = await seedFile('coach.svg', svgCover('م. أحمد سامي', 30, 45, '👨‍🏫'));
-    db.settings.heroImageFileId = await seedFile('hero.svg', svgCover('نقلة', 220, 38, '📈'));
+    db.settings.heroImageFileId = await seedFile('hero.svg', svgCover('قفزة', 220, 38, '📈'));
 
     const cdefs = [['أساسيات تحليل البيانات', 'مبتدئ', 210, 190, '📊', 'ابدأ من الصفر: فهم البيانات، تنظيفها، وطرح الأسئلة الصحيحة.'], ['Excel الاحترافي', 'متوسط', 140, 120, '📗', 'Pivot Tables، Power Query، والدوال المتقدمة لبناء تقارير احترافية.'], ['Power BI للوحات المعلومات', 'متوسط', 45, 30, '📈', 'بناء Dashboards تفاعلية ونماذج بيانات و DAX.'], ['Python لتحليل البيانات', 'متقدم', 260, 300, '🐍', 'Pandas وNumPy وMatplotlib لتحليل بيانات حقيقية.']];
     const courses = []; let i = 0;
@@ -1715,7 +1775,7 @@ const Server = (() => {
 
     const albumsDef = [['ورش العمل الحضورية', 'لقطات من الورش', 20, ['ورشة القاهرة', 'ورشة الإسكندرية', 'تطبيق عملي', 'فريق العمل']], ['حفل التخرج 2026', 'تكريم الدفعة الأولى', 280, ['تسليم الشهادات', 'صورة جماعية', 'كلمة المدرب']]];
     let ao = 0; for (const [t, d, h, photos] of albumsDef) { const a = { id: uid('al_'), title: t, description: d, visible: true, order: ao++, coverFileId: null, createdAt: nowISO() }; db.albums.push(a); let po = 0; for (const pt of photos) { db.photos.push({ id: uid('ph_'), albumId: a.id, fileId: await seedFile(pt, svgCover(pt, h + po * 18, h + 40 + po * 12, '📷')), title: pt, description: t, order: po++, createdAt: nowISO() }); } }
-    const ach = { id: uid('al_'), title: 'إنجازات الطلاب', description: 'الفائزون في مسابقات نقلة', visible: true, order: 99, system: 'ACHIEVEMENTS', createdAt: nowISO() }; db.albums.push(ach);
+    const ach = { id: uid('al_'), title: 'إنجازات الطلاب', description: 'الفائزون في مسابقات قفزة', visible: true, order: 99, system: 'ACHIEVEMENTS', createdAt: nowISO() }; db.albums.push(ach);
     for (const [pt, h] of [['ياسمين — المركز الأول', 45], ['محمد — المركز الثاني', 190]]) db.photos.push({ id: uid('ph_'), albumId: ach.id, fileId: await seedFile(pt, svgCover(pt, h, h + 30, '🥇')), title: pt, description: cDone.title, contestId: cDone.id, order: 0, createdAt: nowISO() });
 
     [[sPro, 5, 'أفضل استثمار عملته في نفسي، المحاضرات المباشرة فرقت معايا جدًا وقدرت أشتغل محلل بيانات.', true], [sPrem, 5, 'شرح منظم وبسيط ومتابعة مستمرة، والمسابقات بتخليك تطبق بجد.', true], [sBasic, 4, 'بداية ممتازة لأي حد بيبدأ من الصفر، مستنية الكورسات المتقدمة.', true], [extra[1], 5, 'الـ Dashboard اللي عملته في الكورس عرضته في الإنترفيو واتقبلت!', true], [extra[2], 3, 'محتوى جيد لكن أتمنى محاضرات أكثر في المساء.', false]]
@@ -1723,7 +1783,7 @@ const Server = (() => {
 
     const encS = (v) => Crypto.encrypt(SERVER_SECRET, v);
     db.paymentMethods.push(
-      { id: uid('pm_'), type: 'INSTAPAY', name: 'InstaPay', enabled: true, accountNumber: 'naqla@instapay', accountName: 'Ahmed Samy', instructions: 'حوّل المبلغ إلى عنوان InstaPay الموضح، ثم ارفع لقطة شاشة للتحويل واكتب رقم العملية.', order: 0, secrets: {}, createdAt: nowISO() },
+      { id: uid('pm_'), type: 'INSTAPAY', name: 'InstaPay', enabled: true, accountNumber: 'qafza@instapay', accountName: 'Ahmed Samy', instructions: 'حوّل المبلغ إلى عنوان InstaPay الموضح، ثم ارفع لقطة شاشة للتحويل واكتب رقم العملية.', order: 0, secrets: {}, createdAt: nowISO() },
       { id: uid('pm_'), type: 'VODAFONE_CASH', name: 'Vodafone Cash', enabled: true, accountNumber: '01000000000', accountName: 'أحمد سامي', instructions: 'حوّل من محفظتك إلى الرقم الموضح، واحتفظ برسالة التأكيد وارفعها هنا.', order: 1, secrets: {}, createdAt: nowISO() },
       { id: uid('pm_'), type: 'FAWRY', name: 'فوري', enabled: true, merchantCode: 'NQ-77821', instructions: 'استخدم الرقم المرجعي في أي منفذ فوري أو تطبيق myFawry خلال 24 ساعة.', order: 2, secrets: { fawrySecurityKey: await encS('dev_fawry_security_key') }, createdAt: nowISO() },
       { id: uid('pm_'), type: 'PAYMOB', name: 'بطاقة بنكية / محافظ (Paymob)', enabled: true, paymobIntegrationId: '4455667', paymobIframeId: '889900', supported: ['Visa / Mastercard', 'Meeza', 'المحافظ الإلكترونية'], instructions: 'ادفع بأمان عبر Paymob ويتم تفعيل اشتراكك تلقائيًا فور نجاح العملية.', order: 3, secrets: { paymobApiKey: await encS('dev_paymob_api_key'), paymobHmac: await encS('dev_paymob_hmac_secret') }, createdAt: nowISO() },
@@ -1740,13 +1800,13 @@ const Server = (() => {
     mkPay(extra[2], pBasic, mInsta, 160, 'APPROVED'); mkPay(extra[0], pBasic, mVoda, 100, 'APPROVED');
     mkPay(sNew, pPro, mInsta, 0.2, 'PENDING'); mkPay(extra[2], pPrem, mVoda, 0.6, 'PENDING'); mkPay(sExp, pPro, mVoda, 3, 'REJECTED', { rejectReason: 'صورة الإثبات غير واضحة' });
     db.subscriptions.filter(s => s.status === 'EXPIRED').forEach(s => notify([s.userId], { title: 'انتهى اشتراكك', body: 'انتهت صلاحية اشتراكك. جدّد الآن لاستعادة الوصول.', link: '#/me', type: 'WARNING' }));
-    notify(db.users.filter(u => u.role === 'STUDENT').map(u => u.id), { title: 'مرحبًا بك في نقلة 👋', body: 'تابع جدول المحاضرات القادمة وفعّل إشعاراتك.', link: '#/me/lectures' });
+    notify(db.users.filter(u => u.role === 'STUDENT').map(u => u.id), { title: 'مرحبًا بك في قفزة 👋', body: 'تابع جدول المحاضرات القادمة وفعّل إشعاراتك.', link: '#/me/lectures' });
     audit(sctx, 'SEED', 'system', null, null, { env: CONFIG.ENV });
   }
 
   async function init() {
     db = ls.get(CONFIG.DB_KEY);
-    if (!db || !db._meta || db._meta.version !== 2) { db = emptyDB(); if (IS_DEV) await seed(); persist(); }
+    if (!db || !db._meta || db._meta.version !== 3) { db = emptyDB(); if (IS_DEV) await seed(); persist(); }
     TABLES.forEach(t => { if (!Array.isArray(db[t])) db[t] = []; });
   }
   return { init, handle, storage };
@@ -1763,7 +1823,7 @@ async function api(method, url, body) {
 const GET = (u) => api('GET', u), POST = (u, b) => api('POST', u, b), PATCH = (u, b) => api('PATCH', u, b), PUT = (u, b) => api('PUT', u, b), DEL = (u) => api('DELETE', u);
 const qs = (o) => { const p = new URLSearchParams(); Object.entries(o).forEach(([k, v]) => { if (v !== '' && v != null) p.set(k, v); }); const s = p.toString(); return s ? '?' + s : ''; };
 
-const State = { user: null, summary: null, home: null, homeAt: 0, theme: ls.get('naqla_theme', 'dark'), adminCollapsed: ls.get('naqla_sb', false), badges: {}, opts: {}, res: {} };
+const State = { user: null, summary: null, home: null, homeAt: 0, theme: ls.get('qafza_theme', 'dark'), adminCollapsed: ls.get('qafza_sb', false), badges: {}, opts: {}, res: {} };
 const invalidate = () => { State.home = null; State.opts = {}; };
 async function refreshAuth() {
   State.user = await GET('/api/auth/me');
@@ -1869,7 +1929,7 @@ const formObj = (f) => Object.fromEntries(new FormData(f).entries());
 
 Actions['modal-close'] = () => Modal.close();
 Actions.reload = () => render(true);
-Actions.theme = () => { State.theme = State.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = State.theme; ls.set('naqla_theme', State.theme); $$('[data-action=theme]').forEach(b => b.textContent = State.theme === 'dark' ? '☀️' : '🌙'); };
+Actions.theme = () => { State.theme = State.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = State.theme; ls.set('qafza_theme', State.theme); $$('[data-action=theme]').forEach(b => b.textContent = State.theme === 'dark' ? '☀️' : '🌙'); };
 Actions['lb-close'] = () => Lightbox.close(); Actions['lb-next'] = () => Lightbox.move(1); Actions['lb-prev'] = () => Lightbox.move(-1);
 Actions.lightbox = (el) => { const grp = $$(`[data-action=lightbox][data-group="${el.dataset.group}"]`); Lightbox.open(grp.map(x => ({ fid: x.dataset.fid, cap: x.dataset.cap })), grp.indexOf(el)); };
 Actions.dl = (el) => downloadSigned(el.dataset.url, el.dataset.name);
@@ -1914,7 +1974,7 @@ async function render(soft = false) {
   }
   hydrateMedia(app); tickCountdowns(); Motion.mount(app, r.layout === 'admin'); r.after?.(params, query);
   if (!soft) { if (path.startsWith('/s/')) setTimeout(() => $(`#sec-${params.section}`)?.scrollIntoView({ behavior: 'smooth' }), 60); else window.scrollTo(0, 0); }
-  document.title = (State.home?.settings?.siteName || 'NAQLA | نقلة');
+  document.title = (State.home?.settings?.siteName || 'QAFZA | قفزة');
 }
 window.addEventListener('hashchange', () => { Modal.top() && $('#modal-root').replaceChildren(); render(); });
 
@@ -1925,7 +1985,7 @@ function devBar() {
   const opts = [['GUEST', 'زائر (GUEST)'], ['NOSUB', 'طالب بدون اشتراك'], ['BASIC', 'طالب BASIC'], ['PRO', 'طالب PRO'], ['PREMIUM', 'طالب PREMIUM'], ['EXPIRED', 'اشتراك منتهي EXPIRED'], ['ADMIN', 'المدير ADMIN']];
   return `<div class="dev-bar"><div class="container row between wrap"><span>🧪 وضع التطوير — لا يظهر هذا الشريط في الإنتاج (<span class="mono">?env=production</span>)</span><span class="row"><label for="dev-sim">محاكي الحساب:</label><select id="dev-sim" data-change="impersonate">${cur === 'CUSTOM' ? '<option>حساب مخصص</option>' : ''}${opts.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn btn-sm btn-ghost" style="color:inherit" data-action="dev-reset">↺ إعادة ضبط</button></span></div></div>`;
 }
-function logoHtml(name) { const n = (name || 'NAQLA | نقلة').split('|'); return `<a href="#/" class="logo" aria-label="الرئيسية"><span class="logo-mark">ن</span><span class="logo-text">${esc((n[1] || n[0]).trim())}<small>${esc((n[1] ? n[0] : 'NAQLA').trim())}</small></span></a>`; }
+function logoHtml(name) { const n = (name || 'QAFZA | قفزة').split('|'); return `<a href="#/" class="logo" aria-label="الرئيسية"><span class="logo-mark">ق</span><span class="logo-text">${esc((n[1] || n[0]).trim())}<small>${esc((n[1] ? n[0] : 'QAFZA').trim())}</small></span></a>`; }
 function publicHeader(home, path) {
   const nav = (home?.layout?.nav || []).filter(n => n.visible);
   const u = State.user; const unread = State.summary?.unread || 0;
@@ -1938,7 +1998,7 @@ function publicHeader(home, path) {
     </div></div></header>`;
 }
 const publicShellSkeleton = () => devBar() + publicHeader(State.home, '') + `<main class="container mt4">${skelCards(3)}</main>`;
-const miniFooter = (home) => `<div class="faint xs center" style="padding:1.2rem 0;border-top:1px solid var(--border)">© ${new Date().getFullYear()} ${esc(home?.settings?.siteName || 'NAQLA')} — ${esc(home?.settings?.footerText || '')}</div>`;
+const miniFooter = (home) => `<div class="faint xs center" style="padding:1.2rem 0;border-top:1px solid var(--border)">© ${new Date().getFullYear()} ${esc(home?.settings?.siteName || 'QAFZA')} — ${esc(home?.settings?.footerText || '')}</div>`;
 
 /* ============================ PUBLIC PAGES ============================ */
 const durationLabel = (p) => p.activation === 'FIXED_DATE' ? `من ${fmtDate(p.startDate)} إلى ${fmtDate(p.endDate)}` : p.durationType === 'CUSTOM' ? `حتى ${fmtDate(p.endDate)}` : `${fmtNum(p.durationValue)} ${ENUMS.durationType[p.durationType]}`;
@@ -1964,8 +2024,8 @@ const SECTION_RENDER = {
       <h1 class="split" aria-label="${esc(s.title)}">${splitLines(s.title).map(l => `<span class="ln" aria-hidden="true"><span>${esc(l)}</span></span>`).join('')}</h1><p class="muted h-fade" style="font-size:1.12rem;max-width:560px">${esc(s.subtitle || h.settings.tagline)}</p>
       <div class="row wrap mt3 h-fade"><a class="btn btn-primary btn-lg" href="#/packages" data-magnetic>اختر باقتك</a><a class="btn btn-lg" href="${State.user ? (State.user.role === 'ADMIN' ? '#/admin' : '#/me') : '#/register'}" data-magnetic>${State.user ? 'اذهب إلى حسابك' : 'أنشئ حسابًا مجانيًا'}</a></div>
       <div class="stat-strip h-fade"><div><b data-count="${h.stats.students}" data-suffix="+">${fmtNum(h.stats.students)}+</b><span class="muted small">طالب</span></div><div><b data-count="${h.stats.courses}">${fmtNum(h.stats.courses)}</b><span class="muted small">كورس</span></div><div><b data-count="${h.stats.videos}">${fmtNum(h.stats.videos)}</b><span class="muted small">فيديو مسجل</span></div><div><b data-count="${h.stats.lectures}">${fmtNum(h.stats.lectures)}</b><span class="muted small">محاضرة مباشرة</span></div></div>
-    </div><div class="hero-art-wrap"><div class="hero-art">${img(s.bgFileId || h.settings.heroImageFileId, 'واجهة نقلة')}</div>
-      <a class="spin-badge" href="#/packages" aria-label="عرض الباقات" data-cursor="الباقات"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badge-circle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text direction="ltr"><textPath href="#badge-circle">تعلّم ✦ طبّق ✦ انطلق ✦ نقلتك تبدأ هنا ✦</textPath></text></svg><span class="arrow">↖</span></a></div></div></section>
+    </div><div class="hero-art-wrap"><div class="hero-art">${img(s.bgFileId || h.settings.heroImageFileId, 'واجهة قفزة')}</div>
+      <a class="spin-badge" href="#/packages" aria-label="عرض الباقات" data-cursor="الباقات"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badge-circle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text direction="ltr"><textPath href="#badge-circle">تعلّم ✦ طبّق ✦ انطلق ✦ قفزتك تبدأ هنا ✦</textPath></text></svg><span class="arrow">↖</span></a></div></div></section>
     <div class="marquee" aria-hidden="true"><div class="mq-track">${[0, 1].map(() => marqueeItems(h).map(t => `<span>${esc(t)}</span>`).join('')).join('')}</div></div>`,
   about: (s, h) => `<section class="sec" id="sec-about"><div class="container hero-grid" style="grid-template-columns:.8fr 1.2fr"><div class="hero-art" style="transform:rotate(2deg);aspect-ratio:4/5">${img(h.settings.coachImageFileId, h.settings.coachName)}</div><div>${secHead(s)}<h3>${esc(h.settings.coachName)}</h3><div class="badge b-accent">${esc(h.settings.coachTitle || '')}</div><p class="mt2 word-fill" style="white-space:pre-line;font-size:1.3rem;line-height:1.8;font-weight:500">${esc(h.settings.coachBio)}</p>
     <div class="row wrap mt2">${h.settings.whatsapp ? `<a class="btn btn-sm" href="https://wa.me/${esc(h.settings.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">واتساب</a>` : ''}${['facebook', 'youtube', 'instagram'].filter(k => h.settings[k]).map(k => `<a class="btn btn-sm" href="${esc(h.settings[k])}" target="_blank" rel="noopener">${k}</a>`).join('')}</div></div></div></section>`,
@@ -2003,14 +2063,14 @@ page('/gallery/:id', async (p) => { const a = await GET(`/api/public/albums/${p.
 page('/reviews', async () => { const r = await GET('/api/public/reviews'); const avg = r.length ? (r.reduce((a, x) => a + x.rating, 0) / r.length) : 0; return `<section class="sec"><div class="container"><div class="sec-head"><div><div class="eyebrow">آراء</div><h2>آراء الطلاب</h2><div class="muted">متوسط التقييم ${avg.toFixed(1)} من 5 · ${fmtNum(r.length)} رأي</div></div>${State.user?.role === 'STUDENT' ? '<a class="btn btn-primary" href="#/me/review">أضف رأيك</a>' : State.user ? '' : '<a class="btn" href="#/login?next=%23%2Fme%2Freview">سجّل الدخول لإضافة رأيك</a>'}</div>${r.length ? `<div class="grid g3">${r.map(reviewCard).join('')}</div>` : empty('لا توجد آراء بعد')}</div></section>`; });
 
 /* -------------------------------- Auth -------------------------------- */
-page('/login', async (p, q) => { if (State.user) { go(State.user.role === 'ADMIN' ? '#/admin' : '#/me'); return ''; } return `<div class="auth-wrap"><div class="card auth-card reveal"><h2>تسجيل الدخول</h2><p class="muted small">مرحبًا بعودتك إلى نقلة</p>
+page('/login', async (p, q) => { if (State.user) { go(State.user.role === 'ADMIN' ? '#/admin' : '#/me'); return ''; } return `<div class="auth-wrap"><div class="card auth-card reveal"><h2>تسجيل الدخول</h2><p class="muted small">مرحبًا بعودتك إلى قفزة</p>
   <form data-form="login" data-next="${esc(q.next || '')}" novalidate><div class="field"><label for="l-email">البريد الإلكتروني</label><input id="l-email" class="input" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="l-pass">كلمة المرور</label><input id="l-pass" class="input" name="password" type="password" autocomplete="current-password" required></div><button class="btn btn-primary btn-lg" style="width:100%" type="submit">دخول</button></form>
   <p class="small center mt2">ليس لديك حساب؟ <a href="#/register" style="color:var(--primary)">أنشئ حسابًا</a></p>
-  ${IS_DEV ? `<div class="banner warn mt2 small"><div>بيانات التطوير: <span class="mono">admin@naqla.local / Admin@12345</span><br>طلاب: <span class="mono">pro@naqla.local / Student@123</span></div></div>` : ''}</div></div>`; }, { noFooter: true });
+  ${IS_DEV ? `<div class="banner warn mt2 small"><div>بيانات التطوير: <span class="mono">admin@qafza.local / Admin@12345</span><br>طلاب: <span class="mono">pro@qafza.local / Student@123</span></div></div>` : ''}</div></div>`; }, { noFooter: true });
 Forms.login = async (f) => { const d = formObj(f); const v = validate([{ key: 'email', label: 'البريد', type: 'email', required: true }, { key: 'password', label: 'كلمة المرور', type: 'text', required: true }], d); if (!v.ok) { showFormErrors(f, v.errors); return; } await POST('/api/auth/login', d); clearMediaCache(); await refreshAuth(); toast(`أهلًا ${State.user.name}`); go(f.dataset.next || (State.user.role === 'ADMIN' ? '#/admin' : '#/me')); };
 const REGISTER_FIELDS = [{ key: 'name', label: 'الاسم', type: 'text', required: true, min: 2, max: 80 }, { key: 'email', label: 'البريد', type: 'email', required: true }, { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'password', label: 'كلمة المرور', type: 'password', required: true, min: 8 }];
 const regForm = (form, btn) => `<form data-form="${form}" novalidate>${REGISTER_FIELDS.map(f => `<div class="field" data-field="${f.key}"><label>${f.label}${f.required ? ' <span class="req">*</span>' : ''}</label><input class="input" name="${f.key}" type="${f.type === 'text' ? 'text' : f.type}" ${f.key === 'password' ? 'autocomplete="new-password"' : ''}></div>`).join('')}<button class="btn btn-primary btn-lg" style="width:100%" type="submit">${btn}</button></form>`;
-page('/register', async () => State.user ? (go('#/me'), '') : `<div class="auth-wrap"><div class="card auth-card reveal"><h2>إنشاء حساب</h2><p class="muted small">ابدأ رحلتك مع نقلة</p>${regForm('register', 'إنشاء الحساب')}<p class="small center mt2">لديك حساب؟ <a href="#/login" style="color:var(--primary)">سجّل الدخول</a></p></div></div>`, { noFooter: true });
+page('/register', async () => State.user ? (go('#/me'), '') : `<div class="auth-wrap"><div class="card auth-card reveal"><h2>إنشاء حساب</h2><p class="muted small">ابدأ رحلتك مع قفزة</p>${regForm('register', 'إنشاء الحساب')}<p class="small center mt2">لديك حساب؟ <a href="#/login" style="color:var(--primary)">سجّل الدخول</a></p></div></div>`, { noFooter: true });
 Forms.register = async (f) => { const d = formObj(f); const v = validate(REGISTER_FIELDS, d, { isCreate: true }); if (!v.ok) { showFormErrors(f, v.errors); return; } await POST('/api/auth/register', d); await refreshAuth(); toast('تم إنشاء حسابك بنجاح'); go('#/packages'); };
 page('/setup', async () => { const s = await GET('/api/setup/status'); if (!s.needsSetup) { go('#/login'); return ''; } return `<div class="auth-wrap"><div class="card auth-card"><h2>إعداد المنصة</h2><p class="muted small">إنشاء حساب المدير الأول (يظهر مرة واحدة فقط).</p>${regForm('setup', 'إنشاء حساب المدير')}</div></div>`; }, { noFooter: true });
 Forms.setup = async (f) => { const d = formObj(f); const v = validate(REGISTER_FIELDS, d, { isCreate: true }); if (!v.ok) { showFormErrors(f, v.errors); return; } await POST('/api/setup/admin', d); await refreshAuth(); toast('تم إعداد المنصة'); go('#/admin'); };
@@ -2186,8 +2246,11 @@ const Motion = (() => {
   /* ---------- شاشة البداية ---------- */
   function ready() {
     const pl = $('#preloader'); if (!pl) return;
-    const wait = Math.max(0, 1150 - (performance.now() - (window.__plStart || 0)));
-    setTimeout(() => { pl.classList.add('done'); setTimeout(() => pl.remove(), 900); document.documentElement.classList.add('loaded'); }, reduced() ? 0 : wait);
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; pl.classList.add('done'); document.documentElement.classList.add('loaded'); $$('.hero').forEach(h => h.classList.remove('go')); setTimeout(() => $$('.hero').forEach(h => h.classList.add('go')), 250); setTimeout(() => pl.remove(), 1000); };
+    window.__skipIntro = close;
+    const total = reduced() ? 0 : (window.__introQuick ? 1100 : 4300);
+    setTimeout(close, Math.max(0, total - (performance.now() - (window.__plStart || 0))));
   }
 
   /* ---------- حقل الخطوط المتحركة في الواجهة ---------- */
@@ -2295,7 +2358,7 @@ const Motion = (() => {
       if (el.dataset.count) count(el);
     }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
     $$('.reveal,.h-reveal,[data-count],.marquee,.cta-band', root).forEach(el => io.observe(el));
-    const hero = $('.hero', root); if (hero) { requestAnimationFrame(() => setTimeout(() => hero.classList.add('go'), document.documentElement.classList.contains('loaded') ? 60 : 900)); const cv = $('.hero-field', hero); if (cv) field(cv); }
+    const hero = $('.hero', root); if (hero) { requestAnimationFrame(() => setTimeout(() => hero.classList.add('go'), document.documentElement.classList.contains('loaded') ? 60 : 4400)); const cv = $('.hero-field', hero); if (cv) field(cv); }
     $$('[data-magnetic]', root).forEach(magnetic);
     fillEls = $$('.word-fill', root); fillEls.forEach(prepFill);
     onScroll();
@@ -2325,7 +2388,7 @@ const adminNavHtml = (path) => ADMIN_NAV.map(n => navLink(n, path)).join('') + `
 function updateAdminNav(path) { const n = $('#admin-nav'); if (n) n.innerHTML = adminNavHtml(path); $('.admin')?.classList.remove('mobile-open'); }
 async function loadBadges() { try { State.badges = await GET('/api/admin/badges'); $$('[data-badge]').forEach(el => { const v = State.badges[el.dataset.badge] || 0; el.textContent = fmtNum(v); el.hidden = !v; }); } catch { } }
 const setTitle = (t) => { const el = $('#admin-title'); if (el) el.textContent = t; };
-Actions['sb-toggle'] = () => { State.adminCollapsed = !State.adminCollapsed; ls.set('naqla_sb', State.adminCollapsed); $('.admin').classList.toggle('collapsed', State.adminCollapsed); };
+Actions['sb-toggle'] = () => { State.adminCollapsed = !State.adminCollapsed; ls.set('qafza_sb', State.adminCollapsed); $('.admin').classList.toggle('collapsed', State.adminCollapsed); };
 Actions['sb-mobile'] = () => $('.admin').classList.toggle('mobile-open');
 Actions['admin-notifs'] = async () => { const ns = await GET('/api/admin/notifications/mine'); Modal.open({ title: 'إشعارات الإدارة', body: ns.length ? `<div class="col">${ns.map(n => `<a class="card" style="padding:.8rem" href="${esc(n.link || '#/admin')}"><b>${esc(n.title)}</b><div class="small muted">${esc(n.body)}</div><div class="xs faint">${fmtDateTime(n.createdAt)}</div></a>`).join('')}</div>` : empty('لا توجد إشعارات') }); };
 const A = { layout: 'admin', admin: true, auth: true };
@@ -2500,7 +2563,7 @@ Actions['res-delete'] = async (el) => {
 
 /* -------------------------- Resource-specific -------------------------- */
 Actions['review-status'] = async (el) => { await PATCH(`/api/admin/r/reviews/${el.dataset.id}`, { status: el.dataset.s }); invalidate(); toast(`تم: ${ENUMS.reviewStatus[el.dataset.s]}`); reloadTable('reviews'); loadBadges(); };
-Actions['pay-export'] = async () => { const st = resState('payments'); const csv = await GET(`/api/admin/payments/export${qs({ q: st.q, ...st.filters })}`); downloadText(csv, `naqla-payments-${new Date().toISOString().slice(0, 10)}.csv`); toast('تم تصدير الملف'); };
+Actions['pay-export'] = async () => { const st = resState('payments'); const csv = await GET(`/api/admin/payments/export${qs({ q: st.q, ...st.filters })}`); downloadText(csv, `qafza-payments-${new Date().toISOString().slice(0, 10)}.csv`); toast('تم تصدير الملف'); };
 Actions['pay-view'] = async (el) => {
   const p = await GET(`/api/admin/payments/${el.dataset.id}/details`);
   const row = (k, v) => `<div><div class="xs faint">${k}</div><div>${v}</div></div>`;
@@ -2636,7 +2699,7 @@ Actions['audit-view'] = (el) => { const x = State.auditItems[+el.dataset.i]; Mod
 
 /* ------------------------------ Technical docs ------------------------------ */
 const DOCS = {
-  structure: `naqla/
+  structure: `qafza/
 ├── apps/web/                      # Next.js 15 (App Router) + TypeScript + Tailwind (RTL)
 │   ├── src/app/
 │   │   ├── (public)/              # الرئيسية، الباقات، المعرض، الآراء، checkout
@@ -2946,8 +3009,8 @@ getSignedUrl(s3, new GetObjectCommand({ Bucket, Key: file.key }), { expiresIn: 3
   وضع الإنتاج: index.html?env=production  → بلا Seed، بلا محاكي، وتظهر شاشة "إنشاء المدير الأول".
 
 حسابات التطوير:
-  admin@naqla.local / Admin@12345
-  basic@ | pro@ | premium@ | expired@ | new@naqla.local  /  Student@123
+  admin@qafza.local / Admin@12345
+  basic@ | pro@ | premium@ | expired@ | new@qafza.local  /  Student@123
 
 الترحيل إلى Backend حقيقي:
   1) انسخ RESOURCES و validate() إلى src/schemas (Zod).
