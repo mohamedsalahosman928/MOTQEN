@@ -285,10 +285,89 @@ pre.code{background:#0b0e15;color:#d6deeb;border:1px solid var(--border);border-
 .boot{min-height:100vh;display:grid;place-items:center}
 .checkout-grid{grid-template-columns:1.4fr .9fr;align-items:start}.split-21{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}.split-11{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
 @media(max-width:860px){.checkout-grid,.split-21,.split-11{grid-template-columns:1fr}.checkout-grid>.card{position:static!important}}
+
+/* ===================== Motion layer ===================== */
+#scroll-progress{position:fixed;top:0;inset-inline:0;height:3px;background:var(--primary);transform:scaleX(0);transform-origin:right;z-index:120;pointer-events:none}
+#preloader{position:fixed;inset:0;z-index:400;background:var(--bg);display:grid;place-items:center;transition:transform .85s cubic-bezier(.76,0,.24,1)}
+#preloader.done{transform:translateY(-100%)}
+#preloader .pl-inner{display:flex;align-items:center;gap:1rem}
+#preloader .pl-mark{width:64px;height:64px;font-size:2rem;border-radius:16px;animation:plpop .6s cubic-bezier(.2,1.4,.4,1) both}
+#preloader .pl-word{font-family:var(--font-h);font-weight:900;font-size:clamp(3rem,10vw,6.5rem);line-height:1.3;clip-path:inset(0 0 0 100%);animation:plwipe .8s .25s cubic-bezier(.65,0,.35,1) forwards}
+#preloader .pl-bar{position:absolute;bottom:12vh;width:min(260px,60vw);height:2px;background:var(--border)}
+#preloader .pl-bar i{display:block;height:100%;background:var(--primary);transform:scaleX(0);transform-origin:right;animation:plbar 1.05s ease-out forwards}
+@keyframes plpop{from{transform:scale(.4) rotate(-20deg);opacity:0}}
+@keyframes plwipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes plbar{to{transform:scaleX(1)}}
+.pub-header{transition:background .3s,box-shadow .3s}
+.pub-header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+/* hero */
+.hero{isolation:isolate}
+.hero-field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero h1.split{display:flex;flex-direction:column}
+.hero h1.split .ln{display:block;overflow:hidden;padding-block:.12em .16em;margin-block:-.12em -.16em}
+.hero h1.split .ln>span{display:block}
+.hero h1.split .ln:nth-child(2){padding-inline-start:.9em}
+.motion-on .hero h1.split .ln>span{transform:translateY(112%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.motion-on .hero h1.split .ln:nth-child(2)>span{transition-delay:.1s}.motion-on .hero h1.split .ln:nth-child(3)>span{transition-delay:.2s}
+.motion-on .hero.go h1.split .ln>span{transform:none}
+.motion-on .hero .h-fade{opacity:0;transform:translateY(14px);transition:opacity .8s .45s,transform .8s .45s cubic-bezier(.19,1,.22,1)}
+.motion-on .hero.go .h-fade{opacity:1;transform:none}
+.motion-on .hero .hero-art{clip-path:inset(100% 0 0 0 round 28px);transition:clip-path 1.2s .25s cubic-bezier(.77,0,.18,1)}
+.motion-on .hero.go .hero-art{clip-path:inset(0 0 0 0 round 28px)}
+.hero-art-wrap{position:relative}
+.spin-badge{position:absolute;width:132px;height:132px;bottom:-34px;inset-inline-start:-34px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:grid;place-items:center;z-index:2;transition:transform .3s}
+.spin-badge:hover{transform:scale(1.06)}
+.spin-badge svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 16s linear infinite}
+.spin-badge text{font-family:var(--font-h);font-weight:700;font-size:11.5px;fill:var(--text);letter-spacing:.5px}
+.spin-badge .arrow{width:46px;height:46px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;font-size:1.3rem;font-weight:900;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.spin-badge:hover .arrow{transform:rotate(-45deg)}
+[data-magnetic]{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--border);background:var(--bg2);padding:1rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;gap:0;animation:mq 38s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{font-family:var(--font-h);font-weight:800;font-size:1.15rem;white-space:nowrap;padding-inline:1.4rem;display:inline-flex;align-items:center;gap:2.8rem}
+.mq-track span:after{content:"✦";color:var(--primary);font-size:.85rem}
+@keyframes mq{to{transform:translateX(50%)}}
+/* section headings */
+.h-reveal{overflow:hidden;padding-block:.1em;margin-block:-.1em}
+.h-reveal>span{display:inline-block}
+.motion-on .h-reveal>span{transform:translateY(105%);transition:transform .95s cubic-bezier(.19,1,.22,1)}
+.motion-on .h-reveal.in>span{transform:none}
+/* cards */
+.reveal{animation:none}
+.motion-on .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.motion-on .reveal.in{opacity:1;transform:none}
+.motion-on .card.hover.in{transition:transform .25s,border-color .2s,opacity .8s}
+/* word fill */
+.word-fill .w{transition:color .35s}
+.motion-on .word-fill .w{color:var(--faint)}
+.motion-on .word-fill .w.lit{color:var(--text)}
+/* CTA band */
+.cta-band{display:block;overflow:hidden;padding:2.4rem 0;border-block:1px solid var(--border);background:var(--primary);color:var(--primary-ink)}
+.cta-band .mq-track{animation-duration:26s}
+.cta-band .mq-track span{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:900;gap:3rem}
+.cta-band .mq-track span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--primary-ink)}
+.cta-band .mq-track span:after{color:var(--primary-ink);font-size:.5em}
+.cta-band:hover .mq-track{animation-duration:60s}
+/* cursor */
+.cur-ring,.cur-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:500;opacity:0;transition:opacity .3s}
+body.cur-on .cur-ring,body.cur-on .cur-dot{opacity:1}
+body.cur-off .cur-ring,body.cur-off .cur-dot{display:none}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--primary)}
+.cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px}
+.cur-ring span{position:absolute;inset:0;border:1.5px solid var(--primary);border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:var(--primary-ink);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s}
+.cur-ring.hover span{transform:scale(1.6);background:var(--primary-soft)}
+.cur-ring span{transition:inset .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s}
+.cur-ring.label span{inset:-22px;background:var(--text);color:var(--bg);border-color:transparent;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){#preloader{display:none}.mq-track,.spin-badge svg{animation:none}}
+@media(max-width:860px){.spin-badge{width:104px;height:104px;bottom:-24px;inset-inline-start:auto;inset-inline-end:12px}.hero h1.split .ln:nth-child(2){padding-inline-start:0}}
 </style>
 </head>
 <body>
 <div id="app"><div class="boot"><div class="col center"><div class="logo" style="justify-content:center"><span class="logo-mark">ن</span>نقلة</div><div class="muted small">جارٍ تهيئة المنصة…</div></div></div></div>
+<div id="preloader" aria-hidden="true"><div class="pl-inner"><span class="logo-mark pl-mark">ن</span><span class="pl-word">نقلة</span></div><div class="pl-bar"><i></i></div></div>
+<div id="scroll-progress" aria-hidden="true"></div>
 <div id="modal-root"></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصور">
@@ -299,6 +378,7 @@ pre.code{background:#0b0e15;color:#d6deeb;border:1px solid var(--border);border-
   <button class="lb-btn lb-next" data-action="lb-next" aria-label="التالي">‹</button>
 </div>
 <script>
+window.__plStart = performance.now();
 'use strict';
 /* =====================================================================
    NAQLA | نقلة — منصة تعليمية لمدرب واحد
@@ -669,7 +749,7 @@ const SETTINGS_FIELDS = [
     { key: 'coachImageFileId', label: 'صورة المدرب', type: 'image', visibility: 'public' }, { key: 'heroImageFileId', label: 'صورة الواجهة', type: 'image', visibility: 'public' },
     { key: 'email', label: 'البريد', type: 'email' }, { key: 'whatsapp', label: 'واتساب', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' },
     { key: 'facebook', label: 'فيسبوك', type: 'url' }, { key: 'youtube', label: 'يوتيوب', type: 'url' }, { key: 'instagram', label: 'إنستجرام', type: 'url' },
-    { key: 'footerText', label: 'نص التذييل', type: 'text', max: 200 }, { key: 'reviewsAllowEdit', label: 'السماح للطالب بتعديل رأيه', type: 'bool' }, { key: 'reviewsMaxPerStudent', label: 'أقصى عدد آراء لكل طالب', type: 'number', min: 1, max: 10 },
+    { key: 'footerText', label: 'نص التذييل', type: 'text', max: 200 }, { key: 'animations', label: 'تفعيل الحركات والأنيميشن في الموقع', type: 'bool', hint: 'تتوقف تلقائيًا لمن فعّل «تقليل الحركة» في جهازه' }, { key: 'reviewsAllowEdit', label: 'السماح للطالب بتعديل رأيه', type: 'bool' }, { key: 'reviewsMaxPerStudent', label: 'أقصى عدد آراء لكل طالب', type: 'number', min: 1, max: 10 },
   ];
 // قائمة الموارد المسموح بالـ rel إليها (للخيارات في الواجهة)
 const REL_LABEL = { courses: 'title', lectures: 'title', videos: 'title', contests: 'title', packages: 'name', students: 'name', videoGroups: 'title', albums: 'title' };
@@ -756,7 +836,7 @@ const Server = (() => {
       siteName: 'NAQLA | نقلة', tagline: 'نقلة حقيقية في مهاراتك — من الأساسيات إلى الاحتراف',
       coachName: 'م. أحمد سامي', coachTitle: 'مدرب تحليل بيانات وذكاء أعمال', coachBio: 'أكثر من 10 سنوات خبرة في تحليل البيانات وبناء لوحات المعلومات للشركات، درّب أكثر من 5,000 متدرب في مصر والوطن العربي.',
       coachImageFileId: null, heroImageFileId: null, email: 'hello@naqla.local', whatsapp: '+201000000000', facebook: '', youtube: '', instagram: '',
-      footerText: 'جميع الحقوق محفوظة', reviewsAllowEdit: true, reviewsMaxPerStudent: 1, currency: 'ج.م', timezone: 'Africa/Cairo',
+      footerText: 'جميع الحقوق محفوظة', animations: true, reviewsAllowEdit: true, reviewsMaxPerStudent: 1, currency: 'ج.م', timezone: 'Africa/Cairo',
       faq: [
         { q: 'كيف أشترك في باقة؟', a: 'اختر الباقة المناسبة، ثم ادفع عبر InstaPay أو Vodafone Cash وارفع إثبات الدفع، أو ادفع إلكترونيًا ويتم التفعيل تلقائيًا.' },
         { q: 'متى يتم تفعيل اشتراكي بعد التحويل اليدوي؟', a: 'تتم مراجعة إثبات الدفع خلال 24 ساعة كحد أقصى، وستصلك رسالة إشعار عند القبول.' },
@@ -770,7 +850,7 @@ const Server = (() => {
       sections: [s('hero', 'نقلة حقيقية في مهاراتك', 'تعلّم بخطة واضحة، محاضرات مباشرة، وفيديوهات مسجلة تحت إشراف مدربك.'), s('about', 'نبذة عن المدرب'), s('programs', 'البرامج التعليمية', 'كورسات مصممة لتنقلك خطوة بخطوة'),
       s('packages', 'الباقات', 'اختر ما يناسب هدفك'), s('lectures', 'المحاضرات القادمة', 'مواعيد البث المباشر', 4), s('videos', 'الفيديوهات المسجلة', 'شاهد في أي وقت', 6),
       s('reviews', 'آراء الطلاب', 'تجارب حقيقية', 6), s('gallery', 'معرض الصور', '', 6), s('contests', 'المسابقات', 'نافس واربح', 3), s('achievements', 'إنجازات الطلاب', '', 8),
-      s('faq', 'الأسئلة الشائعة'), s('footer', 'تواصل معنا')],
+      s('faq', 'الأسئلة الشائعة'), s('cta', 'ابدأ نقلتك الآن'), s('footer', 'تواصل معنا')],
       nav: [{ key: 'home', label: 'الرئيسية', href: '#/', visible: true }, { key: 'programs', label: 'البرامج', href: '#/s/programs', visible: true },
       { key: 'packages', label: 'الباقات', href: '#/packages', visible: true }, { key: 'lectures', label: 'المحاضرات', href: '#/s/lectures', visible: true },
       { key: 'gallery', label: 'المعرض', href: '#/gallery', visible: true }, { key: 'reviews', label: 'الآراء', href: '#/reviews', visible: true },
@@ -1555,7 +1635,7 @@ const Server = (() => {
     ['coachImageFileId', 'heroImageFileId'].forEach(k => { if (ctx.data[k]) attachFiles('settings', 'site', { visibility: 'public', label: k }, ctx.data[k]); });
     db.settings = { ...db.settings, ...ctx.data, faq }; audit(ctx, 'SETTINGS_UPDATE', 'settings', 'site', b, db.settings); return db.settings;
   }));
-  const SECTION_TYPES = ['hero', 'about', 'programs', 'packages', 'lectures', 'videos', 'reviews', 'gallery', 'contests', 'achievements', 'faq', 'footer', 'custom'];
+  const SECTION_TYPES = ['cta', 'hero', 'about', 'programs', 'packages', 'lectures', 'videos', 'reviews', 'gallery', 'contests', 'achievements', 'faq', 'footer', 'custom'];
   route('GET', '/api/admin/layout', adminMw, () => ({ ...db.layout, dirty: JSON.stringify(db.layout.draft) !== JSON.stringify(db.layout.published), types: SECTION_TYPES }));
   route('PUT', '/api/admin/layout', adminMw, (ctx) => {
     const d = ctx.body?.draft; if (!d || !Array.isArray(d.sections) || !Array.isArray(d.nav)) throw new HttpError(400, 'VALIDATION', 'بنية غير صالحة');
@@ -1831,7 +1911,7 @@ async function render(soft = false) {
       app.innerHTML = devBar() + publicHeader(home, path) + `<main id="main">${html}</main>` + (r.noFooter ? '' : miniFooter(home));
     } catch (e) { if (seq !== renderSeq) return; app.innerHTML = devBar() + publicHeader(State.home, path) + `<main class="container mt4">${errorBox(e)}</main>`; }
   }
-  hydrateMedia(app); tickCountdowns(); r.after?.(params, query);
+  hydrateMedia(app); tickCountdowns(); Motion.mount(app, r.layout === 'admin'); r.after?.(params, query);
   if (!soft) { if (path.startsWith('/s/')) setTimeout(() => $(`#sec-${params.section}`)?.scrollIntoView({ behavior: 'smooth' }), 60); else window.scrollTo(0, 0); }
   document.title = (State.home?.settings?.siteName || 'NAQLA | نقلة');
 }
@@ -1871,20 +1951,22 @@ const lectureCard = (l, extra = '') => `<div class="card reveal"><div class="row
   <h3 class="mt1" style="font-size:1.1rem">${esc(l.title)}</h3>
   <div class="muted small">🕒 ${esc(fmtDateTime(l.startAt, l.timezone))} <span class="faint">(${esc(l.timezone)})</span>${l.postponedFrom ? `<br><span class="faint xs">كانت: ${esc(fmtDateTime(l.postponedFrom, l.timezone))}</span>` : ''}</div>
   ${['UPCOMING', 'POSTPONED'].includes(l.state) ? `<div class="mt2">${countdownHtml(l.startAt)}</div>` : ''}${extra}</div>`;
-const videoCard = (v, locked) => `<a class="card hover reveal" href="#/me/videos/${v.id}"><div class="card-media">${img(v.coverFileId, v.title)}${locked ? '<div class="lock-overlay">🔒 يتطلب اشتراك</div>' : ''}</div>
+const videoCard = (v, locked) => `<a class="card hover reveal" data-cursor="${locked ? 'افتح' : 'شاهد'}" href="#/me/videos/${v.id}"><div class="card-media">${img(v.coverFileId, v.title)}${locked ? '<div class="lock-overlay">🔒 يتطلب اشتراك</div>' : ''}</div>
   <div class="xs faint">${esc(v.courseTitle || '')}${v.groupTitle ? ' · ' + esc(v.groupTitle) : ''}</div><h4 class="mt1" style="font-size:1rem">${esc(v.title)}</h4><div class="xs muted">⏱ ${fmtNum(v.duration || 0)} دقيقة</div></a>`;
 const reviewCard = (r) => `<div class="card review-card reveal"><div class="row">${r.photoFileId ? `<div class="fill" style="width:44px;height:44px;border-radius:50%;overflow:hidden">${img(r.photoFileId, r.name)}</div>` : `<div style="width:44px;height:44px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:900">${esc(r.name[0] || '؟')}</div>`}<div><b>${esc(r.name)}</b><div>${stars(r.rating)}</div></div></div><p class="mt2 mb2" style="margin-bottom:0">“${esc(r.comment)}”</p></div>`;
-const secHead = (s, link = '') => `<div class="sec-head"><div><div class="eyebrow">${esc(ENUMS_SECTION[s.type] || '')}</div><h2>${esc(s.title)}</h2>${s.subtitle ? `<div class="muted">${esc(s.subtitle)}</div>` : ''}</div>${link}</div>`;
-const ENUMS_SECTION = { hero: 'الرئيسية', about: 'المدرب', programs: 'البرامج', packages: 'الأسعار', lectures: 'مباشر', videos: 'مسجل', reviews: 'آراء', gallery: 'المعرض', contests: 'تحديات', achievements: 'إنجازات', faq: 'أسئلة', footer: 'تواصل', custom: 'قسم' };
+const secHead = (s, link = '') => `<div class="sec-head"><div><div class="eyebrow">${esc(ENUMS_SECTION[s.type] || '')}</div><h2 class="h-reveal"><span>${esc(s.title)}</span></h2>${s.subtitle ? `<div class="muted">${esc(s.subtitle)}</div>` : ''}</div>${link}</div>`;
+const ENUMS_SECTION = { cta: 'ابدأ', hero: 'الرئيسية', about: 'المدرب', programs: 'البرامج', packages: 'الأسعار', lectures: 'مباشر', videos: 'مسجل', reviews: 'آراء', gallery: 'المعرض', contests: 'تحديات', achievements: 'إنجازات', faq: 'أسئلة', footer: 'تواصل', custom: 'قسم' };
 
 const SECTION_RENDER = {
-  hero: (s, h) => `<section class="hero" id="sec-hero"><div class="container hero-grid"><div class="reveal">
-      <div class="eyebrow">${esc(h.settings.coachName)} · ${esc(h.settings.coachTitle || '')}</div>
-      <h1>${esc(s.title).replace(/(\S+)\s*$/, '<em>$1</em>')}</h1><p class="muted" style="font-size:1.12rem;max-width:560px">${esc(s.subtitle || h.settings.tagline)}</p>
-      <div class="row wrap mt3"><a class="btn btn-primary btn-lg" href="#/packages">اختر باقتك</a><a class="btn btn-lg" href="${State.user ? (State.user.role === 'ADMIN' ? '#/admin' : '#/me') : '#/register'}">${State.user ? 'اذهب إلى حسابك' : 'أنشئ حسابًا مجانيًا'}</a></div>
-      <div class="stat-strip"><div><b>${fmtNum(h.stats.students)}+</b><span class="muted small">طالب</span></div><div><b>${fmtNum(h.stats.courses)}</b><span class="muted small">كورس</span></div><div><b>${fmtNum(h.stats.videos)}</b><span class="muted small">فيديو مسجل</span></div><div><b>${fmtNum(h.stats.lectures)}</b><span class="muted small">محاضرة مباشرة</span></div></div>
-    </div><div class="hero-art reveal">${img(s.bgFileId || h.settings.heroImageFileId, 'واجهة نقلة')}</div></div></section>`,
-  about: (s, h) => `<section class="sec" id="sec-about"><div class="container hero-grid" style="grid-template-columns:.8fr 1.2fr"><div class="hero-art" style="transform:rotate(2deg);aspect-ratio:4/5">${img(h.settings.coachImageFileId, h.settings.coachName)}</div><div>${secHead(s)}<h3>${esc(h.settings.coachName)}</h3><div class="badge b-accent">${esc(h.settings.coachTitle || '')}</div><p class="muted mt2" style="white-space:pre-line;font-size:1.05rem">${esc(h.settings.coachBio)}</p>
+  hero: (s, h) => `<section class="hero" id="sec-hero"><canvas class="hero-field" aria-hidden="true"></canvas><div class="container hero-grid"><div>
+      <div class="eyebrow h-fade">${esc(h.settings.coachName)}${h.settings.coachTitle ? ' — ' + esc(h.settings.coachTitle) : ''}</div>
+      <h1 class="split" aria-label="${esc(s.title)}">${splitLines(s.title).map(l => `<span class="ln" aria-hidden="true"><span>${esc(l)}</span></span>`).join('')}</h1><p class="muted h-fade" style="font-size:1.12rem;max-width:560px">${esc(s.subtitle || h.settings.tagline)}</p>
+      <div class="row wrap mt3 h-fade"><a class="btn btn-primary btn-lg" href="#/packages" data-magnetic>اختر باقتك</a><a class="btn btn-lg" href="${State.user ? (State.user.role === 'ADMIN' ? '#/admin' : '#/me') : '#/register'}" data-magnetic>${State.user ? 'اذهب إلى حسابك' : 'أنشئ حسابًا مجانيًا'}</a></div>
+      <div class="stat-strip h-fade"><div><b data-count="${h.stats.students}" data-suffix="+">${fmtNum(h.stats.students)}+</b><span class="muted small">طالب</span></div><div><b data-count="${h.stats.courses}">${fmtNum(h.stats.courses)}</b><span class="muted small">كورس</span></div><div><b data-count="${h.stats.videos}">${fmtNum(h.stats.videos)}</b><span class="muted small">فيديو مسجل</span></div><div><b data-count="${h.stats.lectures}">${fmtNum(h.stats.lectures)}</b><span class="muted small">محاضرة مباشرة</span></div></div>
+    </div><div class="hero-art-wrap"><div class="hero-art">${img(s.bgFileId || h.settings.heroImageFileId, 'واجهة نقلة')}</div>
+      <a class="spin-badge" href="#/packages" aria-label="عرض الباقات" data-cursor="الباقات"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badge-circle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text direction="ltr"><textPath href="#badge-circle">تعلّم ✦ طبّق ✦ انطلق ✦ نقلتك تبدأ هنا ✦</textPath></text></svg><span class="arrow">↖</span></a></div></div></section>
+    <div class="marquee" aria-hidden="true"><div class="mq-track">${[0, 1].map(() => marqueeItems(h).map(t => `<span>${esc(t)}</span>`).join('')).join('')}</div></div>`,
+  about: (s, h) => `<section class="sec" id="sec-about"><div class="container hero-grid" style="grid-template-columns:.8fr 1.2fr"><div class="hero-art" style="transform:rotate(2deg);aspect-ratio:4/5">${img(h.settings.coachImageFileId, h.settings.coachName)}</div><div>${secHead(s)}<h3>${esc(h.settings.coachName)}</h3><div class="badge b-accent">${esc(h.settings.coachTitle || '')}</div><p class="mt2 word-fill" style="white-space:pre-line;font-size:1.3rem;line-height:1.8;font-weight:500">${esc(h.settings.coachBio)}</p>
     <div class="row wrap mt2">${h.settings.whatsapp ? `<a class="btn btn-sm" href="https://wa.me/${esc(h.settings.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">واتساب</a>` : ''}${['facebook', 'youtube', 'instagram'].filter(k => h.settings[k]).map(k => `<a class="btn btn-sm" href="${esc(h.settings[k])}" target="_blank" rel="noopener">${k}</a>`).join('')}</div></div></div></section>`,
   programs: (s, h) => `<section class="sec alt" id="sec-programs"><div class="container">${secHead(s)}${h.courses.length ? `<div class="grid auto-grid">${h.courses.slice(0, s.limit).map(c => `<div class="card hover reveal"><div class="card-media">${img(c.imageFileId, c.title)}</div><div class="row between"><span class="badge">${esc(c.level || '')}</span><span class="xs faint">🎬 ${fmtNum(c.videos)} · 🗓️ ${fmtNum(c.lectures)}</span></div><h3 class="mt1" style="font-size:1.1rem">${esc(c.title)}</h3><p class="muted small mb2">${esc(c.description || '')}</p></div>`).join('')}</div>` : empty('لا توجد كورسات منشورة بعد')}</div></section>`,
   packages: (s, h) => `<section class="sec" id="sec-packages"><div class="container">${secHead(s, '<a class="btn btn-ghost" href="#/packages">المقارنة الكاملة ←</a>')}${h.packages.length ? `<div class="grid g3">${h.packages.slice(0, s.limit).map(packageCard).join('')}</div>` : empty('لا توجد باقات متاحة حاليًا')}</div></section>`,
@@ -1896,9 +1978,12 @@ const SECTION_RENDER = {
   achievements: (s, h) => h.achievements.length ? `<section class="sec" id="sec-achievements"><div class="container">${secHead(s)}<div class="photo-grid">${h.achievements.slice(0, s.limit).map(p => photoTile(p, 'ach')).join('')}</div></div></section>` : '',
   faq: (s, h) => h.settings.faq?.length ? `<section class="sec alt" id="sec-faq"><div class="container" style="max-width:820px">${secHead(s)}<div class="faq">${h.settings.faq.map(f => `<details><summary>${esc(f.q)}</summary><p class="muted mb2" style="margin-bottom:0">${esc(f.a)}</p></details>`).join('')}</div></div></section>` : '',
   footer: (s, h) => `<footer class="site" id="sec-footer"><div class="container grid g3"><div>${logoHtml(h.settings.siteName)}<p class="muted small mt2">${esc(h.settings.tagline)}</p></div><div><h4>${esc(s.title)}</h4><div class="col small muted">${h.settings.email ? `<a href="mailto:${esc(h.settings.email)}">✉️ ${esc(h.settings.email)}</a>` : ''}${h.settings.whatsapp ? `<a href="https://wa.me/${esc(h.settings.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">💬 ${esc(h.settings.whatsapp)}</a>` : ''}</div></div><div><h4>روابط</h4><div class="col small muted">${(h.layout.nav || []).filter(n => n.visible).map(n => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join('')}</div></div></div></footer>`,
+  cta: (s) => `<a class="cta-band" href="#/packages" aria-label="${esc(s.title)}" data-cursor="اشترك"><div class="mq-track">${Array.from({ length: 8 }, () => `<span>${esc(s.title)}</span>`).join('')}</div></a>`,
   custom: (s) => `<section class="sec" id="sec-${esc(s.id)}"><div class="container">${secHead(s)}<div class="card" style="white-space:pre-line">${esc(s.body)}</div></div></section>`,
 };
-const albumCard = (a) => `<a class="card hover album-card reveal" href="#/gallery/${a.id}"><div class="card-media">${img(a.coverFileId, a.title)}</div><div class="row between"><h3 style="font-size:1.05rem;margin:0">${esc(a.title)}</h3><span class="badge">${fmtNum(a.count)} صورة</span></div><div class="muted small">${esc(a.description || '')}</div></a>`;
+function splitLines(t) { const w = String(t || '').trim().split(/\s+/); if (w.length <= 2) return [w.join(' ')]; const n = Math.min(3, Math.ceil(w.length / 2)); const per = Math.ceil(w.length / n); return Array.from({ length: n }, (_, i) => w.slice(i * per, (i + 1) * per).join(' ')).filter(Boolean); }
+const marqueeItems = (h) => [...h.courses.map(c => c.title), 'محاضرات مباشرة', 'فيديوهات مسجلة', 'مسابقات وجوائز', 'متابعة من المدرب'];
+const albumCard = (a) => `<a class="card hover album-card reveal" data-cursor="عرض" href="#/gallery/${a.id}"><div class="card-media">${img(a.coverFileId, a.title)}</div><div class="row between"><h3 style="font-size:1.05rem;margin:0">${esc(a.title)}</h3><span class="badge">${fmtNum(a.count)} صورة</span></div><div class="muted small">${esc(a.description || '')}</div></a>`;
 const photoTile = (p, group) => `<div class="ph" data-action="lightbox" data-group="${group}" data-fid="${esc(p.fileId)}" data-cap="${esc(p.title || '')}">${img(p.fileId, p.title)}${p.title ? `<div class="cap">${esc(p.title)}</div>` : ''}</div>`;
 function wrapSectionBg(s, html) { if (!s.bgFileId || s.type === 'hero' || !html) return html; return `<div style="position:relative;overflow:hidden"><div style="position:absolute;inset:0;opacity:.12;pointer-events:none">${img(s.bgFileId, '', '', '').replace('<img', '<img style="width:100%;height:100%;object-fit:cover"')}</div>${html}</div>`; }
 
@@ -2086,6 +2171,136 @@ Changes.upload = async (input) => {
   input.value = ''; hydrateMedia(wrap);
 };
 Actions['rm-upload'] = (el) => { const wrap = el.closest('[data-upload-field]'); const hidden = $('input[type=hidden]', wrap); const fid = el.dataset.fid; if (wrap.dataset.multi === '1') hidden.value = JSON.stringify(JSON.parse(hidden.value || '[]').filter(x => x !== fid)); else hidden.value = ''; el.closest('.thumb').remove(); };
+
+/* =====================================================================
+   MOTION — طبقة الحركة للموقع العام
+   - تحترم prefers-reduced-motion وإعداد "تفعيل الحركات" من لوحة الإدارة.
+   - لا تقسّم الكلمات العربية إلى حروف (حتى لا يتكسر اتصال الحروف)؛ الحركة على مستوى السطر والكلمة.
+   ===================================================================== */
+const Motion = (() => {
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const enabled = () => !reduced() && State.home?.settings?.animations !== false;
+  let io = null, raf = 0, fillEls = [], booted = false, cursor = null;
+
+  /* ---------- شاشة البداية ---------- */
+  function ready() {
+    const pl = $('#preloader'); if (!pl) return;
+    const wait = Math.max(0, 1150 - (performance.now() - (window.__plStart || 0)));
+    setTimeout(() => { pl.classList.add('done'); setTimeout(() => pl.remove(), 900); document.documentElement.classList.add('loaded'); }, reduced() ? 0 : wait);
+  }
+
+  /* ---------- حقل الخطوط المتحركة في الواجهة ---------- */
+  function field(canvas) {
+    const ctx = canvas.getContext('2d'); if (!ctx) return;
+    const css = getComputedStyle(document.documentElement);
+    const light = document.documentElement.dataset.theme === 'light';
+    const [r, g, b] = light ? [196, 122, 0] : [255, 176, 32];
+    let w = 0, h = 0, dpr = 1, parts = [], visible = true, mouse = { x: -999, y: -999 };
+    void css;
+    const make = (fresh) => ({ x: Math.random() * (w + 200), y: fresh ? h + Math.random() * 60 : Math.random() * h, len: 18 + Math.random() * 70, sp: .35 + Math.random() * 1.1, a: .08 + Math.random() * .38, lw: Math.random() < .12 ? 1.6 : .8 });
+    function size() {
+      const rect = canvas.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = rect.width; h = rect.height; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(170, Math.round(w * h / 7800)); parts = Array.from({ length: n }, () => make(false));
+    }
+    // الاتجاه: لأعلى ونحو اليسار = "للأمام" في القراءة العربية
+    const dx = -.52, dy = -.86;
+    function frame() {
+      if (!canvas.isConnected) return;
+      raf = requestAnimationFrame(frame);
+      if (!visible || document.hidden) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.x += dx * p.sp * 1.6; p.y += dy * p.sp * 1.6;
+        const mx = p.x - mouse.x, my = p.y - mouse.y, d2 = mx * mx + my * my;
+        if (d2 < 140 * 140) { const f = (1 - Math.sqrt(d2) / 140) * 2.2; p.x += (mx / 140) * f; p.y += (my / 140) * f; }
+        if (p.y + p.len < 0 || p.x + p.len < -40) Object.assign(p, make(true));
+        const grad = ctx.createLinearGradient(p.x, p.y, p.x - dx * p.len, p.y - dy * p.len);
+        grad.addColorStop(0, `rgba(${r},${g},${b},${p.a})`); grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.strokeStyle = grad; ctx.lineWidth = p.lw; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - dx * p.len, p.y - dy * p.len); ctx.stroke();
+      }
+    }
+    size(); frame();
+    const host = canvas.parentElement;
+    host.addEventListener('pointermove', (e) => { const rc = canvas.getBoundingClientRect(); mouse = { x: e.clientX - rc.left, y: e.clientY - rc.top }; });
+    host.addEventListener('pointerleave', () => { mouse = { x: -999, y: -999 }; });
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(canvas);
+    const ro = new ResizeObserver(() => { if (!canvas.isConnected) return ro.disconnect(); size(); }); ro.observe(canvas);
+  }
+
+  /* ---------- العدادات ---------- */
+  function count(el) {
+    const to = +el.dataset.count || 0, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtNum(Math.round(to * e)) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- تلوين النص كلمة كلمة أثناء التمرير ---------- */
+  function prepFill(el) {
+    if (el.dataset.split) return; el.dataset.split = '1';
+    el.innerHTML = el.textContent.split(/(\s+)/).map(t => /^\s+$/.test(t) ? t : `<span class="w">${esc(t)}</span>`).join('');
+    el._words = $$('.w', el);
+  }
+  function onScroll() {
+    if (raf === -1) return;
+    cancelAnimationFrame(onScroll._r); onScroll._r = requestAnimationFrame(() => {
+      const doc = document.documentElement, max = doc.scrollHeight - innerHeight;
+      const bar = $('#scroll-progress'); if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      fillEls = fillEls.filter(el => el.isConnected);
+      fillEls.forEach(el => { const r = el.getBoundingClientRect(); const k = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35))); const n = Math.round(k * el._words.length); el._words.forEach((w, i) => w.classList.toggle('lit', i < n)); });
+      $$('.pub-header').forEach(hd => hd.classList.toggle('scrolled', scrollY > 24));
+    });
+  }
+
+  /* ---------- أزرار مغناطيسية ---------- */
+  function magnetic(el) {
+    if (!matchMedia('(pointer:fine)').matches) return;
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  }
+
+  /* ---------- مؤشر الماوس ---------- */
+  function initCursor() {
+    if (cursor || !matchMedia('(pointer:fine)').matches) return;
+    const ring = document.createElement('div'); ring.className = 'cur-ring'; ring.setAttribute('aria-hidden', 'true'); ring.innerHTML = '<span></span>';
+    const dot = document.createElement('div'); dot.className = 'cur-dot'; dot.setAttribute('aria-hidden', 'true');
+    document.body.append(ring, dot); cursor = { ring, dot };
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+    addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px)`; document.body.classList.add('cur-on'); }, { passive: true });
+    document.addEventListener('pointerleave', () => document.body.classList.remove('cur-on'));
+    addEventListener('pointerover', (e) => {
+      const lab = e.target.closest?.('[data-cursor]'); const act = e.target.closest?.('a,button,[data-action],label,input,select,textarea');
+      ring.classList.toggle('label', !!lab); ring.classList.toggle('hover', !lab && !!act); $('span', ring).textContent = lab ? lab.dataset.cursor : '';
+    });
+    (function loop() { rx += (x - rx) * .18; ry += (y - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
+  }
+
+  /* ---------- التركيب بعد كل عرض ---------- */
+  function fitBadge(root) {
+    $$('.spin-badge text', root).forEach(t => { try { t.style.fontSize = '11px'; const len = t.getComputedTextLength(); if (len > 0) t.style.fontSize = (11 * 286 / len).toFixed(2) + 'px'; } catch { } });
+  }
+  function mount(root, isAdmin) {
+    fitBadge(root);
+    const on = enabled() && !isAdmin;
+    document.documentElement.classList.toggle('motion-on', on);
+    document.body.classList.toggle('cur-off', !on);
+    io?.disconnect();
+    if (!booted) { booted = true; addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll, { passive: true }); }
+    if (!on) { $$('[data-count]', root).forEach(el => el.textContent = fmtNum(+el.dataset.count) + (el.dataset.suffix || '')); fillEls = []; onScroll(); return; }
+    initCursor();
+    $$('.grid', root).forEach(g => Array.from(g.children).forEach((c, i) => c.style.setProperty('--i', i % 8)));
+    io = new IntersectionObserver((ents) => ents.forEach(en => {
+      if (!en.isIntersecting) return; const el = en.target; el.classList.add('in'); io.unobserve(el);
+      if (el.dataset.count) count(el);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+    $$('.reveal,.h-reveal,[data-count],.marquee,.cta-band', root).forEach(el => io.observe(el));
+    const hero = $('.hero', root); if (hero) { requestAnimationFrame(() => setTimeout(() => hero.classList.add('go'), document.documentElement.classList.contains('loaded') ? 60 : 900)); const cv = $('.hero-field', hero); if (cv) field(cv); }
+    $$('[data-magnetic]', root).forEach(magnetic);
+    fillEls = $$('.word-fill', root); fillEls.forEach(prepFill);
+    onScroll();
+  }
+  return { mount, ready, enabled };
+})();
 
 /* ============================== ADMIN UI ============================== */
 const ADMIN_NAV = [
@@ -2365,7 +2580,7 @@ page('/admin/settings', async () => {
   setTitle('إعدادات الموقع'); const s = await GET('/api/admin/settings');
   const group = (title, keys) => `<div class="card mb2"><h3 class="mt0">${title}</h3><div class="grid g2">${SETTINGS_FIELDS.filter(f => keys.includes(f.key)).map(f => renderField(f, s[f.key], {})).join('')}</div></div>`;
   return `<div class="page-head"><h1>🛠️ إعدادات الموقع</h1><button class="btn btn-primary" type="submit" form="settings-form">حفظ الإعدادات</button></div><form id="settings-form" data-form="settings" novalidate>
-   ${group('الهوية', ['siteName', 'tagline', 'heroImageFileId'])}${group('المدرب', ['coachName', 'coachTitle', 'coachBio', 'coachImageFileId'])}${group('التواصل', ['email', 'whatsapp', 'facebook', 'youtube', 'instagram', 'footerText'])}${group('آراء الطلاب', ['reviewsAllowEdit', 'reviewsMaxPerStudent'])}
+   ${group('الهوية', ['siteName', 'tagline', 'heroImageFileId'])}${group('المدرب', ['coachName', 'coachTitle', 'coachBio', 'coachImageFileId'])}${group('التواصل', ['email', 'whatsapp', 'facebook', 'youtube', 'instagram', 'footerText'])}${group('الحركة والأنيميشن', ['animations'])}${group('آراء الطلاب', ['reviewsAllowEdit', 'reviewsMaxPerStudent'])}
    <div class="card"><div class="row between"><h3 class="mt0">الأسئلة الشائعة</h3><button type="button" class="btn btn-sm" data-action="faq-add">+ سؤال</button></div><div id="faq-list" class="col mt2">${(s.faq || []).map(faqRow).join('')}</div></div></form>`;
 }, A);
 const faqRow = (f = { q: '', a: '' }) => `<div class="card faq-row" style="background:var(--surface2);padding:.8rem"><div class="row"><input class="input grow" data-q placeholder="السؤال" value="${esc(f.q)}"><button type="button" class="btn btn-sm btn-danger" data-action="faq-del" aria-label="حذف">🗑</button></div><textarea class="input mt1" data-a placeholder="الإجابة">${esc(f.a)}</textarea></div>`;
@@ -2374,7 +2589,7 @@ Actions['faq-del'] = (el) => el.closest('.faq-row').remove();
 Forms.settings = async (f) => { const data = collectForm(f, SETTINGS_FIELDS); const v = validate(SETTINGS_FIELDS, data, { partial: true }); if (!v.ok) { showFormErrors(f, v.errors); return; } data.faq = $$('.faq-row', f).map(r => ({ q: $('[data-q]', r).value.trim(), a: $('[data-a]', r).value.trim() })).filter(x => x.q && x.a); await PUT('/api/admin/settings', data); invalidate(); toast('تم حفظ الإعدادات'); };
 
 /* ------------------------------ Layout builder ------------------------------ */
-const SECTION_NAMES = { hero: 'Hero', about: 'نبذة عن المدرب', programs: 'البرامج التعليمية', packages: 'الباقات', lectures: 'المحاضرات القادمة', videos: 'الفيديوهات المسجلة', reviews: 'آراء الطلاب', gallery: 'معرض الصور', contests: 'المسابقات', achievements: 'إنجازات الطلاب', faq: 'الأسئلة الشائعة', footer: 'Footer', custom: 'قسم مخصص' };
+const SECTION_NAMES = { cta: 'شريط دعوة متحرك', hero: 'Hero', about: 'نبذة عن المدرب', programs: 'البرامج التعليمية', packages: 'الباقات', lectures: 'المحاضرات القادمة', videos: 'الفيديوهات المسجلة', reviews: 'آراء الطلاب', gallery: 'معرض الصور', contests: 'المسابقات', achievements: 'إنجازات الطلاب', faq: 'الأسئلة الشائعة', footer: 'Footer', custom: 'قسم مخصص' };
 page('/admin/layout', async () => {
   setTitle('ترتيب الصفحة الرئيسية'); const L = await GET('/api/admin/layout'); State.layoutDraft = clone(L.draft); State.layoutTypes = L.types; State.layoutDirty = L.dirty; State.layoutUnsaved = false;
   return `<div class="page-head"><div><h1>🧩 ترتيب الصفحة الرئيسية</h1><div class="muted small">آخر نشر: ${fmtDateTime(L.publishedAt)}</div></div><div class="row wrap"><button class="btn btn-ghost" data-action="layout-discard">تجاهل المسودة</button><button class="btn" data-action="layout-save">💾 حفظ المسودة</button><button class="btn" data-action="layout-preview">👁️ معاينة</button><button class="btn btn-primary" data-action="layout-publish">🚀 نشر</button></div></div>
@@ -2387,7 +2602,7 @@ function renderLayoutStatus() { const el = $('#layout-status'); if (!el) return;
 function renderLayoutLists() {
   const D = State.layoutDraft; if (!D || !$('#sec-list')) return; renderLayoutStatus();
   const ctrl = (list, i, n) => `<button class="btn btn-sm btn-ghost" data-action="ly-move" data-list="${list}" data-i="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="أعلى">▲</button><button class="btn btn-sm btn-ghost" data-action="ly-move" data-list="${list}" data-i="${i}" data-d="1" ${i === n - 1 ? 'disabled' : ''} aria-label="أسفل">▼</button>`;
-  $('#sec-list').innerHTML = D.sections.map((s, i) => `<div class="dnd-item ${s.visible ? '' : 'off'}" draggable="true" data-dnd="sections" data-idx="${i}"><span class="handle">⋮⋮</span><span class="badge">${esc(SECTION_NAMES[s.type])}</span><span class="grow"><b class="small">${esc(s.title)}</b>${s.subtitle ? `<div class="xs faint">${esc(trunc(s.subtitle, 50))}</div>` : ''}</span><span class="xs faint">${['hero', 'about', 'faq', 'footer', 'custom'].includes(s.type) ? '' : `${fmtNum(s.limit)} عناصر`}</span>${ctrl('sections', i, D.sections.length)}<label class="switch" title="إظهار/إخفاء"><input type="checkbox" ${s.visible ? 'checked' : ''} data-change="ly-toggle" data-list="sections" data-i="${i}"><span></span></label><button class="btn btn-sm" data-action="sec-edit" data-i="${i}">تعديل</button><button class="btn btn-sm btn-danger" data-action="ly-del" data-list="sections" data-i="${i}" aria-label="حذف">🗑</button></div>`).join('');
+  $('#sec-list').innerHTML = D.sections.map((s, i) => `<div class="dnd-item ${s.visible ? '' : 'off'}" draggable="true" data-dnd="sections" data-idx="${i}"><span class="handle">⋮⋮</span><span class="badge">${esc(SECTION_NAMES[s.type])}</span><span class="grow"><b class="small">${esc(s.title)}</b>${s.subtitle ? `<div class="xs faint">${esc(trunc(s.subtitle, 50))}</div>` : ''}</span><span class="xs faint">${['hero', 'about', 'faq', 'footer', 'custom', 'cta'].includes(s.type) ? '' : `${fmtNum(s.limit)} عناصر`}</span>${ctrl('sections', i, D.sections.length)}<label class="switch" title="إظهار/إخفاء"><input type="checkbox" ${s.visible ? 'checked' : ''} data-change="ly-toggle" data-list="sections" data-i="${i}"><span></span></label><button class="btn btn-sm" data-action="sec-edit" data-i="${i}">تعديل</button><button class="btn btn-sm btn-danger" data-action="ly-del" data-list="sections" data-i="${i}" aria-label="حذف">🗑</button></div>`).join('');
   $('#nav-list').innerHTML = D.nav.map((n, i) => `<div class="dnd-item ${n.visible ? '' : 'off'}" draggable="true" data-dnd="nav" data-idx="${i}"><span class="handle">⋮⋮</span><span class="grow"><b class="small">${esc(n.label)}</b><div class="xs faint mono">${esc(n.href)}</div></span>${ctrl('nav', i, D.nav.length)}<label class="switch"><input type="checkbox" ${n.visible ? 'checked' : ''} data-change="ly-toggle" data-list="nav" data-i="${i}"><span></span></label><button class="btn btn-sm" data-action="nav-edit" data-i="${i}">تعديل</button><button class="btn btn-sm btn-danger" data-action="ly-del" data-list="nav" data-i="${i}" aria-label="حذف">🗑</button></div>`).join('');
 }
 Actions['ly-move'] = (el) => { const arr = State.layoutDraft[el.dataset.list]; const i = +el.dataset.i, j = i + +el.dataset.d; [arr[i], arr[j]] = [arr[j], arr[i]]; markLayoutDirty(); renderLayoutLists(); };
@@ -2752,8 +2967,10 @@ page('/admin/docs', async (p, q) => {
     await refreshAuth();
     if (!IS_DEV) { const s = await GET('/api/setup/status'); if (s.needsSetup && !location.hash.startsWith('#/setup')) location.hash = '#/setup'; }
     await render();
+    Motion.ready();
   } catch (e) {
     console.error(e);
+    $('#preloader')?.remove();
     $('#app').innerHTML = `<div class="boot"><div class="empty" style="max-width:480px"><div class="ico">⚠️</div><b>تعذر تشغيل المنصة</b><div class="small mt1">${esc(e.message)}</div><div class="small mt1 muted">تأكد من تفعيل التخزين المحلي (localStorage/IndexedDB) في المتصفح.</div></div></div>`;
   }
 })();
