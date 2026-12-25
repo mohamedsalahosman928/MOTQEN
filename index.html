@@ -480,6 +480,249 @@ body.cur-off .cur-ring,body.cur-off .cur-dot{display:none}
 .tour-dots{display:flex;gap:8px}.tour-dots button{height:12px;border-radius:99px;border:0;padding:0;cursor:pointer;background:var(--border2);width:12px;transition:width .3s}.tour-dots button.on{width:34px;background:var(--accent)}
 @media(max-width:860px){.tour{grid-template-columns:1fr}.tour .t-art{order:-1}}
 @media (prefers-reduced-motion: reduce){.bunny *,.b-hop,.b-bob,.w-jump,.w-hug,.w-spin,.w-float,.ladder .bar.cur,.tour .t-text,#welcome .w-card{animation:none!important}.fx{display:none}}
+
+/* ===================== QAFZA 2: لغة الحركة والشخصيات ===================== */
+:root{--d-fast:150ms;--d-base:300ms;--d-enter:600ms;--e-out:cubic-bezier(.2,.8,.2,1);--e-move:cubic-bezier(.65,0,.25,1);--e-spring:cubic-bezier(.34,1.45,.5,1)}
+.h-font{font-family:var(--font-h)}
+.btn{transition:transform var(--d-fast) var(--e-out),background var(--d-base),border-color var(--d-base),box-shadow var(--d-base)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.card.hover{transition:transform var(--d-base) var(--e-out),box-shadow var(--d-base)}
+.card.hover:hover{transform:translateY(-4px)}
+.card.hover .card-media img{transition:transform var(--d-enter) var(--e-out)}
+.card.hover:hover .card-media img{transform:scale(1.05)}
+.toast{display:flex;gap:.5rem;align-items:center;animation:toastIn .45s var(--e-spring) both}
+@keyframes toastIn{from{transform:translateY(16px) scale(.94);opacity:0}}
+.toast .tick{flex-shrink:0;color:var(--ok)}
+.toast .tick path{stroke-dasharray:16;stroke-dashoffset:16;animation:tickDraw .45s .15s var(--e-out) forwards}
+@keyframes tickDraw{to{stroke-dashoffset:0}}
+.field.shake .input{animation:shakeX .45s var(--e-out)}
+@keyframes shakeX{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+html:not(.motion-on) .field.shake .input{animation:none}
+
+/* rig: الشخصيات عايشة */
+.kq .rg{transform-box:fill-box;transform-origin:50% 100%}
+.motion-on .kq .earL{animation:qEarL 3.4s cubic-bezier(.45,0,.55,1) infinite}
+.motion-on .kq .earR{animation:qEarR 3.4s .3s cubic-bezier(.45,0,.55,1) infinite}
+.motion-on .kq .eye{animation:qBlink 4.8s infinite;transform-origin:50% 50%}
+.motion-on .kq .must{animation:qMust 5.2s infinite;transform-origin:50% 50%}
+.motion-on .kq .brow{animation:qBrow 6.5s 1s infinite;transform-origin:50% 50%}
+.motion-on .kq .cane{animation:qTap 2.2s ease-in-out infinite;transform-origin:50% 0}
+.motion-on .kq .clapL{animation:qClapL .4s ease-in-out infinite}.motion-on .kq .clapR{animation:qClapR .4s ease-in-out infinite}
+.motion-on .kq .breathe{animation:qBreathe 2.6s ease-in-out infinite}
+@keyframes qEarL{50%{transform:rotate(-7deg)}}@keyframes qEarR{50%{transform:rotate(8deg)}}
+@keyframes qBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes qMust{0%,88%,100%{transform:none}91%{transform:scaleX(1.1) translateY(-1px)}94%{transform:scaleX(.95)}}
+@keyframes qBrow{0%,78%,100%{transform:none}83%,92%{transform:translateY(-5px)}}
+@keyframes qTap{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-14deg)}90%{transform:rotate(4deg)}}
+@keyframes qClapL{50%{transform:translateX(9px)}}@keyframes qClapR{50%{transform:translateX(-9px)}}
+@keyframes qBreathe{50%{transform:scale(1.04,.96)}}
+.motion-on .k-jump{animation:qJump 1.1s ease-in-out infinite;transform-origin:50% 100%}
+.motion-on .k-hop{animation:qHop 1s ease-in-out infinite;transform-origin:50% 100%}
+.motion-on .k-tilt{animation:qTilt 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes qJump{0%,100%{transform:none}15%{transform:scale(1.1,.9)}45%{transform:translateY(-26px) scale(.95,1.05)}75%{transform:scale(1.06,.94)}}
+@keyframes qHop{0%,100%{transform:none}40%{transform:translateY(-36px) scale(.95,1.06)}60%{transform:scale(1.08,.92)}}
+@keyframes qTilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.empty .ico{font-size:1rem}.empty-k{display:inline-block}
+.empty-k .zz{fill:var(--muted)}
+.motion-on .empty-k .z1{animation:qZ 2.4s infinite}.motion-on .empty-k .z2{animation:qZ 2.4s 1.2s infinite}
+@keyframes qZ{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(12px,-24px);opacity:0}}
+.lost{text-align:center;padding:4rem 1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;min-height:60vh;justify-content:center}
+
+/* أرنب الدخول */
+.auth-art .bunny .b-open{transform:translate(var(--ex,0),var(--ey,0));transition:transform .18s var(--e-out)}
+.motion-on .auth-art .bunny.sad{animation:qNo .8s var(--e-out)}
+.motion-on .auth-art .bunny.yay{animation:qYay .7s var(--e-spring)}
+@keyframes qNo{20%{transform:rotate(-10deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes qYay{0%{transform:none}30%{transform:scale(1.12,.86)}60%{transform:translateY(-40px) scale(.94,1.08)}100%{transform:none}}
+
+/* شريط التنقل */
+#nav-hop{position:fixed;top:0;left:0;right:0;height:3px;z-index:300;pointer-events:none;opacity:0;transition:opacity .2s}
+#nav-hop.on{opacity:1}
+#nav-hop .nh-bar{position:absolute;inset:0;background:linear-gradient(90deg,var(--accent),var(--primary));transform-origin:100% 50%;animation:nhBar 1.4s var(--e-move) infinite}
+#nav-hop .nh-k{position:absolute;top:4px;right:0;animation:nhK 1.4s linear infinite}
+#nav-hop .nh-k svg{display:block;animation:qHop .35s ease-in-out infinite}
+@keyframes nhBar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes nhK{from{right:0}to{right:calc(100% - 30px)}}
+::view-transition-old(root){animation:vtOut .22s var(--e-out) both}
+::view-transition-new(root){animation:vtIn .38s var(--e-out) both}
+@keyframes vtOut{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(12px)}}
+#preloader.fade-out{transition:opacity .7s .1s!important}
+#preloader.fade-out.done{transform:none;opacity:0}
+
+/* إيقاف الحركة خارج الشاشة / تبويب مخفي */
+.off .mq-track,.off.spin-badge svg,.off .racer *,.off .cf,.off .st,.tab-hidden .mq-track,.tab-hidden .kq *,.tab-hidden .racer *{animation-play-state:paused!important}
+.spin-badge svg{animation-duration:26s}.mq-track{animation-duration:60s}.cta-band .mq-track{animation-duration:40s}
+
+/* اسأل جدو */
+#ask-gp{position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:150;display:flex;align-items:center;gap:.5rem;background:var(--surface);color:var(--text);border:1px solid var(--border2);border-radius:99px;padding:.3rem 1rem .3rem .3rem;font:inherit;font-weight:800;cursor:pointer;box-shadow:var(--shadow)}
+#ask-gp[hidden]{display:none}
+#ask-gp .ask-face{width:44px;height:44px;border-radius:50%;background:#E4E1F0;overflow:hidden;display:flex;justify-content:center}
+#ask-gp .ask-face svg{width:58px;height:auto;margin-top:2px}
+.motion-on #ask-gp{animation:qNudge 6s 3s infinite}
+@keyframes qNudge{0%,90%,100%{transform:none}92%{transform:rotate(-6deg) scale(1.05)}95%{transform:rotate(5deg) scale(1.05)}97%{transform:rotate(-2deg)}}
+#ask-gp:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* جدو المرشد */
+#guide{position:fixed;inset:0;z-index:350}
+#guide.q-out{opacity:0;transition:opacity .3s}
+.g-dim{position:absolute;inset:0;background:rgba(12,8,32,.78)}
+.g-hello-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1.6rem;padding:1rem;pointer-events:none;flex-wrap:wrap}
+.g-hello-wrap>*{pointer-events:auto}
+.g-bub{background:#F5F3FF;color:#2A1F5C;border-radius:26px;padding:1.4rem 1.6rem;max-width:440px;display:flex;flex-direction:column;gap:.8rem;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.g-bub p{margin:0;font-size:1.08rem;line-height:1.75}
+.g-bub .g-t{font-size:1.5rem;line-height:1.3}
+.g-bub .btn:not(.btn-primary){background:#EAE6FD;color:#2A1F5C;border-color:transparent}
+.motion-on .g-hello .g-bub{animation:gBub .5s var(--e-spring) both}
+.motion-on .g-walkin{animation:gWalk 1.5s cubic-bezier(.25,.6,.3,1) both}
+.motion-on .g-steps{animation:gStep .37s ease-in-out 4}
+.motion-on .walking{animation:gStep .3s ease-in-out infinite}
+@keyframes gBub{0%{transform:scale(.6) translateY(16px);opacity:0;filter:blur(6px)}60%{transform:scale(1.04);opacity:1;filter:none}100%{transform:none}}
+@keyframes gWalk{from{transform:translateX(-60vw)}}
+@keyframes gStep{0%,100%{transform:none}50%{transform:translateY(-12px) rotate(-3deg)}}
+.wd{display:inline-block;margin-inline-end:.27em}
+.motion-on .wd{animation:gWord .5s var(--e-out) both}
+@keyframes gWord{from{opacity:0;transform:translateY(10px);filter:blur(5px)}}
+.g-spot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(12,8,32,.8),0 0 40px 6px rgba(31,209,193,.25);transition:all .9s cubic-bezier(.65,0,.25,1.15);pointer-events:none}
+.g-ring{position:absolute;inset:-8px;border:2px solid var(--accent);border-radius:24px}
+.motion-on .g-ring{animation:gRing 1.6s var(--e-out) infinite}
+@keyframes gRing{from{transform:scale(1);opacity:.9}to{transform:scale(1.08);opacity:0}}
+.g-pos{position:fixed;display:flex;align-items:flex-end;gap:.6rem;transition:left .8s var(--e-move),top .8s var(--e-move);max-width:min(560px,96vw)}
+.g-pos .g-bub{max-width:380px;margin-bottom:1.5rem}
+.motion-on .g-pos .bub-in{animation:gBub .45s var(--e-spring) both}
+.g-skip{position:fixed;bottom:1rem;inset-inline-end:1rem;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.g-dots{display:flex;gap:5px}.g-dots span{width:8px;height:8px;border-radius:50%;background:#CFC8F5}.g-dots span.on{background:#7B4DFF}
+@media(max-width:640px){.g-pos{left:8px!important;right:8px;top:auto!important;bottom:60px;max-width:none}.g-pos .g-bub{margin-bottom:0;max-width:none;flex:1}}
+
+/* السباق */
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:4px;gap:4px}
+.seg a{padding:.45rem 1rem;border-radius:99px;font-weight:800;color:var(--muted)}.seg a.on{background:var(--primary);color:var(--primary-ink)}
+.race-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1.2rem;align-items:start}
+@media(max-width:960px){.race-grid{grid-template-columns:1fr}}
+.race-track{background:var(--bg2);border:1px solid var(--border);border-radius:28px;padding:1rem;overflow:hidden}
+.race-box{position:relative;aspect-ratio:760/520;width:100%}
+.race-box>svg{position:absolute;inset:0;width:100%;height:100%}
+.race-podium{position:absolute;left:30%;right:30%;top:28%;display:flex;align-items:flex-end;justify-content:center;gap:2%;text-align:center}
+.pod{flex:1;max-width:96px}.pod b{font-size:clamp(.6rem,1.3vw,.85rem);display:block;line-height:1.3}
+.pod-b{border-radius:12px 12px 0 0;font-family:var(--font-h);font-weight:900;color:#150F33;padding-top:.3rem;font-size:clamp(1rem,2.4vw,1.8rem)}
+.p1 .pod-b{height:clamp(50px,12vw,100px);background:#FFD166}.p2 .pod-b{height:clamp(36px,8.5vw,70px);background:#C0C6D8}.p3 .pod-b{height:clamp(26px,6.5vw,52px);background:#D79B6A}
+.motion-on .pod-b{transform-origin:50% 100%;animation:podRise .9s var(--e-spring) both}.motion-on .p1 .pod-b{animation-delay:.15s}.motion-on .p2 .pod-b{animation-delay:.35s}.motion-on .p3 .pod-b{animation-delay:.55s}
+.motion-on .crownD{display:inline-block;animation:crownD .8s 1.2s var(--e-spring) both}
+@keyframes podRise{from{transform:scaleY(0)}}
+@keyframes crownD{0%{transform:translateY(-50px) rotate(-30deg);opacity:0}60%{transform:translateY(4px) rotate(8deg);opacity:1}100%{transform:none}}
+.racer{position:absolute;width:80px;margin-left:-40px;margin-top:-30px;display:flex;flex-direction:column;align-items:center;transition:left 1.3s var(--e-spring),top 1.3s var(--e-spring)}
+.racer .rb{position:relative}
+.motion-on .racer .rb{animation:rRun .42s cubic-bezier(.45,0,.55,1) var(--dl) infinite}
+.racer .rsh{width:30px;height:6px;border-radius:50%;background:rgba(0,0,0,.3);margin-top:-6px}
+.motion-on .racer .rsh{animation:rSh .42s cubic-bezier(.45,0,.55,1) var(--dl) infinite}
+.racer .puff{position:absolute;bottom:4px;right:-4px;width:8px;height:8px;border-radius:50%;background:var(--border2);opacity:0}
+.motion-on .racer .puff{animation:rPuff .84s ease-out var(--dl) infinite}
+.racer .tag{font-size:.68rem;font-weight:800;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:1px 7px;white-space:nowrap;margin-top:1px}
+.racer.is-me .tag{background:var(--accent);color:#150F33;border-color:transparent}
+.racer .me-ring{position:absolute;top:-4px;left:50%;width:52px;height:52px;margin-left:-26px;border-radius:50%;border:3px solid var(--accent)}
+.motion-on .racer .me-ring{animation:meRing 1.6s ease-out infinite}
+.racer .rav{width:26px;height:26px;border-radius:50%;overflow:hidden;border:2px solid #fff;margin-bottom:1px}.racer .rav img{width:100%;height:100%;object-fit:cover}
+@keyframes rRun{50%{transform:translateY(-7px)}}@keyframes rSh{50%{transform:scaleX(.7);opacity:.6}}
+@keyframes rPuff{0%{transform:translate(0,0) scale(.4);opacity:.8}100%{transform:translate(var(--px),-10px) scale(1.4);opacity:0}}
+@keyframes meRing{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.race-me{background:linear-gradient(135deg,var(--primary),#5B33D6);color:#fff;border:0}
+.race-me .muted{color:rgba(255,255,255,.8)}
+.stat-mini{background:rgba(0,0,0,.2);border-radius:14px;padding:.6rem .8rem}.stat-mini b{font-family:var(--font-h);font-size:1.5rem}
+.flame{display:inline-block}.motion-on .flame{animation:flame .8s ease-in-out infinite}
+@keyframes flame{50%{transform:scale(1.15) rotate(-6deg)}}
+.badges-q{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;text-align:center;font-size:.68rem;font-weight:700}
+.bq span{display:block;font-size:1.6rem}.bq:not(.got){opacity:.45;filter:grayscale(1)}
+.pts-tbl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;font-size:.92rem}.pts-tbl b{color:var(--accent)}
+.pts-float{position:fixed;z-index:400;transform:translate(-50%,0);font-family:var(--font-h);font-weight:900;font-size:2rem;color:var(--accent);text-shadow:0 2px 14px rgba(31,209,193,.6);pointer-events:none;animation:ptsUp 1.4s var(--e-out) both}
+@keyframes ptsUp{0%{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,-14px) scale(1.15);opacity:1}100%{transform:translate(-50%,-90px);opacity:0}}
+.me-points{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:1rem;padding:.9rem 1.2rem;color:var(--text)}
+.me-points b{font-family:var(--font-h);font-size:1.4rem}.me-points .flame{font-size:1.8rem}
+.stage-chip{display:flex;align-items:center;gap:.6rem;background:var(--bg2);border-radius:16px;padding:.4rem .8rem .4rem .4rem}
+.stage-k{width:48px;height:48px;border-radius:50%;background:var(--surface2);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.cd-chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;background:var(--bg2);border-radius:99px;padding:.2rem .7rem .2rem .3rem}
+.cd-chip .countdown{display:inline-flex}
+.motion-on .cd-clock .hand{animation:spin 3s linear infinite;transform-origin:0 0}
+.season-deco{position:absolute;top:100%;inset-inline-start:6px;pointer-events:none}
+.pub-header .logo{position:relative}
+.motion-on .season-deco .lantern{animation:lantern 2.4s ease-in-out infinite;transform-origin:0 14px}
+.motion-on .season-deco .balloon{animation:balloonF 3s ease-in-out infinite}.motion-on .season-deco .b2{animation-delay:-1.5s}
+@keyframes lantern{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes balloonF{50%{transform:translateY(-6px)}}
+#theme-k{position:fixed;bottom:5rem;inset-inline-end:1.2rem;z-index:160;display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:.2rem 1rem .2rem .2rem;font-weight:800;box-shadow:var(--shadow);animation:toastIn .45s var(--e-spring) both}
+#theme-k.q-out{opacity:0;transform:translateY(10px);transition:all .35s}
+.lvl-toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);z-index:360;display:flex;align-items:center;gap:.7rem;background:var(--surface);border:1px solid var(--accent);border-radius:20px;padding:.4rem 1.2rem .4rem .6rem;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:lvlIn .55s var(--e-spring) both}
+.lvl-toast.q-out{opacity:0;transform:translate(-50%,16px);transition:all .35s}
+@keyframes lvlIn{from{transform:translate(-50%,30px) scale(.8);opacity:0}}
+
+/* overlays: الترقية والتكريم */
+body.q-locked{overflow:hidden}
+.q-ov{position:fixed;inset:0;z-index:380;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.q-ov.q-out{opacity:0;transition:opacity .32s}
+.evo-ov{background:rgba(12,8,32,.88);flex-direction:column;gap:.4rem}
+.evo-ov .rays{position:absolute;width:760px;height:760px;left:50%;top:46%;margin:-380px 0 0 -380px;background:repeating-conic-gradient(rgba(255,209,102,.22) 0 10deg,transparent 10deg 24deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:raysIn .8s .6s both,spin 9s linear infinite}
+@keyframes raysIn{from{opacity:0;scale:.3}}
+.evo-ov .shock{position:absolute;left:50%;top:40%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:6px solid #FFD166;animation:shock 1.1s .75s cubic-bezier(.1,.7,.3,1) both}
+@keyframes shock{0%{transform:scale(.1);opacity:0}1%{opacity:1}100%{transform:scale(3.2);opacity:0}}
+.evo-ov .pt{position:absolute;left:50%;top:40%;border-radius:2px;animation:pFall 1.9s cubic-bezier(.2,.6,.4,1) both}
+.evo-ov .pt.star{border-radius:0;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%)}
+@keyframes pFall{0%{transform:translate(0,0) rotate(0) scale(.2);opacity:0}8%{opacity:1}50%{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(1)}100%{transform:translate(calc(var(--dx) * 1.2),calc(var(--dy) + 260px)) rotate(480deg) scale(.8);opacity:0}}
+.evo-k{position:relative;z-index:2}
+.evo{animation:evolve 1.7s cubic-bezier(.45,0,.3,1) both;transform-origin:50% 100%}
+@keyframes evolve{0%{transform:none;filter:none}14%{transform:scale(1.14,.82)}34%{transform:translateY(-80px) scale(.88,1.16);filter:brightness(1)}40%{filter:brightness(3.5) drop-shadow(0 0 30px #fff)}46%{filter:brightness(1.2)}52%{filter:brightness(3.5) drop-shadow(0 0 30px #fff)}60%{transform:translateY(-80px) scale(1.18);filter:brightness(1) drop-shadow(0 0 24px #FFD166)}78%{transform:translateY(0) scale(1.14,.86)}90%{transform:scale(.97,1.04)}100%{transform:none;filter:drop-shadow(0 0 18px rgba(255,209,102,.5))}}
+.evo-ov .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff,rgba(255,255,255,0) 60%);animation:flashK 1.7s ease-out both;pointer-events:none}
+@keyframes flashK{0%,38%{opacity:0}46%{opacity:.9}100%{opacity:0}}
+.evo-txt{position:relative;z-index:3;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.evo-txt .ttl{font-family:var(--font-h);font-size:3.4rem;line-height:1.1;background:linear-gradient(90deg,#FFD166,#FFF6D6,#FFD166,#FFF6D6,#FFD166) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ttlIn .8s .95s var(--e-out) both,gold 2.4s 1.8s linear infinite}
+.evo-txt .msg{font-size:1.3rem;font-weight:700;animation:msgIn .6s 1.25s var(--e-spring) both}.evo-txt .sub{font-size:1rem;color:#C9C3F0}
+@keyframes ttlIn{0%{transform:scale(2.4);opacity:0;filter:blur(14px);letter-spacing:.4em}70%{transform:scale(.96);opacity:1;filter:none;letter-spacing:0}100%{transform:none}}
+@keyframes msgIn{from{transform:translateY(20px) scale(.8);opacity:0}}
+@keyframes gold{to{background-position:-200% 0}}
+.cer-ov{background:radial-gradient(ellipse at 50% 100%,#3B2A8C,#150F33 70%)}
+.cer-stage{position:absolute;inset:0;perspective:600px}
+.cer-title{position:absolute;top:2.2rem;left:0;right:0;text-align:center;z-index:2}
+.goldT{font-family:var(--font-h);font-size:2.2rem;background:linear-gradient(90deg,#FFD166,#FFF6D6,#FFD166,#FFF6D6,#FFD166) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 3s linear infinite}
+.cer-floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#5B33D6,#2B1F66);border-top:8px solid #FFD166}
+.cer-king{position:absolute;bottom:17%;inset-inline-start:10%;z-index:2}
+.cer-gp{position:absolute;bottom:17%;inset-inline-end:8%;z-index:2}
+.tw{position:absolute;width:16px;height:16px;background:#FFF4C9;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+.cert{position:absolute;left:50%;top:50%;width:min(560px,92vw);transform:translate(-50%,-50%);background:#FFFDF5;color:#2A1F5C;border-radius:16px;padding:1.6rem 1.8rem;border:10px double #C9A227;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:3;text-align:center;display:flex;flex-direction:column;gap:.2rem}
+.cert-in{animation:certIn 1.6s 2.3s cubic-bezier(.3,.7,.3,1) both;transform-origin:50% 0}
+@keyframes certIn{0%{transform:translate(-50%,-50%) translateY(-110vh) rotate(-9deg)}52%{transform:translate(-50%,-50%) translateY(14px) rotate(4deg)}66%{transform:translate(-50%,-50%) rotate(-2.4deg)}78%{transform:translate(-50%,-50%) rotate(1.2deg)}90%{transform:translate(-50%,-50%) rotate(-.5deg)}100%{transform:translate(-50%,-50%)}}
+.cert-logo{display:flex;justify-content:center;align-items:center;gap:.5rem;font-family:var(--font-h);font-size:1.3rem}.cert-logo .logo-mark{width:38px;height:38px}
+.cert-h{font-family:var(--font-h);font-size:2.2rem}.cert-n{font-family:var(--font-h);font-size:2.1rem;color:#6A3BF0}
+.cert-foot{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.85rem}
+.cert-foot .sig{font-family:var(--font-h);font-size:1.1rem;border-bottom:1px solid #2A1F5C;padding:0 .8rem}.cert-foot .sig2{border-bottom:1px solid #2A1F5C;padding:0 .8rem}
+.seal{width:70px;height:70px;border-radius:50%;background:#FFD166;border:4px dashed #C9A227;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;line-height:1.2}
+.cert .btn:not(.btn-primary){color:#2A1F5C;background:#EAE6FD;border-color:transparent}
+@media(max-width:640px){.racer{transform:scale(.72)}.racer .tag{font-size:.6rem}#ask-gp{padding:.25rem}#ask-gp>span:last-child{display:none}.race-podium{top:32%}.pod b{display:none}}
+.center-x{justify-content:center}
+.shineL{position:absolute;inset:0;overflow:hidden;border-radius:8px;pointer-events:none}
+.shineL span{position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%)}
+.motion-on .shineL span{animation:shine 4s 4s ease-in-out infinite}
+@keyframes shine{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#3E17A6 0,#6A3BF0 22px,#3E17A6 45px);transition:transform 1.9s cubic-bezier(.77,0,.18,1);z-index:5;box-shadow:inset 0 -40px 80px rgba(0,0,0,.45)}
+.cr-r{right:0;transform-origin:100% 50%}.cr-l{left:0;transform-origin:0 50%}
+.cer-ov.open .curtain{transform:scaleX(.12)}
+html:not(.motion-on) .cer-ov .curtain{display:none}
+.valance{position:absolute;inset:0 0 auto 0;height:60px;z-index:6;background:#3A1596;border-bottom:6px solid #FFD166;-webkit-mask:radial-gradient(circle at 50% 100%,transparent 26px,#000 27px) 0 0/80px 100%;mask:radial-gradient(circle at 50% 100%,transparent 26px,#000 27px) 0 0/80px 100%}
+.cone{position:absolute;top:-40px;width:260px;height:80vh;background:linear-gradient(rgba(255,240,200,.3),rgba(255,240,200,0) 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;animation:coneIn 1.4s 1.2s cubic-bezier(.3,.7,.3,1) both,sway 6s 2.6s ease-in-out infinite}
+@keyframes coneIn{from{opacity:0;transform:rotate(-40deg)}}
+@keyframes sway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.burst-o{position:absolute;width:0;height:0}
+.burst{position:absolute;width:0;height:0;animation:droop 3.2s ease-in infinite}
+.burst .st{position:absolute;left:-1.5px;bottom:0;width:3px;height:22px;border-radius:3px;transform-origin:50% 100%;opacity:0;animation:streak 3.2s cubic-bezier(.1,.75,.3,1) infinite}
+.burst .rk{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#FFF4C9;box-shadow:0 10px 6px -1px rgba(255,209,102,.6);opacity:0;animation:rocket 3.2s cubic-bezier(.2,.6,.4,1) infinite}
+.burst .bf{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,230,.95),rgba(255,209,102,0) 70%);opacity:0;animation:bflash 3.2s infinite}
+@keyframes streak{0%,27%{transform:rotate(var(--a)) translateY(0) scaleY(.2);opacity:0}30%{opacity:1;transform:rotate(var(--a)) translateY(-14px) scaleY(1)}72%{opacity:.9}100%{transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) scaleY(.4);opacity:0}}
+@keyframes rocket{0%{transform:translateY(60vh);opacity:0}4%{opacity:1}27%{transform:translateY(0);opacity:1}30%,100%{opacity:0}}
+@keyframes droop{0%,30%{transform:translateY(0)}100%{transform:translateY(46px)}}
+@keyframes bflash{0%,27%{transform:scale(0);opacity:0}31%{transform:scale(1);opacity:.85}50%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+.cf{position:absolute;top:0;height:14px;border-radius:2px;animation:flutter linear infinite}
+@keyframes flutter{0%{transform:translate3d(0,-40px,0) rotateX(0) rotateY(0)}25%{transform:translate3d(24px,25vh,0) rotateX(180deg) rotateY(90deg)}50%{transform:translate3d(-18px,50vh,0) rotateX(360deg) rotateY(180deg)}75%{transform:translate3d(20px,75vh,0) rotateX(540deg) rotateY(270deg)}100%{transform:translate3d(-10px,105vh,0) rotateX(720deg) rotateY(360deg)}}
+@media(max-width:640px){.cer-king{inset-inline-start:2%;transform:scale(.6);transform-origin:bottom}.cer-gp{inset-inline-end:0;transform:scale(.6);transform-origin:bottom}.cert{padding:1rem}.cert-h,.cert-n{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){.racer{transition:none}#ask-gp,.evo,.cert-in,.cone,.burst,.cf,.tw,.pts-float{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -681,6 +924,7 @@ const BlobStore = (() => {
    =================================================================== */
 const ENUMS = {
   role: { ADMIN: 'مدير', STUDENT: 'طالب' },
+  season: { none: 'بدون زينة', ramadan: 'رمضان (فانوس)', eid: 'العيد (بالونات)' },
   userStatus: { ACTIVE: 'نشط', SUSPENDED: 'موقوف' },
   pubStatus: { PUBLISHED: 'منشور', DRAFT: 'مسودة', HIDDEN: 'مخفي' },
   durationType: { DAYS: 'أيام', MONTHS: 'أشهر', YEARS: 'سنوات', CUSTOM: 'مخصصة (تاريخ نهاية)' },
@@ -715,6 +959,7 @@ const RESOURCES = {
       { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$', list: true },
       { key: 'password', label: 'كلمة المرور', type: 'password', min: 8, requiredOnCreate: true, hint: 'اتركها فارغة للإبقاء على الحالية', noList: true },
       { key: 'status', label: 'الحالة', type: 'select', options: 'userStatus', default: 'ACTIVE', list: true, filter: true },
+      { key: 'showPhoto', label: 'إظهار صورته في السباق', type: 'bool', hint: 'الطالب يتحكم فيها من صفحة السباق' },
       { key: '_activePackages', label: 'الاشتراك الحالي', type: 'computed', list: true },
     ],
   },
@@ -902,6 +1147,11 @@ const SETTINGS_FIELDS = [
     { key: 'email', label: 'البريد', type: 'email' }, { key: 'whatsapp', label: 'واتساب', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' },
     { key: 'facebook', label: 'فيسبوك', type: 'url' }, { key: 'youtube', label: 'يوتيوب', type: 'url' }, { key: 'instagram', label: 'إنستجرام', type: 'url' },
     { key: 'footerText', label: 'نص التذييل', type: 'text', max: 200 }, { key: 'animations', label: 'تفعيل الحركات والأنيميشن في الموقع', type: 'bool', hint: 'تتوقف تلقائيًا لمن فعّل «تقليل الحركة» في جهازه' }, { key: 'reviewsAllowEdit', label: 'السماح للطالب بتعديل رأيه', type: 'bool' }, { key: 'reviewsMaxPerStudent', label: 'أقصى عدد آراء لكل طالب', type: 'number', min: 1, max: 10 },
+    { key: 'pointsVideo', label: 'نقاط مشاهدة فيديو', type: 'number', min: 0, max: 100 }, { key: 'pointsCourse', label: 'نقاط إكمال كورس', type: 'number', min: 0, max: 1000 },
+    { key: 'pointsContest', label: 'نقاط المشاركة في مسابقة', type: 'number', min: 0, max: 1000 }, { key: 'pointsWinner', label: 'نقاط الفوز في مسابقة', type: 'number', min: 0, max: 5000 },
+    { key: 'pointsReview', label: 'نقاط كتابة رأي', type: 'number', min: 0, max: 500 }, { key: 'pointsDaily', label: 'نقاط الدخول اليومي', type: 'number', min: 0, max: 100 },
+    { key: 'pointsDailyVideoCap', label: 'أقصى نقاط فيديو في اليوم', type: 'number', min: 0, max: 1000, hint: 'يمنع جمع النقاط بفتح فيديوهات كثيرة بسرعة. 0 = بدون حد' },
+    { key: 'season', label: 'زينة المناسبات', type: 'select', options: 'season' },
   ];
 // قائمة الموارد المسموح بالـ rel إليها (للخيارات في الواجهة)
 const REL_LABEL = { courses: 'title', lectures: 'title', videos: 'title', contests: 'title', packages: 'name', students: 'name', videoGroups: 'title', albums: 'title' };
@@ -972,11 +1222,11 @@ const Server = (() => {
   const TABLES = ['users', 'sessions', 'packages', 'courses', 'lectures', 'videoGroups', 'videos', 'contests', 'submissions', 'albums', 'photos',
     'reviews', 'paymentMethods', 'payments', 'subscriptions', 'notifications', 'broadcasts', 'files', 'auditLogs',
     'packageCourseAccess', 'packageLectureAccess', 'packageVideoAccess', 'packageContestAccess', 'packageFiles',
-    'lectureStudentAccess', 'lectureFiles', 'videoAttachments', 'contestFiles', 'contestStudentAccess', 'courseCompletions', 'videoViews'];
+    'lectureStudentAccess', 'lectureFiles', 'videoAttachments', 'contestFiles', 'contestStudentAccess', 'courseCompletions', 'videoViews', 'points'];
   let db = null;
   const rate = new Map();
 
-  const emptyDB = () => { const d = { _meta: { version: 4, createdAt: nowISO() }, settings: defaultSettings(), layout: null }; TABLES.forEach(t => d[t] = []); d.layout = { draft: defaultLayout(), published: defaultLayout(), updatedAt: nowISO(), publishedAt: nowISO() }; return d; };
+  const emptyDB = () => { const d = { _meta: { version: 5, createdAt: nowISO() }, settings: defaultSettings(), layout: null }; TABLES.forEach(t => d[t] = []); d.layout = { draft: defaultLayout(), published: defaultLayout(), updatedAt: nowISO(), publishedAt: nowISO() }; return d; };
   const persist = () => { if (!ls.set(CONFIG.DB_KEY, db)) console.error('Persist failed: storage quota?'); };
   async function tx(fn) { const snap = clone(db); try { const r = await fn(); persist(); return r; } catch (e) { db = snap; throw e; } }
   const T = (name) => db[name];
@@ -988,7 +1238,7 @@ const Server = (() => {
       siteName: 'QAFZA | قفزة', tagline: 'قفزة حقيقية في مهاراتك — من الأساسيات إلى الاحتراف',
       coachName: 'م. أحمد سامي', coachTitle: 'مدرب تحليل بيانات وذكاء أعمال', coachBio: 'أكثر من 10 سنوات خبرة في تحليل البيانات وبناء لوحات المعلومات للشركات، درّب أكثر من 5,000 متدرب في مصر والوطن العربي.',
       coachImageFileId: null, heroImageFileId: null, email: 'hello@qafza.local', whatsapp: '+201000000000', facebook: '', youtube: '', instagram: '',
-      footerText: 'جميع الحقوق محفوظة', animations: true, reviewsAllowEdit: true, reviewsMaxPerStudent: 1, currency: 'ج.م', timezone: 'Africa/Cairo',
+      footerText: 'جميع الحقوق محفوظة', animations: true, reviewsAllowEdit: true, reviewsMaxPerStudent: 1, pointsVideo: 1, pointsCourse: 50, pointsContest: 20, pointsWinner: 100, pointsReview: 10, pointsDaily: 2, pointsDailyVideoCap: 30, season: 'none', currency: 'ج.م', timezone: 'Africa/Cairo',
       faq: [
         { q: 'كيف أشترك في باقة؟', a: 'اختر الباقة المناسبة، ثم ادفع عبر InstaPay أو Vodafone Cash وارفع إثبات الدفع، أو ادفع إلكترونيًا ويتم التفعيل تلقائيًا.' },
         { q: 'متى يتم تفعيل اشتراكي بعد التحويل اليدوي؟', a: 'تتم مراجعة إثبات الدفع خلال 24 ساعة كحد أقصى، وستصلك رسالة إشعار عند القبول.' },
@@ -1006,12 +1256,12 @@ const Server = (() => {
       nav: [{ key: 'home', label: 'الرئيسية', href: '#/', visible: true }, { key: 'programs', label: 'البرامج', href: '#/s/programs', visible: true },
       { key: 'packages', label: 'الباقات', href: '#/packages', visible: true }, { key: 'lectures', label: 'المحاضرات', href: '#/s/lectures', visible: true },
       { key: 'gallery', label: 'المعرض', href: '#/gallery', visible: true }, { key: 'reviews', label: 'الآراء', href: '#/reviews', visible: true },
-      { key: 'contests', label: 'المسابقات', href: '#/s/contests', visible: true }, { key: 'tour', label: 'جولة مع قفّوز', href: '#/tour', visible: true }, { key: 'faq', label: 'الأسئلة', href: '#/s/faq', visible: false }],
+      { key: 'contests', label: 'المسابقات', href: '#/s/contests', visible: true }, { key: 'race', label: 'السباق', href: '#/race', visible: true }, { key: 'tour', label: 'جولة مع جدو', href: '#/tour', visible: true }, { key: 'faq', label: 'الأسئلة', href: '#/s/faq', visible: false }],
     };
   }
 
   /* ----------------------------- Helpers ----------------------------- */
-  const publicUser = (u) => u && ({ id: u.id, name: u.name, username: u.username, email: u.email, phone: u.phone, role: u.role, status: u.status, avatarFileId: u.avatarFileId, createdAt: u.createdAt, devProfile: IS_DEV ? u.devProfile : undefined });
+  const publicUser = (u) => u && ({ id: u.id, name: u.name, username: u.username, email: u.email, phone: u.phone, role: u.role, status: u.status, avatarFileId: u.avatarFileId, showPhoto: !!u.showPhoto, createdAt: u.createdAt, devProfile: IS_DEV ? u.devProfile : undefined });
   function audit(ctx, action, entity, entityId, before = null, after = null) {
     const strip = (o) => { if (!o) return o; const c = { ...o }; delete c.passwordHash; delete c.salt; delete c.secrets; return c; };
     db.auditLogs.unshift({ id: uid('al_'), actorId: ctx?.user?.id || null, actorName: ctx?.user?.name || ctx?.actor || 'SYSTEM', action, entity, entityId, before: strip(before), after: strip(after), at: nowISO() });
@@ -1266,7 +1516,7 @@ const Server = (() => {
     const { hash } = await Crypto.hashPassword(ctx.data.password, u?.salt || '00000000000000000000000000000000');
     if (!u || !Crypto.safeEqual(hash, u.passwordHash)) throw new HttpError(401, 'BAD_CREDENTIALS', 'اسم المستخدم أو كلمة المرور غير صحيحة');
     if (u.status === 'SUSPENDED') throw new HttpError(403, 'SUSPENDED', 'هذا الحساب موقوف، تواصل مع الإدارة');
-    createSession(u); audit({ user: u }, 'LOGIN', 'users', u.id); persist(); return publicUser(u);
+    createSession(u); audit({ user: u }, 'LOGIN', 'users', u.id); dailyCheckin(u); persist(); return publicUser(u);
   });
   route('POST', '/api/auth/logout', (ctx) => { db.sessions = db.sessions.filter(s => s.id !== ctx.sid); Cookie.clear(); persist(); return true; });
   route('GET', '/api/auth/me', (ctx) => publicUser(ctx.user));
@@ -1278,7 +1528,7 @@ const Server = (() => {
     const u = await tx(async () => { const u = { id: uid('us_'), name: ctx.data.name, username: normU(ctx.data.username), email: ctx.data.email || '', phone: ctx.data.phone || '', role: 'ADMIN', status: 'ACTIVE', passwordHash: hash, salt, createdAt: nowISO(), updatedAt: nowISO() }; db.users.push(u); audit({ user: u }, 'SETUP_ADMIN', 'users', u.id); return u; });
     createSession(u); return publicUser(u);
   });
-  route('PATCH', '/api/me/profile', authMw, body([{ key: 'name', label: 'الاسم', type: 'text', min: 2, max: 80 }, { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'avatarFileId', label: 'الصورة', type: 'text' }], { partial: true }), (ctx) => tx(() => {
+  route('PATCH', '/api/me/profile', authMw, body([{ key: 'name', label: 'الاسم', type: 'text', min: 2, max: 80 }, { key: 'phone', label: 'الهاتف', type: 'tel', pattern: '^\\+?[0-9]{8,15}$' }, { key: 'avatarFileId', label: 'الصورة', type: 'text' }, { key: 'showPhoto', label: 'إظهار الصورة في السباق', type: 'bool' }], { partial: true }), (ctx) => tx(() => {
     const u = ctx.user; const b = { ...u };
     if (ctx.data.avatarFileId) { const f = must('files', ctx.data.avatarFileId, 'الملف'); if (f.uploadedBy !== u.id) throw new HttpError(403, 'FORBIDDEN', 'لا يمكنك استخدام هذا الملف'); f.ownerType = 'users'; f.ownerId = u.id; f.visibility = 'public'; }
     Object.assign(u, ctx.data, { updatedAt: nowISO() }); audit(ctx, 'PROFILE_UPDATE', 'users', u.id, b, u); return publicUser(u);
@@ -1352,7 +1602,7 @@ const Server = (() => {
 
   /* ============================== STUDENT ============================== */
   route('GET', '/api/me/summary', authMw, (ctx) => {
-    const u = ctx.user; const all = db.subscriptions.filter(s => s.userId === u.id).sort((a, b) => b.endAt.localeCompare(a.endAt));
+    const u = ctx.user; dailyCheckin(u); const all = db.subscriptions.filter(s => s.userId === u.id).sort((a, b) => b.endAt.localeCompare(a.endAt));
     const active = Access.activeSubs(u.id);
     const mapS = (s) => ({ ...s, packageName: find('packages', s.packageId)?.name || 'باقة محذوفة', renewable: !!find('packages', s.packageId)?.renewable, daysLeft: Math.ceil((new Date(s.endAt) - Date.now()) / 864e5) });
     const scheduled = all.filter(s => s.status === 'ACTIVE' && new Date(s.startAt) > new Date());
@@ -1361,7 +1611,85 @@ const Server = (() => {
       expired: !active.length && all.some(s => s.status === 'EXPIRED'), lastPackageId: all[0]?.packageId || null,
       unread: db.notifications.filter(n => n.userId === u.id && !n.read).length,
       pendingPayments: db.payments.filter(p => p.userId === u.id && p.status === 'PENDING').length,
+      points: totals('all').get(u.id) || 0, streak: streakOf(u.id),
     };
+  });
+
+  /* ------------------------- Points & Race ------------------------- */
+  // كل النقاط تُحسب هنا على الخادم فقط — الواجهة لا ترسل قيمة نقاط أبدًا
+  const cairoDay = (d = new Date()) => new Date(new Date(d).getTime() + 2 * 3600e3).toISOString().slice(0, 10);
+  const monthStart = () => { const d = new Date(Date.now() + 2 * 3600e3); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - 2 * 3600e3).toISOString(); };
+  const POINT_KEYS = { Video: 'pointsVideo', Course: 'pointsCourse', Contest: 'pointsContest', Winner: 'pointsWinner', Review: 'pointsReview', Daily: 'pointsDaily' };
+  const POINT_LABELS = { Video: 'مشاهدة فيديو', Course: 'إكمال كورس', Contest: 'مشاركة في مسابقة', Winner: 'فوز في مسابقة', Review: 'رأي في كورس', Daily: 'دخول يومي', Bonus: 'مكافأة من المدرب', Seed: 'نقاط سابقة' };
+  const raceUsers = () => db.users.filter(u => u.role === 'STUDENT' && u.status === 'ACTIVE');
+  function totals(period) {
+    const since = period === 'month' ? monthStart() : null; const m = new Map();
+    db.points.forEach(p => { if (since && p.at < since) return; m.set(p.userId, (m.get(p.userId) || 0) + p.amount); });
+    return m;
+  }
+  function rankList(period) {
+    const t = totals(period);
+    return raceUsers().map(u => ({ u, pts: t.get(u.id) || 0 })).sort((a, b) => (b.pts - a.pts) || a.u.createdAt.localeCompare(b.u.createdAt));
+  }
+  function streakOf(uid_) {
+    const days = new Set(db.points.filter(p => p.userId === uid_ && p.kind === 'Daily').map(p => p.ref));
+    let d = new Date(); if (!days.has(cairoDay(d))) d = new Date(d - 864e5);
+    let n = 0; while (days.has(cairoDay(d))) { n++; d = new Date(d - 864e5); }
+    return n;
+  }
+  function award(u, kind, ref = null, amount = null) {
+    if (!u || u.role !== 'STUDENT') return 0;
+    let amt = amount != null ? Math.round(Number(amount)) : Number(db.settings[POINT_KEYS[kind]] || 0);
+    if (!amt) return 0;
+    if (ref && kind !== 'Bonus' && db.points.some(p => p.userId === u.id && p.kind === kind && p.ref === ref)) return 0;
+    if (kind === 'Video') {
+      const cap = Number(db.settings.pointsDailyVideoCap || 0); const today = cairoDay();
+      const got = db.points.filter(p => p.userId === u.id && p.kind === 'Video' && cairoDay(p.at) === today).reduce((a, p) => a + p.amount, 0);
+      if (cap) amt = Math.min(amt, Math.max(0, cap - got)); if (amt <= 0) return 0;
+    }
+    const before = rankList('all').map(r => r.u.id);
+    db.points.push({ id: uid('pt_'), userId: u.id, kind, ref, amount: amt, at: nowISO() });
+    if (amt > 0) {
+      const after = rankList('all').map(r => r.u.id); const myOld = before.indexOf(u.id), myNew = after.indexOf(u.id);
+      if (myNew < myOld) {
+        const passed = before.slice(myNew, myOld).filter(id => id !== u.id).slice(0, 3); const t = totals('all');
+        passed.forEach(id => notify([id], { title: `سبقك ${u.name.split(' ')[0]}! 🏁`, body: `فاضلك ${fmtNum((t.get(u.id) || 0) - (t.get(id) || 0) + 1)} نقطة وترجع قدامه. كمّل كورس أو اتفرج على فيديو.`, link: '#/race', type: 'INFO' }));
+      }
+    }
+    return amt;
+  }
+  const revokePoints = (u, kind, ref) => { db.points = db.points.filter(p => !(p.userId === u.id && p.kind === kind && p.ref === ref)); };
+  const dailyCheckin = (u) => { if (u?.role === 'STUDENT' && award(u, 'Daily', cairoDay())) persist(); };
+  function badgesOf(u) {
+    const done = db.courseCompletions.filter(c => c.userId === u.id).length;
+    const ladders = packageLadders(u);
+    return [
+      { key: 'first', name: 'أول كورس', icon: '🥕', got: done >= 1 },
+      { key: 'week', name: 'أسبوع متواصل', icon: '🔥', got: streakOf(u.id) >= 7 },
+      { key: 'winner', name: 'بطل مسابقة', icon: '🏅', got: db.submissions.some(s => s.userId === u.id && s.isWinner) },
+      { key: 'champ', name: 'بطل الباقة', icon: '👑', got: ladders.some(l => l.total && l.completed >= l.total) },
+    ];
+  }
+  const raceName = (n) => { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? `${p[0]} ${p[1].charAt(0)}.` : p[0]; };
+  route('GET', '/api/leaderboard', (ctx) => {
+    const period = ctx.query.period === 'month' ? 'month' : 'all';
+    const list = rankList(period); const me = ctx.user && ctx.user.role === 'STUDENT' ? ctx.user : null;
+    const row = (r, i) => ({ rank: i + 1, key: r.u.id.slice(-6), name: me && r.u.id === me.id ? 'أنت' : raceName(r.u.name), points: r.pts, avatarFileId: r.u.showPhoto ? r.u.avatarFileId || null : null, me: !!(me && r.u.id === me.id) });
+    const top = list.slice(0, 12).map(row); const mi = me ? list.findIndex(r => r.u.id === me.id) : -1;
+    if (mi >= 12) top.push(row(list[mi], mi));
+    return {
+      period, list: top, total: list.length,
+      values: Object.fromEntries(Object.entries(POINT_KEYS).map(([k, key]) => [k, Number(db.settings[key] || 0)])), labels: POINT_LABELS,
+      me: me ? { rank: mi + 1, points: list[mi]?.pts || 0, allPoints: totals('all').get(me.id) || 0, streak: streakOf(me.id), showPhoto: !!me.showPhoto, hasAvatar: !!me.avatarFileId, badges: badgesOf(me),
+        ahead: mi > 0 ? { name: raceName(list[mi - 1].u.name), gap: list[mi - 1].pts - list[mi].pts + 1 } : null } : null,
+    };
+  });
+  route('GET', '/api/me/points', authMw, (ctx) => ({ total: totals('all').get(ctx.user.id) || 0, streak: streakOf(ctx.user.id),
+    history: db.points.filter(p => p.userId === ctx.user.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 50).map(p => ({ kind: p.kind, label: POINT_LABELS[p.kind] || p.kind, amount: p.amount, at: p.at })) }));
+  route('POST', '/api/admin/students/:id/points', adminMw, body([{ key: 'amount', label: 'النقاط', type: 'number', required: true, min: -1000, max: 1000 }, { key: 'note', label: 'السبب', type: 'text', max: 120 }]), (ctx) => {
+    const u = must('users', ctx.params.id, 'الطالب'); if (u.role !== 'STUDENT') throw new HttpError(400, 'VALIDATION', 'النقاط للطلاب فقط');
+    const amt = Math.round(Number(ctx.data.amount)); if (!amt) throw new HttpError(400, 'VALIDATION', 'اكتب عدد نقاط غير صفر');
+    return tx(() => { award(u, 'Bonus', uid('bn_'), amt); if (amt > 0) notify([u.id], { title: `مكافأة ${fmtNum(amt)} نقطة 🎁`, body: ctx.data.note || 'المدرب منحك نقاط مكافأة على تميّزك.', link: '#/race', type: 'SUCCESS' }); audit(ctx, 'POINTS_BONUS', 'users', u.id, null, { amount: amt, note: ctx.data.note || '' }); return { total: totals('all').get(u.id) || 0 }; });
   });
 
   /* ------------------------- Course progress ------------------------- */
@@ -1390,8 +1718,9 @@ const Server = (() => {
       const done = ctx.body?.done !== false;
       db.courseCompletions = db.courseCompletions.filter(x => !(x.userId === ctx.user.id && x.courseId === c.id));
       if (done) db.courseCompletions.push({ userId: ctx.user.id, courseId: c.id, at: nowISO() });
+      const points = done ? award(ctx.user, 'Course', c.id) : (revokePoints(ctx.user, 'Course', c.id), 0);
       audit(ctx, done ? 'COURSE_COMPLETE' : 'COURSE_UNCOMPLETE', 'courses', c.id);
-      return { done, ladders: packageLadders(ctx.user) };
+      return { done, points, courseId: c.id, ladders: packageLadders(ctx.user) };
     });
   });
   route('GET', '/api/me/courses', authMw, (ctx) => db.courses.filter(c => c.status === 'PUBLISHED').sort((a, b) => a.order - b.order).map(c => { const vids = courseVideos(c.id); const seen = new Set(db.videoViews.filter(v => v.userId === ctx.user.id).map(v => v.videoId)); return { ...pubCourse(c), locked: !Access.course(ctx.user, c.id), done: isDone(ctx.user.id, c.id), seenVideos: vids.filter(id => seen.has(id)).length }; }));
@@ -1421,9 +1750,14 @@ const Server = (() => {
     if (v.status !== 'PUBLISHED' && !Access.isAdmin(ctx.user)) throw new HttpError(404, 'NOT_FOUND', 'الفيديو غير متاح');
     if (!Access.video(ctx.user, v)) throw new HttpError(403, 'SUBSCRIPTION_REQUIRED', 'هذا الفيديو غير متاح في اشتراكك الحالي', { packages: joinIds('packageVideoAccess', 'videoId', v.id, 'packageId').map(id => find('packages', id)?.name).filter(Boolean) });
     const files = (ids) => Promise.all(ids.map(id => fileInfo(id, ctx.user))).then(a => a.filter(Boolean));
-    let justCompleted = false;
-    if (ctx.user.role === 'STUDENT') { if (!db.videoViews.some(x => x.userId === ctx.user.id && x.videoId === v.id)) db.videoViews.push({ userId: ctx.user.id, videoId: v.id, at: nowISO() }); justCompleted = autoComplete(ctx.user, v.courseId); persist(); }
-    return { justCompleted,
+    let justCompleted = false, points = 0, ladders = null, ladderBefore = null;
+    if (ctx.user.role === 'STUDENT') {
+      if (!db.videoViews.some(x => x.userId === ctx.user.id && x.videoId === v.id)) { db.videoViews.push({ userId: ctx.user.id, videoId: v.id, at: nowISO() }); points += award(ctx.user, 'Video', v.id); }
+      ladderBefore = packageLadders(ctx.user);
+      justCompleted = autoComplete(ctx.user, v.courseId); if (justCompleted) { points += award(ctx.user, 'Course', v.courseId); ladders = packageLadders(ctx.user); }
+      persist();
+    }
+    return { justCompleted, points, ladders, ladderBefore: justCompleted ? ladderBefore : null,
       ...pubVideo(v), stream: v.videoFileId ? await fileInfo(v.videoFileId, ctx.user) : null, externalUrl: v.externalUrl || null,
       attachments: await files(joinIds('videoAttachments', 'videoId', v.id, 'fileId', { kind: 'ATTACHMENT' })),
       images: await files(joinIds('videoAttachments', 'videoId', v.id, 'fileId', { kind: 'IMAGE' })),
@@ -1465,7 +1799,8 @@ const Server = (() => {
       Object.assign(s, { answers, notes: String(b.notes || '').slice(0, 2000), link: b.link || '', fileId: b.fileId || s.fileId || null, updatedAt: nowISO() });
       if (s.fileId) { const f = find('files', s.fileId); f.ownerType = 'submissions'; f.ownerId = s.id; }
       audit(ctx, before ? 'SUBMISSION_UPDATE' : 'SUBMISSION_CREATE', 'submissions', s.id, before, s);
-      return { __status: before ? 200 : 201, data: { id: s.id, status: s.status } };
+      const points = before ? 0 : award(ctx.user, 'Contest', c.id);
+      return { __status: before ? 200 : 201, data: { id: s.id, status: s.status, points } };
     });
   });
   route('GET', '/api/me/payments', authMw, (ctx) => db.payments.filter(p => p.userId === ctx.user.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(p => ({ id: p.id, txnNo: p.txnNo, amount: p.amount, status: p.status, methodType: p.methodType, packageName: find('packages', p.packageId)?.name, createdAt: p.createdAt, rejectReason: p.rejectReason })));
@@ -1527,7 +1862,7 @@ const Server = (() => {
     const mine = db.reviews.filter(r => r.userId === ctx.user.id).length;
     if (mine >= Number(db.settings.reviewsMaxPerStudent || 1)) throw new HttpError(409, 'LIMIT', 'لقد أرسلت الحد الأقصى من الآراء المسموح به');
     if (ctx.data.photoFileId) { const f = must('files', ctx.data.photoFileId); if (f.uploadedBy !== ctx.user.id) throw new HttpError(403, 'FORBIDDEN', 'ملف غير مسموح'); f.visibility = 'public'; }
-    return tx(() => { const r = { id: uid('rv_'), userId: ctx.user.id, ...ctx.data, status: 'PENDING', featured: false, order: db.reviews.length, createdAt: nowISO(), updatedAt: nowISO() }; db.reviews.push(r); notify(adminIds(), { title: 'رأي جديد بانتظار المراجعة', body: `${ctx.user.name}: ${'★'.repeat(r.rating)}`, link: '#/admin/reviews' }); audit(ctx, 'REVIEW_CREATE', 'reviews', r.id, null, r); return { __status: 201, data: r }; });
+    return tx(() => { const r = { id: uid('rv_'), userId: ctx.user.id, ...ctx.data, status: 'PENDING', featured: false, order: db.reviews.length, createdAt: nowISO(), updatedAt: nowISO() }; db.reviews.push(r); r.points = award(ctx.user, 'Review', r.id); notify(adminIds(), { title: 'رأي جديد بانتظار المراجعة', body: `${ctx.user.name}: ${'★'.repeat(r.rating)}`, link: '#/admin/reviews' }); audit(ctx, 'REVIEW_CREATE', 'reviews', r.id, null, r); return { __status: 201, data: r }; });
   });
   route('PATCH', '/api/me/reviews/:id', studentMw, body(REVIEW_FIELDS, { partial: true }), (ctx) => {
     const r = must('reviews', ctx.params.id, 'الرأي');
@@ -1774,8 +2109,9 @@ const Server = (() => {
 
   // Students extras
   route('GET', '/api/admin/students/:id/details', adminMw, (ctx) => {
+    const __pts = totals('all').get(ctx.params.id) || 0;
     const u = must('users', ctx.params.id, 'الطالب');
-    return { user: publicUser(u), subscriptions: db.subscriptions.filter(s => s.userId === u.id).sort((a, b) => b.endAt.localeCompare(a.endAt)).map(s => ({ ...s, packageName: find('packages', s.packageId)?.name || 'محذوفة' })), payments: db.payments.filter(p => p.userId === u.id).map(p => ({ ...p, packageName: find('packages', p.packageId)?.name })), submissions: db.submissions.filter(s => s.userId === u.id).length };
+    return { points: __pts, streak: streakOf(u.id), user: publicUser(u), subscriptions: db.subscriptions.filter(s => s.userId === u.id).sort((a, b) => b.endAt.localeCompare(a.endAt)).map(s => ({ ...s, packageName: find('packages', s.packageId)?.name || 'محذوفة' })), payments: db.payments.filter(p => p.userId === u.id).map(p => ({ ...p, packageName: find('packages', p.packageId)?.name })), submissions: db.submissions.filter(s => s.userId === u.id).length };
   });
   route('POST', '/api/admin/students/:id/grant', adminMw, (ctx) => { const u = must('users', ctx.params.id, 'الطالب'); const pkg = must('packages', ctx.body?.packageId, 'الباقة'); return tx(() => { const s = grantSubscription(ctx, u.id, pkg, { source: 'MANUAL' }); notify([u.id], { title: 'تم تفعيل اشتراك', body: `تم تفعيل باقة ${pkg.name} لك من الإدارة حتى ${fmtDate(s.endAt)}.`, link: '#/me', type: 'SUCCESS' }); return s; }); });
   route('POST', '/api/admin/subscriptions/:id/revoke', adminMw, (ctx) => { const s = must('subscriptions', ctx.params.id, 'الاشتراك'); return tx(() => { const b = { ...s }; s.status = 'CANCELLED'; s.endedAt = nowISO(); audit(ctx, 'SUBSCRIPTION_REVOKE', 'subscriptions', s.id, b, s); return s; }); });
@@ -1800,7 +2136,7 @@ const Server = (() => {
     const score = Number(ctx.body?.score); if (!Number.isFinite(score) || score < 0 || score > (c.maxScore || 100)) throw new HttpError(400, 'VALIDATION', `الدرجة بين 0 و ${c.maxScore || 100}`);
     return tx(() => { const b = { ...s }; Object.assign(s, { score, feedback: String(ctx.body?.feedback || '').slice(0, 2000), status: 'REVIEWED', reviewedAt: nowISO() }); audit(ctx, 'SUBMISSION_REVIEW', 'submissions', s.id, b, s); return s; });
   });
-  route('POST', '/api/admin/contests/:id/winners', adminMw, (ctx) => { const c = must('contests', ctx.params.id, 'المسابقة'); const ids = new Set(ctx.body?.ids || []); return tx(() => { db.submissions.filter(s => s.contestId === c.id).forEach(s => s.isWinner = ids.has(s.id)); audit(ctx, 'CONTEST_WINNERS', 'contests', c.id, null, { winners: [...ids] }); return true; }); });
+  route('POST', '/api/admin/contests/:id/winners', adminMw, (ctx) => { const c = must('contests', ctx.params.id, 'المسابقة'); const ids = new Set(ctx.body?.ids || []); return tx(() => { db.submissions.filter(s => s.contestId === c.id).forEach(s => { s.isWinner = ids.has(s.id); const wu = find('users', s.userId); if (s.isWinner) award(wu, 'Winner', c.id); else if (wu) revokePoints(wu, 'Winner', c.id); }); audit(ctx, 'CONTEST_WINNERS', 'contests', c.id, null, { winners: [...ids] }); return true; }); });
   route('POST', '/api/admin/contests/:id/publish', adminMw, (ctx) => {
     const c = must('contests', ctx.params.id, 'المسابقة'); const subs = db.submissions.filter(s => s.contestId === c.id);
     if (subs.some(s => s.status !== 'REVIEWED')) throw new HttpError(409, 'UNREVIEWED', 'قيّم جميع المشاركات قبل إعلان النتائج');
@@ -1932,6 +2268,15 @@ const Server = (() => {
     mkPay(extra[2], pBasic, mInsta, 160, 'APPROVED'); mkPay(extra[0], pBasic, mVoda, 100, 'APPROVED');
     mkPay(sNew, pPro, mInsta, 0.2, 'PENDING'); mkPay(extra[2], pPrem, mVoda, 0.6, 'PENDING'); mkPay(sExp, pPro, mVoda, 3, 'REJECTED', { rejectReason: 'صورة الإثبات غير واضحة' });
     [[sPro, [0, 1]], [sPrem, [0, 1, 2]], [sBasic, []]].forEach(([u, idxs]) => idxs.forEach(i => db.courseCompletions.push({ userId: u.id, courseId: courses[i].id, at: nowISO() })));
+    const seedPts = (u, all, month, streak) => {
+      const daily = Number(db.settings.pointsDaily || 2);
+      for (let k = 0; k < streak; k++) db.points.push({ id: uid('pt_'), userId: u.id, kind: 'Daily', ref: cairoDay(new Date(now - k * day)), amount: daily, at: new Date(now - k * day).toISOString() });
+      const m = Math.max(0, month - streak * daily); if (m) db.points.push({ id: uid('pt_'), userId: u.id, kind: 'Seed', ref: null, amount: m, at: new Date(Math.max(new Date(monthStart()).getTime() + 3600e3, now - 6 * 3600e3)).toISOString() });
+      if (all - month > 0) db.points.push({ id: uid('pt_'), userId: u.id, kind: 'Seed', ref: null, amount: all - month, at: new Date(now - 45 * day).toISOString() });
+    };
+    seedPts(sBasic, 380, 150, 2); seedPts(sPro, 1185, 395, 5); seedPts(sPrem, 1480, 350, 9); seedPts(sExp, 820, 0, 0); seedPts(sNew, 60, 60, 1);
+    seedPts(extra[0], 1310, 210, 0); seedPts(extra[1], 1395, 300, 3); seedPts(extra[2], 960, 420, 4);
+    sPrem.showPhoto = true; extra[1].showPhoto = true;
     db.subscriptions.filter(s => s.status === 'EXPIRED').forEach(s => notify([s.userId], { title: 'انتهى اشتراكك', body: 'انتهت صلاحية اشتراكك. جدّد الآن لاستعادة الوصول.', link: '#/me', type: 'WARNING' }));
     notify(db.users.filter(u => u.role === 'STUDENT').map(u => u.id), { title: 'مرحبًا بك في قفزة 👋', body: 'تابع جدول المحاضرات القادمة وفعّل إشعاراتك.', link: '#/me/lectures' });
     audit(sctx, 'SEED', 'system', null, null, { env: CONFIG.ENV });
@@ -1939,7 +2284,7 @@ const Server = (() => {
 
   async function init() {
     db = ls.get(CONFIG.DB_KEY);
-    if (!db || !db._meta || db._meta.version !== 4) { db = emptyDB(); if (IS_DEV) await seed(); persist(); }
+    if (!db || !db._meta || db._meta.version !== 5) { db = emptyDB(); if (IS_DEV) await seed(); persist(); }
     TABLES.forEach(t => { if (!Array.isArray(db[t])) db[t] = []; });
   }
   return { init, handle, storage };
@@ -1984,11 +2329,11 @@ function hydrateMedia(root = document) {
 function clearMediaCache() { mediaCache.clear(); }
 
 /* ------------------------------ UI kit ------------------------------ */
-function toast(msg, type = 'ok') { const el = document.createElement('div'); el.className = 'toast ' + (type === 'error' ? 'error' : type === 'info' ? 'info' : ''); el.textContent = msg; $('#toasts').appendChild(el); setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 3600); }
+function toast(msg, type = 'ok') { const el = document.createElement('div'); el.className = 'toast ' + (type === 'error' ? 'error' : type === 'info' ? 'info' : ''); el.setAttribute('role', type === 'error' ? 'alert' : 'status'); el.textContent = msg; if (type === 'ok') el.insertAdjacentHTML('afterbegin', '<svg class="tick" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" opacity=".3"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'); $('#toasts').appendChild(el); setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 3600); }
 const toastErr = (e) => toast(e?.message || 'حدث خطأ غير متوقع', 'error');
 const badge = (key, map) => `<span class="badge ${STATUS_BADGE[key] || ''}">${key === 'LIVE' ? '<span class="dot live-dot"></span>' : ''}${esc((map && ENUMS[map]?.[key]) || key)}</span>`;
 const stars = (n) => `<span class="stars">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('')}</span>`;
-const empty = (title, sub = '', action = '') => `<div class="empty"><div class="ico">🗂️</div><div style="font-weight:700">${esc(title)}</div>${sub ? `<div class="small mt1">${esc(sub)}</div>` : ''}${action ? `<div class="mt2">${action}</div>` : ''}</div>`;
+const empty = (title, sub = '', action = '') => `<div class="empty"><div class="ico">${emptyArt()}</div><div style="font-weight:700">${esc(title)}</div>${sub ? `<div class="small mt1">${esc(sub)}</div>` : ''}${action ? `<div class="mt2">${action}</div>` : ''}</div>`;
 const skeleton = (rows = 4) => `<div class="col">${Array.from({ length: rows }, () => '<div class="skel" style="height:54px"></div>').join('')}</div>`;
 const skelCards = (n = 3) => `<div class="grid g3">${Array.from({ length: n }, () => '<div class="skel" style="height:230px;border-radius:14px"></div>').join('')}</div>`;
 const errorBox = (e, retry = 'reload') => `<div class="empty"><div class="ico">⚠️</div><div style="font-weight:700">${esc(e.message || 'تعذر تحميل البيانات')}</div><div class="mt2"><button class="btn" data-action="${retry}">إعادة المحاولة</button></div></div>`;
@@ -2055,7 +2400,7 @@ document.addEventListener('input', (e) => { const el = e.target.closest('[data-i
 function showFormErrors(form, details) {
   $$('.err-text', form).forEach(x => x.remove()); $$('.invalid', form).forEach(x => x.classList.remove('invalid'));
   if (!details || typeof details !== 'object') return;
-  Object.entries(details).forEach(([k, msg]) => { const w = $(`[data-field="${k}"]`, form) || $(`[name="${k}"]`, form)?.closest('.field'); if (!w) return; $('.input', w)?.classList.add('invalid'); const s = document.createElement('div'); s.className = 'err-text'; s.textContent = msg; w.appendChild(s); });
+  Object.entries(details).forEach(([k, msg]) => { const w = $(`[data-field="${k}"]`, form) || $(`[name="${k}"]`, form)?.closest('.field'); if (!w) return; w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); $('.input', w)?.classList.add('invalid'); const s = document.createElement('div'); s.className = 'err-text'; s.textContent = msg; w.appendChild(s); });
   $('.invalid', form)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 const formObj = (f) => Object.fromEntries(new FormData(f).entries());
@@ -2097,20 +2442,31 @@ async function render(soft = false) {
     try { const html = await r.fn(params, query); if (seq !== renderSeq) return; c.innerHTML = html; } catch (e) { if (seq !== renderSeq) return; c.innerHTML = errorBox(e); }
     loadBadges();
   } else {
-    if (!soft) app.innerHTML = publicShellSkeleton();
+    const hadPage = !!$('#main', app); if (!soft && !hadPage) app.innerHTML = publicShellSkeleton();
+    const hop = setTimeout(() => navHop(true), 220);
     try {
       const home = await getHome().catch(() => null);
       const html = await r.fn(params, query, home);
       if (seq !== renderSeq) return;
-      app.innerHTML = devBar() + publicHeader(home, path) + `<main id="main">${html}</main>` + (r.noFooter ? '' : miniFooter(home));
+      await swapView(() => { app.innerHTML = devBar() + publicHeader(home, path) + `<main id="main">${html}</main>` + (r.noFooter ? '' : miniFooter(home)); }, !soft && hadPage);
     } catch (e) { if (seq !== renderSeq) return; app.innerHTML = devBar() + publicHeader(State.home, path) + `<main class="container mt4">${errorBox(e)}</main>`; }
+    finally { clearTimeout(hop); navHop(false); }
   }
-  hydrateMedia(app); tickCountdowns(); Motion.mount(app, r.layout === 'admin'); r.after?.(params, query);
+  hydrateMedia(app); tickCountdowns(); Motion.mount(app, r.layout === 'admin'); r.after?.(params, query); window.QafzaAfter?.(path, query, r);
   if (!soft) { if (path.startsWith('/s/')) setTimeout(() => $(`#sec-${params.section}`)?.scrollIntoView({ behavior: 'smooth' }), 60); else window.scrollTo(0, 0); }
   document.title = (State.home?.settings?.siteName || 'QAFZA | قفزة');
 }
 window.addEventListener('hashchange', () => { Modal.top() && $('#modal-root').replaceChildren(); render(); });
 
+async function swapView(update, animate) {
+  if (!animate || !document.startViewTransition || !Motion.enabled()) { update(); return; }
+  try { const vt = document.startViewTransition(update); await vt.updateCallbackDone; } catch { update(); }
+}
+function navHop(on) {
+  let el = document.getElementById('nav-hop');
+  if (on) { if (!Motion.enabled()) return; if (!el) { el = document.createElement('div'); el.id = 'nav-hop'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<i class="nh-bar"></i><span class="nh-k">' + kSvg({ size: 30, label: '' }) + '</span>'; document.body.appendChild(el); } el.classList.add('on'); }
+  else if (el) el.classList.remove('on');
+}
 /* ------------------------------ Shells ------------------------------ */
 function devBar() {
   if (!IS_DEV) return '';
@@ -2169,7 +2525,7 @@ const SECTION_RENDER = {
   videos: (s, h) => `<section class="sec" id="sec-videos"><div class="container">${secHead(s, '<a class="btn btn-ghost" href="#/me/videos">كل الفيديوهات ←</a>')}${h.videos.length ? `<div class="grid g3">${h.videos.slice(0, s.limit).map(v => videoCard(v, true)).join('')}</div>` : empty('لا توجد فيديوهات بعد')}</div></section>`,
   reviews: (s, h) => `<section class="sec alt" id="sec-reviews"><div class="container">${secHead(s, '<a class="btn btn-ghost" href="#/reviews">كل الآراء ←</a>')}${h.reviews.length ? `<div class="grid g3">${h.reviews.slice(0, s.limit).map(reviewCard).join('')}</div>` : empty('لا توجد آراء منشورة بعد')}</div></section>`,
   gallery: (s, h) => `<section class="sec" id="sec-gallery"><div class="container">${secHead(s, '<a class="btn btn-ghost" href="#/gallery">المعرض ←</a>')}${h.albums.length ? `<div class="grid g3">${h.albums.slice(0, s.limit).map(albumCard).join('')}</div>` : empty('لا توجد مجموعات صور')}</div></section>`,
-  contests: (s, h) => `<section class="sec alt" id="sec-contests"><div class="container">${secHead(s, State.user ? '<a class="btn btn-ghost" href="#/me/contests">مسابقاتي ←</a>' : '')}${h.contests.length ? `<div class="grid g3">${h.contests.slice(0, s.limit).map(c => `<div class="card reveal"><div class="card-media">${img(c.imageFileId, c.title)}</div><div class="row between">${badge(c.status, 'contestStatus')}<span class="badge">${esc(ENUMS.contestType[c.type])}</span></div><h3 class="mt1" style="font-size:1.1rem">${esc(c.title)}</h3><div class="xs muted">📅 ${fmtDate(c.startAt)} ← ${fmtDate(c.endAt)}</div>${c.prizes ? `<div class="small mt1" style="white-space:pre-line">🎁 ${esc(c.prizes.split('\n')[0])}</div>` : ''}<a class="btn btn-sm mt2" href="#/me/contests/${c.id}">التفاصيل والمشاركة</a></div>`).join('')}</div>` : empty('لا توجد مسابقات حاليًا')}</div></section>`,
+  contests: (s, h) => `<section class="sec alt" id="sec-contests"><div class="container">${secHead(s, State.user ? '<a class="btn btn-ghost" href="#/me/contests">مسابقاتي ←</a>' : '')}${h.contests.length ? `<div class="grid g3">${h.contests.slice(0, s.limit).map(c => `<div class="card reveal"><div class="card-media">${img(c.imageFileId, c.title)}</div><div class="row between">${badge(c.status, 'contestStatus')}<span class="badge">${esc(ENUMS.contestType[c.type])}</span></div><h3 class="mt1" style="font-size:1.1rem">${esc(c.title)}</h3><div class="xs muted">📅 ${fmtDate(c.startAt)} ← ${fmtDate(c.endAt)}</div>${new Date(c.startAt) > new Date() ? `<div class="cd-chip mt1"><svg class="cd-clock" viewBox="-12 -12 24 24" width="22" height="22" aria-hidden="true"><circle r="10" fill="#FFFDF5" stroke="#2A1F5C" stroke-width="2"/><line class="hand" x1="0" y1="0" x2="0" y2="-7" stroke="#7B4DFF" stroke-width="2" stroke-linecap="round"/></svg><span>تبدأ بعد</span>${countdownHtml(c.startAt, false)}</div>` : ''}${c.prizes ? `<div class="small mt1" style="white-space:pre-line">🎁 ${esc(c.prizes.split('\n')[0])}</div>` : ''}<a class="btn btn-sm mt2" href="#/me/contests/${c.id}">التفاصيل والمشاركة</a></div>`).join('')}</div>` : empty('لا توجد مسابقات حاليًا')}</div></section>`,
   achievements: (s, h) => h.achievements.length ? `<section class="sec" id="sec-achievements"><div class="container">${secHead(s)}<div class="photo-grid">${h.achievements.slice(0, s.limit).map(p => photoTile(p, 'ach')).join('')}</div></div></section>` : '',
   faq: (s, h) => h.settings.faq?.length ? `<section class="sec alt" id="sec-faq"><div class="container" style="max-width:820px">${secHead(s)}<div class="faq">${h.settings.faq.map(f => `<details><summary>${esc(f.q)}</summary><p class="muted mb2" style="margin-bottom:0">${esc(f.a)}</p></details>`).join('')}</div></div></section>` : '',
   footer: (s, h) => `<footer class="site" id="sec-footer"><div class="container grid g3"><div>${logoHtml(h.settings.siteName)}<p class="muted small mt2">${esc(h.settings.tagline)}</p></div><div><h4>${esc(s.title)}</h4><div class="col small muted">${h.settings.email ? `<a href="mailto:${esc(h.settings.email)}">✉️ ${esc(h.settings.email)}</a>` : ''}${h.settings.whatsapp ? `<a href="https://wa.me/${esc(h.settings.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">💬 ${esc(h.settings.whatsapp)}</a>` : ''}</div></div><div><h4>روابط</h4><div class="col small muted">${(h.layout.nav || []).filter(n => n.visible).map(n => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join('')}</div></div></div></footer>`,
@@ -2244,7 +2600,7 @@ Actions.copy = async (el) => { try { await navigator.clipboard.writeText(el.data
 Forms['manual-pay'] = async (f) => {
   const d = formObj(f); if (!d.proofFileId && !d.reference) { showFormErrors(f, { proofFileId: 'ارفع الإثبات أو أدخل رقم العملية', reference: 'أو أدخل رقم العملية' }); return; }
   const r = await POST('/api/me/payments', { packageId: f.dataset.pkg, methodId: f.dataset.method, reference: d.reference, senderNumber: d.senderNumber, proofFileId: d.proofFileId || '' });
-  await refreshAuth(); Modal.open({ title: 'تم استلام طلبك ✅', size: 'sm', body: `<p>رقم المعاملة: <b class="mono">${esc(r.txnNo)}</b></p><p class="muted">الحالة: ${badge(r.status, 'payStatus')}<br>سيتم مراجعة الدفع وتفعيل اشتراكك وإشعارك فور القبول.</p>`, footer: `<a class="btn btn-primary" href="#/me/payments">متابعة مدفوعاتي</a>` });
+  await refreshAuth(); Modal.open({ title: 'تم استلام طلبك ✅', size: 'sm', body: `${giftBunny()}<p>رقم المعاملة: <b class="mono">${esc(r.txnNo)}</b></p><p class="muted">الحالة: ${badge(r.status, 'payStatus')}<br>سيتم مراجعة الدفع وتفعيل اشتراكك وإشعارك فور القبول.</p>`, footer: `<a class="btn btn-primary" href="#/me/payments">متابعة مدفوعاتي</a>` });
 };
 Actions['online-pay'] = async (el) => {
   setBusy(el, true);
@@ -2260,7 +2616,7 @@ Actions.gw = async (el) => {
   try {
     const r = await POST('/api/dev/gateway-callback', { paymentId: el.dataset.id, success: el.dataset.success === '1', tamper: !!el.dataset.tamper });
     Modal.close(); await refreshAuth(); clearMediaCache();
-    if (r.status === 'APPROVED') { toast('تم الدفع وتفعيل الاشتراك تلقائيًا 🎉'); go('#/me'); } else { toast('فشلت عملية الدفع', 'error'); go('#/me/payments'); }
+    if (r.status === 'APPROVED') { toast('تم الدفع وتفعيل الاشتراك تلقائيًا 🎉'); go('#/me'); setTimeout(() => Modal.open({ title: 'اشتراكك اتفعّل 🎉', size: 'sm', body: `${giftBunny()}<p class="center">قفّوز جهّزلك الكورسات. يلا أول درجة!</p>`, footer: '<button class="btn btn-primary" data-action="modal-close">يلا بينا</button>' }), 600); } else { toast('فشلت عملية الدفع', 'error'); go('#/me/payments'); }
   } catch (e) { setBusy(el, false); toast(e.message, 'error'); }
 };
 
@@ -2297,7 +2653,8 @@ page('/me/videos', async (p, q) => {
 }, S);
 page('/me/videos/:id', async (p) => {
   let v; try { v = await GET(`/api/me/videos/${p.id}`); } catch (e) { if (e.status === 403) return meWrap('videos', lockedCta(e.message + (e.details?.packages?.length ? ` — متاح في: ${e.details.packages.join('، ')}` : ''))); throw e; }
-  if (v.justCompleted) setTimeout(() => toast('خلّصت كل فيديوهات الكورس! قفّوز طلع درجة 🎉'), 400);
+  if (v.points) setTimeout(() => pointsFloat(v.points, $('.player, video, iframe')), 500);
+  if (v.justCompleted) setTimeout(() => celebrate(v.ladderBefore, v.ladders, v.points).then(() => refreshAuth()), 900);
   const yt = v.externalUrl && v.externalUrl.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); const vm = v.externalUrl && v.externalUrl.match(/vimeo\.com\/(\d+)/);
   const player = v.stream ? `<video controls controlsList="nodownload" data-surl="${esc(v.stream.url)}" oncontextmenu="return false"></video>` : yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" allowfullscreen title="${esc(v.title)}"></iframe>` : vm ? `<iframe src="https://player.vimeo.com/video/${vm[1]}" allowfullscreen title="${esc(v.title)}"></iframe>` : v.externalUrl ? `<a class="btn" href="${esc(v.externalUrl)}" target="_blank" rel="noopener">فتح الفيديو ↗</a>` : '<div>لم يُرفع ملف الفيديو بعد</div>';
   return meWrap('videos', `<a href="#/me/videos?course=${v.courseId}" class="muted small">→ ${esc(v.courseTitle)}</a><div class="grid mt1 split-21"><div><div class="video-frame">${player}</div><h2 class="mt2">${esc(v.title)}</h2><div class="xs faint">${esc(v.groupTitle || '')} · ⏱ ${fmtNum(v.duration || 0)} دقيقة</div><p class="muted" style="white-space:pre-line">${esc(v.description || '')}</p>
@@ -2376,19 +2733,33 @@ Actions['rm-upload'] = (el) => { const wrap = el.closest('[data-upload-field]');
 const Motion = (() => {
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const enabled = () => !reduced() && State.home?.settings?.animations !== false;
-  let io = null, raf = 0, fillEls = [], booted = false, cursor = null;
+  let io = null, raf = 0, fillEls = [], booted = false, cursor = null, pauseIO = null;
+  document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('tab-hidden', document.hidden));
 
   /* ---------- شاشة البداية ---------- */
   function ready() {
     const pl = $('#preloader'); if (!pl) return;
     let closed = false;
-    const close = () => { if (closed) return; closed = true; pl.classList.add('done'); document.documentElement.classList.add('loaded'); $$('.hero').forEach(h => h.classList.remove('go')); setTimeout(() => $$('.hero').forEach(h => h.classList.add('go')), 250); setTimeout(() => pl.remove(), 1000); };
+    const close = () => { if (closed) return; closed = true; flyLogo(pl); pl.classList.add('done'); document.documentElement.classList.add('loaded'); $$('.hero').forEach(h => h.classList.remove('go')); setTimeout(() => $$('.hero').forEach(h => h.classList.add('go')), 250); setTimeout(() => pl.remove(), 1000); };
     window.__skipIntro = close;
     const total = reduced() ? 0 : (window.__introQuick ? 1100 : 4900);
     setTimeout(close, Math.max(0, total - (performance.now() - (window.__plStart || 0))));
   }
 
   /* ---------- حقل الخطوط المتحركة في الواجهة ---------- */
+  // نهاية المقدمة: لوجو المقدمة يطير ويستقر مكان لوجو الهيدر
+  function flyLogo(pl) {
+    try {
+      if (reduced() || pl.classList.contains('quick') && !window.__introQuick) return;
+      const from = $('.intro-word .logo-mark', pl), to = $('.pub-header .logo-mark'); if (!from || !to) return;
+      const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(); if (!a.width || !b.width) return;
+      pl.classList.add('fade-out');
+      const c = from.cloneNode(true); Object.assign(c.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', zIndex: 500, margin: 0, transition: 'transform .85s cubic-bezier(.65,0,.25,1)', transformOrigin: '0 0', pointerEvents: 'none' });
+      document.body.appendChild(c); to.style.visibility = 'hidden';
+      requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`; }));
+      setTimeout(() => { to.style.visibility = ''; c.remove(); }, 900);
+    } catch { }
+  }
   function field(canvas) {
     const ctx = canvas.getContext('2d'); if (!ctx) return;
     const css = getComputedStyle(document.documentElement);
@@ -2482,11 +2853,14 @@ const Motion = (() => {
     fitBadge(root);
     const on = enabled() && !isAdmin;
     document.documentElement.classList.toggle('motion-on', on);
-    document.body.classList.toggle('cur-off', !on);
+    const isHome = (location.hash.slice(1) || '/').split('?')[0] === '/';
+    document.body.classList.toggle('cur-off', !on || !isHome);
     io?.disconnect();
     if (!booted) { booted = true; addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll, { passive: true }); }
     if (!on) { $$('[data-count]', root).forEach(el => el.textContent = fmtNum(+el.dataset.count) + (el.dataset.suffix || '')); fillEls = []; onScroll(); return; }
-    initCursor();
+    if (isHome) initCursor();
+    pauseIO?.disconnect(); pauseIO = new IntersectionObserver((ents) => ents.forEach(en => en.target.classList.toggle('off', !en.isIntersecting)), { rootMargin: '80px' });
+    $$('.marquee, .spin-badge, .race-track, .cer-stage', root).forEach(el => pauseIO.observe(el));
     $$('.grid', root).forEach(g => Array.from(g.children).forEach((c, i) => c.style.setProperty('--i', i % 8)));
     io = new IntersectionObserver((ents) => ents.forEach(en => {
       if (!en.isIntersecting) return; const el = en.target; el.classList.add('in'); io.unobserve(el);
@@ -2494,7 +2868,7 @@ const Motion = (() => {
     }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
     $$('.reveal,.h-reveal,[data-count],.marquee,.cta-band', root).forEach(el => io.observe(el));
     const hero = $('.hero', root); if (hero) { requestAnimationFrame(() => setTimeout(() => hero.classList.add('go'), document.documentElement.classList.contains('loaded') ? 60 : 5000)); const cv = $('.hero-field', hero); if (cv) field(cv); }
-    $$('[data-magnetic]', root).forEach(magnetic);
+    if (isHome) $$('[data-magnetic]', root).forEach(magnetic);
     fillEls = $$('.word-fill', root); fillEls.forEach(prepFill);
     onScroll();
   }
@@ -2617,27 +2991,39 @@ function ladderHtml(l) {
   const nextC = l.courses.find(c => !c.done);
   const ths = [...new Set([Math.ceil(n / 3), Math.ceil(2 * n / 3), n])];
   const names = ['المنطلق', 'المتقدم', 'بطل الباقة'];
-  const rung = (c, i) => { const bh = 34 + i * step; const isCur = !atTop && i === l.courses.findIndex(x => !x.done); return `<div class="rung" style="--bh:${bh}px" title="${esc(c.title)}">${isCur ? `<span class="tip">${esc(tip)}</span>${bunnySvg({ size: 84, cls: 'b-hop', label: 'قفّوز على درجتك الحالية' })}` : ''}<div class="bar ${c.done ? 'done' : isCur ? 'cur' : ''}" style="height:${bh}px">${i + 1}</div></div>`; };
+  const stg = stageOf(l.completed, n), kAcc = STAGES[stg].acc;
+  const rung = (c, i) => { const bh = 34 + i * step; const isCur = !atTop && i === l.courses.findIndex(x => !x.done); return `<div class="rung" style="--bh:${bh}px" title="${esc(c.title)}">${isCur ? `<span class="tip">${esc(tip)}</span>${kSvg({ size: 70, acc: kAcc, cls: 'b-hop', label: 'قفّوز على درجتك الحالية' })}` : ''}<div class="bar ${c.done ? 'done' : isCur ? 'cur' : ''}" style="height:${bh}px">${i + 1}</div></div>`; };
   const fh = 34 + n * step;
   return `<div class="ladder-card mb2">
     <div><div class="row between wrap"><h3 class="mt0" style="margin:0">سلمك في باقة ${esc(l.packageName)}</h3><span class="small muted">كل كورس = درجة</span></div>
       <div class="ladder" role="img" aria-label="أكملت ${fmtNum(l.completed)} من ${fmtNum(n)} كورسات">${l.courses.map(rung).join('')}
-        <div class="rung flagcol" style="--bh:${fh}px">${atTop ? `<span class="tip">${esc(tip)}</span>${bunnySvg({ size: 84, mood: 'happy', cls: 'b-hop', label: 'قفّوز وصل للقمة' })}` : `<svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true" style="position:absolute;bottom:${fh + 4}px"><path d="M8 44V4" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M10 5 L36 12 L10 20Z" fill="var(--accent)"/></svg>`}<div class="bar" style="height:${fh}px;font-size:.75rem">الشهادة</div></div>
+        <div class="rung flagcol" style="--bh:${fh}px">${atTop ? `<span class="tip">${esc(tip)}</span>${kSvg({ size: 70, acc: kAcc, cls: 'b-hop', label: 'قفّوز وصل للقمة' })}` : `<svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true" style="position:absolute;bottom:${fh + 4}px"><path d="M8 44V4" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M10 5 L36 12 L10 20Z" fill="var(--accent)"/></svg>`}<div class="bar" style="height:${fh}px;font-size:.75rem">الشهادة</div></div>
       </div></div>
     <div class="col" style="gap:.9rem">
+      <div class="stage-chip"><span class="stage-k">${kSvg({ size: 46, acc: kAcc, label: '' })}</span><div><div class="xs muted">قفّوز بتاعك · المرحلة ${fmtNum(stg + 1)} من 5</div><b>${esc(STAGES[stg].name)}</b></div></div>
       <div><div class="xs muted">${esc(l.packageName)}</div><div style="font-family:var(--font-h);font-weight:800;font-size:1.9rem;line-height:1.2">${atTop ? 'خلّصت الباقة!' : (n - l.completed === 1 ? 'فاضل كورس واحد' : n - l.completed === 2 ? 'فاضل كورسين' : `فاضل ${fmtNum(n - l.completed)} كورسات`)}</div></div>
       <div><div class="row between small" style="font-weight:700"><span>${fmtNum(l.completed)} من ${fmtNum(n)}</span><span>${fmtNum(Math.round(l.completed / n * 100))}٪</span></div><div style="height:12px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:.3rem"><div style="height:100%;width:${l.completed / n * 100}%;background:var(--accent);border-radius:99px"></div></div></div>
-      ${nextC ? `<div class="card" style="padding:.9rem 1rem;background:var(--bg2)"><div class="xs muted">الدرجة الجاية</div><b>${esc(nextC.title)}</b><div class="xs faint">${fmtNum(nextC.seen)} من ${fmtNum(nextC.videos)} فيديو</div><div class="row mt1 wrap"><a class="btn btn-sm" href="#/me/videos?course=${nextC.id}">افتح الكورس</a><button class="btn btn-sm btn-primary" data-action="course-done" data-id="${nextC.id}">أكملت الكورس</button></div></div>` : `<div class="banner info small">مبروك! تواصل مع المدرب لاستلام شهادة إتمام الباقة.</div>`}
+      ${nextC ? `<div class="card" style="padding:.9rem 1rem;background:var(--bg2)"><div class="xs muted">الدرجة الجاية</div><b>${esc(nextC.title)}</b><div class="xs faint">${fmtNum(nextC.seen)} من ${fmtNum(nextC.videos)} فيديو</div><div class="row mt1 wrap"><a class="btn btn-sm" href="#/me/videos?course=${nextC.id}">افتح الكورس</a><button class="btn btn-sm btn-primary" data-action="course-done" data-id="${nextC.id}">أكملت الكورس</button></div></div>` : `<div class="banner info small row between wrap"><span>مبروك! خلّصت الباقة كلها 🎉</span><button class="btn btn-sm btn-primary" data-action="ceremony" data-pkg="باقة ${esc(l.packageName)}">حفلة التكريم والشهادة</button></div>`}
       <div class="badges">${ths.map((t, i) => `<div class="badge-row ${l.completed >= t ? 'got' : ''}"><span class="medal" aria-hidden="true">★</span><div><b class="small">${names[ths.length === 3 ? i : i + (3 - ths.length)]}</b><div class="xs muted">${fmtNum(t)} ${t === 1 ? 'كورس' : 'كورسات'}</div></div></div>`).join('')}</div>
     </div></div>`;
 }
-Actions['course-done'] = async (el) => { setBusy(el, true); try { await POST(`/api/me/courses/${el.dataset.id}/complete`, { done: el.dataset.undo ? false : true }); toast(el.dataset.undo ? 'تم إلغاء الإكمال' : 'برافو! قفّوز طلع درجة 🎉'); render(true); } finally { setBusy(el, false); } };
+Actions['course-done'] = async (el) => {
+  setBusy(el, true);
+  try {
+    const undo = !!el.dataset.undo; const before = undo ? null : await GET('/api/me/progress').catch(() => []);
+    const r = await POST(`/api/me/courses/${el.dataset.id}/complete`, { done: !undo });
+    if (undo) toast('تم إلغاء الإكمال'); else { pointsFloat(r.points, el); await celebrate(before, r.ladders, r.points); }
+    await refreshAuth(); render(true);
+  } finally { setBusy(el, false); }
+};
 {
   const r = ROUTES.find(x => !x.keys.length && x.re.test('/me'));
   const base = r.fn;
   r.fn = async (...a) => {
     const html = await base(...a); const ladders = await GET('/api/me/progress').catch(() => []);
-    const block = ladders.length ? `<h3 class="mt3">رحلتك درجة درجة</h3>${ladders.map(ladderHtml).join('')}` : '';
+    const sm = State.summary || {};
+    const pts = `<a class="me-points card" href="#/race"><span class="flame">🏁</span><div><div class="xs muted">نقاطك في السباق</div><b data-count="${sm.points || 0}">${fmtNum(sm.points || 0)}</b></div><div><div class="xs muted">سلسلة الأيام</div><b>🔥 ${fmtNum(sm.streak || 0)}</b></div><span class="small" style="color:var(--primary)">شوف ترتيبك ←</span></a>`;
+    const block = pts + (ladders.length ? `<h3 class="mt3">رحلتك درجة درجة</h3>${ladders.map(ladderHtml).join('')}` : '');
     return html.replace('<div class="grid g4 mt3">', block + '<div class="grid g4 mt3">');
   };
   const rc = ROUTES.find(x => !x.keys.length && x.re.test('/me/courses'));
@@ -2664,6 +3050,336 @@ function tourPaint() { const t = $('#tour-text'), a = $('#tour-art'); if (!t || 
 function tourArm() { clearInterval(tourTimer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; tourTimer = setInterval(() => { if (!$('#tour-text')) return clearInterval(tourTimer); if (tourStep < TOUR.length - 1) { tourStep++; tourPaint(); } else clearInterval(tourTimer); }, 4200); }
 Actions['tour-go'] = (el) => { tourStep = Math.max(0, Math.min(TOUR.length - 1, +el.dataset.i)); tourPaint(); tourArm(); };
 page('/tour', async () => { tourStep = 0; return `<section class="tour"><div id="tour-text">${tourBody()}</div><div class="t-art" id="tour-art">${tourArt()}</div></section>`; }, { after: () => tourArm(), noFooter: true });
+/* =====================================================================
+   QAFZA 2 — السباق والنقاط، ترقية قفّوز، حفلة التكريم، جدو المرشد، لمسات الحركة
+   ===================================================================== */
+const LOW_END = (navigator.hardwareConcurrency || 8) <= 4 || matchMedia('(max-width: 640px)').matches;
+const motionOK = () => { try { return Motion.enabled(); } catch { return false; } };
+const QINK = '#2A1F5C';
+
+/* ---------------------------- الشخصيات ---------------------------- */
+const STAGES = [
+  { name: 'قفّوز الصغير', acc: [], desc: 'لسه بادئ الرحلة. خلّص أول كورس وقفّوز ياخد شنطته.' },
+  { name: 'قفّوز المغامر', acc: ['bp'], desc: 'شنطته على ضهره وجاهز للمغامرة.' },
+  { name: 'قفّوز الشاطر', acc: ['bp', 'gl'], desc: 'بقى يذاكر بنظارة!' },
+  { name: 'قفّوز الخريج', acc: ['bp', 'gl', 'cap'], desc: 'لبس قبعة التخرج. قربت من القمة.' },
+  { name: 'الملك قفّوز', acc: ['gl', 'cr'], desc: 'خلّصت الباقة كلها! قفّوز لبس التاج.' },
+];
+function stageOf(done, total) { if (!total || done <= 0) return 0; if (done >= total) return 4; return Math.min(3, Math.max(1, Math.ceil(done / total * 3))); }
+
+function kInner({ acc = [], eyes = 'open', scarf = '#1FD1C1', extra = '', shadow = true } = {}) {
+  const F = '#F4F1FF', has = (k) => acc.includes(k); let s = shadow ? '<ellipse cx="100" cy="229" rx="50" ry="7" fill="rgba(0,0,0,.25)"/>' : '';
+  if (has('bp')) s += `<rect x="126" y="146" width="36" height="50" rx="11" fill="#7B4DFF" stroke="${QINK}" stroke-width="5"/><rect x="132" y="168" width="24" height="12" rx="4" fill="#1FD1C1"/>`;
+  s += `<g class="rg earL"><ellipse cx="72" cy="48" rx="17" ry="44" transform="rotate(-12 72 48)" fill="${F}" stroke="${QINK}" stroke-width="5"/><ellipse cx="72" cy="52" rx="8" ry="30" transform="rotate(-12 72 52)" fill="#1FD1C1"/></g>`;
+  s += `<g class="rg earR"><ellipse cx="128" cy="48" rx="17" ry="44" transform="rotate(12 128 48)" fill="${F}" stroke="${QINK}" stroke-width="5"/><ellipse cx="128" cy="52" rx="8" ry="30" transform="rotate(12 128 52)" fill="#1FD1C1"/></g>`;
+  s += `<ellipse cx="100" cy="182" rx="46" ry="36" fill="${F}" stroke="${QINK}" stroke-width="5"/><circle cx="100" cy="108" r="54" fill="${F}" stroke="${QINK}" stroke-width="5"/>`;
+  s += `<path d="M58 146 Q100 166 142 146 L144 156 Q100 176 56 156 Z" fill="${scarf}"/>`;
+  s += eyes === 'closed' ? `<path d="M71 106 Q80 112 89 106 M111 106 Q120 112 129 106" stroke="${QINK}" stroke-width="4" fill="none" stroke-linecap="round"/>`
+    : `<g class="rg eye"><ellipse cx="80" cy="104" rx="8" ry="10" fill="${QINK}"/><ellipse cx="120" cy="104" rx="8" ry="10" fill="${QINK}"/><circle cx="83" cy="100" r="3" fill="#fff"/><circle cx="123" cy="100" r="3" fill="#fff"/></g>`;
+  s += `<ellipse cx="66" cy="124" rx="9" ry="6" fill="#FF9EC4"/><ellipse cx="134" cy="124" rx="9" ry="6" fill="#FF9EC4"/><path d="M90 128 Q100 138 110 128" stroke="${QINK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if (has('bp')) s += '<path d="M70 150 Q84 176 86 206" stroke="#5B33D6" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  if (has('gl')) s += `<circle cx="80" cy="104" r="16" fill="rgba(255,255,255,.25)" stroke="${QINK}" stroke-width="4.5"/><circle cx="120" cy="104" r="16" fill="rgba(255,255,255,.25)" stroke="${QINK}" stroke-width="4.5"/><path d="M96 102 L104 102" stroke="${QINK}" stroke-width="4.5"/>`;
+  if (has('cap')) s += `<path d="M100 36 L154 56 L100 76 L46 56 Z" fill="${QINK}"/><path d="M76 64 L76 80 Q100 92 124 80 L124 64 L100 74 Z" fill="#3A2D7A"/><path d="M152 57 L156 86" stroke="#FFD166" stroke-width="4"/><circle cx="156" cy="90" r="6" fill="#FFD166"/>`;
+  if (has('cr')) s += `<path d="M66 66 L70 30 L86 50 L100 22 L114 50 L130 30 L134 66 Z" fill="#FFD166" stroke="${QINK}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="100" cy="46" r="5" fill="#FF9EC4"/><circle cx="80" cy="54" r="4" fill="#1FD1C1"/><circle cx="120" cy="54" r="4" fill="#1FD1C1"/>`;
+  s += `<ellipse cx="76" cy="216" rx="18" ry="8" fill="${F}" stroke="${QINK}" stroke-width="5"/><ellipse cx="124" cy="216" rx="18" ry="8" fill="${F}" stroke="${QINK}" stroke-width="5"/>`;
+  return s + extra;
+}
+const kSvg = ({ size = 200, cls = '', label = 'الأرنب قفّوز', ...o } = {}) => `<svg class="kq ${cls}" width="${size}" height="${Math.round(size * 1.2)}" viewBox="0 0 200 240" role="img" aria-label="${esc(label)}">${kInner(o)}</svg>`;
+const kHead = (scarf) => `<svg class="kq" width="44" height="54" viewBox="38 0 124 170" aria-hidden="true">${kInner({ scarf, shadow: false })}</svg>`;
+
+function gInner({ clap = false } = {}) {
+  const F = '#E4E1F0', F2 = '#CFCBE2';
+  let s = '<ellipse cx="114" cy="252" rx="62" ry="7" fill="rgba(0,0,0,.25)"/>';
+  s += '<g class="rg cane"><path d="M178 132 Q178 112 194 112 Q208 114 206 128" stroke="#8A5A2B" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M180 132 L186 250" stroke="#8A5A2B" stroke-width="9" stroke-linecap="round"/></g>';
+  s += `<g class="rg earL"><ellipse cx="78" cy="56" rx="16" ry="42" transform="rotate(-24 78 56)" fill="${F}" stroke="${QINK}" stroke-width="5"/><ellipse cx="78" cy="60" rx="7" ry="28" transform="rotate(-24 78 60)" fill="#FFC9DC"/></g>`;
+  s += `<g class="rg earR"><ellipse cx="142" cy="56" rx="16" ry="42" transform="rotate(24 142 56)" fill="${F}" stroke="${QINK}" stroke-width="5"/><ellipse cx="142" cy="60" rx="7" ry="28" transform="rotate(24 142 60)" fill="#FFC9DC"/></g>`;
+  s += `<ellipse cx="110" cy="196" rx="52" ry="44" fill="${F}" stroke="${QINK}" stroke-width="5"/>`;
+  s += `<path d="M66 176 Q72 158 96 156 L110 196 L124 156 Q148 158 154 176 Q158 214 140 234 L80 234 Q62 214 66 176 Z" fill="#7B4DFF" stroke="${QINK}" stroke-width="5" stroke-linejoin="round"/><circle cx="110" cy="206" r="4.5" fill="#FFD166"/><circle cx="110" cy="222" r="4.5" fill="#FFD166"/>`;
+  s += `<circle cx="110" cy="112" r="56" fill="${F}" stroke="${QINK}" stroke-width="5"/>`;
+  s += '<g class="rg brow"><path d="M78 92 Q90 82 100 92 M120 92 Q130 82 142 92" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></g>';
+  s += `<path d="M84 108 Q92 104 98 108 M122 108 Q128 104 136 108" stroke="${QINK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  s += '<circle cx="91" cy="116" r="15" fill="rgba(255,255,255,.3)" stroke="#8A5A2B" stroke-width="4.5"/><circle cx="129" cy="116" r="15" fill="rgba(255,255,255,.3)" stroke="#8A5A2B" stroke-width="4.5"/><path d="M106 114 L114 114" stroke="#8A5A2B" stroke-width="4.5"/>';
+  s += '<ellipse cx="110" cy="132" rx="6" ry="4.5" fill="#FF9EC4"/>';
+  s += `<g class="rg must"><path d="M110 136 Q96 146 84 140 Q94 152 110 142 Q126 152 136 140 Q124 146 110 136 Z" fill="#fff" stroke="${QINK}" stroke-width="3"/></g>`;
+  s += `<path d="M102 152 Q110 158 118 152" stroke="${QINK}" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="74" cy="134" rx="8" ry="5" fill="#FF9EC4" opacity=".7"/><ellipse cx="146" cy="134" rx="8" ry="5" fill="#FF9EC4" opacity=".7"/>`;
+  if (clap) s += `<g class="rg clapL"><ellipse cx="92" cy="184" rx="12" ry="10" fill="${F}" stroke="${QINK}" stroke-width="4"/></g><g class="rg clapR"><ellipse cx="128" cy="184" rx="12" ry="10" fill="${F}" stroke="${QINK}" stroke-width="4"/></g>`;
+  s += `<ellipse cx="86" cy="244" rx="20" ry="8" fill="${F2}" stroke="${QINK}" stroke-width="5"/><ellipse cx="134" cy="244" rx="20" ry="8" fill="${F2}" stroke="${QINK}" stroke-width="5"/>`;
+  return s;
+}
+const gSvg = ({ size = 160, cls = '', label = 'جدو قفّوز', clap = false } = {}) => `<svg class="kq gp ${cls}" width="${size}" height="${Math.round(size * 260 / 220)}" viewBox="0 0 220 260" role="img" aria-label="${esc(label)}">${gInner({ clap })}</svg>`;
+const wordsHtml = (t, d0 = 0) => String(t).split(' ').map((w, j) => `<span class="wd" style="animation-delay:${(d0 + j * .055).toFixed(3)}s">${esc(w)}</span>`).join('');
+
+/* ---------------------------- لمسات صغيرة ---------------------------- */
+function emptyArt() { return `<svg class="kq empty-k" width="96" height="88" viewBox="20 30 200 220" aria-hidden="true"><g class="rg breathe">${kInner({ eyes: 'closed' })}</g><text class="zz z1" x="175" y="70" font-size="26" font-weight="800">z</text><text class="zz z2" x="190" y="50" font-size="19" font-weight="800">z</text></svg>`; }
+function pointsFloat(n, anchor) {
+  if (!n) return; const el = document.createElement('div'); el.className = 'pts-float'; el.textContent = `+${fmtNum(n)}`; el.setAttribute('aria-hidden', 'true');
+  const r = anchor?.getBoundingClientRect?.(); el.style.left = (r ? r.left + r.width / 2 : innerWidth / 2) + 'px'; el.style.top = (r ? r.top : innerHeight * .35) + 'px';
+  document.body.appendChild(el); setTimeout(() => el.remove(), 1500);
+}
+function giftBunny() { return `<div class="center">${kSvg({ size: 110, cls: 'k-jump', label: 'قفّوز فرحان بالهدية', extra: `<rect x="70" y="150" width="60" height="50" rx="6" fill="#FF9EC4" stroke="${QINK}" stroke-width="4"/><rect x="96" y="150" width="8" height="50" fill="#FFD166"/><path d="M100 150 Q84 132 92 128 Q100 128 100 150 Q100 128 108 128 Q116 132 100 150" fill="#FFD166" stroke="${QINK}" stroke-width="3"/>` })}</div>`; }
+
+/* ---------------------------- الترقية ---------------------------- */
+function particlesBurst(n, spread = 1) {
+  const C = ['#FFD166', '#1FD1C1', '#FF9EC4', '#FFFFFF', '#B79BFF']; let o = ''; n = LOW_END ? Math.ceil(n / 2) : n;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.283 + (i % 2) * .2, r = (150 + (i * 37 % 5) * 45) * spread, star = i % 3 === 0;
+    o += `<i class="pt ${star ? 'star' : ''}" style="--dx:${Math.round(Math.cos(a) * r)}px;--dy:${Math.round(Math.sin(a) * r - 60)}px;animation-delay:${(.62 + (i % 5) * .04).toFixed(2)}s;width:${star ? 20 : 8 + i % 3 * 3}px;height:${star ? 20 : 14}px;background:${C[i % 5]}"></i>`;
+  }
+  return o;
+}
+function overlay(cls, html, label) {
+  return new Promise(res => {
+    const el = document.createElement('div'); el.className = 'q-ov ' + cls; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', label);
+    el.innerHTML = html; document.body.appendChild(el); document.body.classList.add('q-locked');
+    let done = false; const close = () => { if (done) return; done = true; el.classList.add('q-out'); document.removeEventListener('keydown', key); setTimeout(() => { el.remove(); if (!$('.q-ov')) document.body.classList.remove('q-locked'); res(); }, 320); };
+    const key = (e) => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', key);
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (!b) return; if (b.dataset.q === 'close') close(); else (overlay.handlers[b.dataset.q] || (() => { }))(b, el); });
+    el._close = close; setTimeout(() => $('[data-q="close"]', el)?.focus({ preventScroll: true }), 60);
+  });
+}
+overlay.handlers = {};
+async function evolve(stage, points = 0) {
+  const fromAcc = STAGES[Math.max(0, stage - 1)].acc, st = STAGES[stage]; const on = motionOK();
+  const p = overlay('evo-ov', `${on ? `<div class="rays"></div><div class="shock"></div>${particlesBurst(30)}` : ''}
+    <div class="evo-k ${on ? 'evo' : ''}">${kSvg({ size: 220, acc: on ? fromAcc : st.acc, label: st.name })}</div>${on ? '<div class="flash"></div>' : ''}
+    <div class="evo-txt"><b class="ttl">ترقيت!</b><div class="msg">قفّوز بقى «${esc(st.name)}»</div>${points ? `<div class="msg sub">+${fmtNum(points)} نقطة في السباق</div>` : ''}<button class="btn btn-primary btn-lg msg" type="button" data-q="close">كمّل</button></div>`, 'ترقية قفّوز');
+  if (on) setTimeout(() => { const k = $('.evo-ov .evo-k'); if (k) k.innerHTML = kSvg({ size: 220, acc: st.acc, label: st.name }); }, 780);
+  return p;
+}
+function levelUp(points, stage) {
+  const el = document.createElement('div'); el.className = 'lvl-toast'; el.setAttribute('role', 'status');
+  el.innerHTML = `${kSvg({ size: 64, acc: STAGES[stage].acc, cls: 'k-jump', label: '' })}<div><b>قفّوز طلع درجة!</b><div class="xs">${points ? `+${fmtNum(points)} نقطة في السباق` : 'كمّل كده'}</div></div>`;
+  document.body.appendChild(el); setTimeout(() => { el.classList.add('q-out'); setTimeout(() => el.remove(), 400); }, 3200);
+}
+
+/* ---------------------------- حفلة التكريم ---------------------------- */
+function ceremonyHtml(pkg) {
+  const on = motionOK(); const name = State.user?.name || ''; const date = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+  const cols = ['#FFD166', '#1FD1C1', '#FF9EC4', '#B79BFF', '#FFFFFF'];
+  let fx = '';
+  if (on) {
+    [[24, 24], [76, 20], [52, 12]].forEach(([x, y], b) => {
+      const d = (1.4 + b * 1.05).toFixed(2);
+      fx += `<div class="burst" style="left:${x}%;top:${y}%;animation-delay:${d}s"><span class="bf" style="animation-delay:${d}s"></span><span class="rk" style="animation-delay:${d}s"></span></div>`;
+      for (let i = 0; i < (LOW_END ? 10 : 18); i++) fx += `<div class="burst-o" style="left:${x}%;top:${y}%"><div class="burst" style="animation-delay:${d}s"><span class="st" style="--a:${Math.round(i * (LOW_END ? 36 : 20))}deg;--r:${110 + (i % 3) * 25}px;background:linear-gradient(to top,${cols[(i + b) % 5]},rgba(255,255,255,0));animation-delay:${d}s"></span></div></div>`;
+    });
+    for (let i = 0; i < (LOW_END ? 18 : 36); i++) fx += `<span class="cf" style="left:${(i * 37) % 100}%;width:${8 + i % 3 * 3}px;background:${cols[i % 5]};animation-duration:${(3 + (i % 5) * .6).toFixed(1)}s;animation-delay:${((i % 9) * .35 + 1.4).toFixed(2)}s"></span>`;
+  }
+  return `<div class="cer-stage">${on ? `<div class="cone" style="inset-inline-start:12%"></div><div class="cone" style="inset-inline-end:12%;animation-delay:1.4s,3.6s"></div>${fx}` : ''}
+    <div class="cer-title"><b class="goldT">حفلة التكريم</b></div>
+    <div class="cer-floor"></div>
+    <div class="cer-king k-hop">${on ? '<span class="tw" style="left:30%;top:0"></span><span class="tw" style="left:72%;top:12%;animation-delay:.9s"></span>' : ''}${kSvg({ size: 200, acc: ['gl', 'cr'], label: 'الملك قفّوز' })}</div>
+    <div class="cer-gp">${gSvg({ size: 150, clap: true, label: 'جدو قفّوز يصفق' })}</div>
+    <div class="cert ${on ? 'cert-in' : ''}"><div class="shineL"><span></span></div>
+      <div class="cert-logo">${LOGO_MARK}<b>قفزة</b></div><b class="cert-h">شهادة إتمام</b><span>تشهد منصة قفزة أن</span><b class="cert-n">${esc(name)}</b><span>أتمّ بنجاح جميع كورسات <b>${esc(pkg)}</b></span>
+      <div class="cert-foot"><div><div class="sig">${esc(State.home?.settings?.coachName || '')}</div>المدرب</div><div class="seal">ختم<br>قفزة</div><div><div class="sig2">${esc(date)}</div>التاريخ</div></div>
+      <div class="row center-x mt2 wrap"><button class="btn btn-primary" type="button" data-q="cert-dl" data-pkg="${esc(pkg)}">نزّل الشهادة</button><button class="btn" type="button" data-q="cert-share" data-pkg="${esc(pkg)}">شارك</button><button class="btn btn-ghost" type="button" data-q="close">إغلاق</button></div>
+    </div>
+    <div class="curtain cr-r"></div><div class="curtain cr-l"></div><div class="valance"></div></div>`;
+}
+function ceremony(pkg) {
+  const p = overlay('cer-ov', ceremonyHtml(pkg), 'حفلة التكريم');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('.cer-ov')?.classList.add('open')));
+  return p;
+}
+async function certPng(pkg) {
+  const W = 1600, H = 1130, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  try { await Promise.all(['800 80px "Baloo Bhaijaan 2"', '700 40px Tajawal'].map(f => document.fonts.load(f))); } catch { }
+  x.fillStyle = '#FFFDF5'; x.fillRect(0, 0, W, H);
+  x.strokeStyle = '#C9A227'; x.lineWidth = 14; x.strokeRect(40, 40, W - 80, H - 80); x.lineWidth = 4; x.strokeRect(70, 70, W - 140, H - 140);
+  x.fillStyle = '#7B4DFF'; x.beginPath(); x.roundRect?.(W / 2 - 55, 120, 110, 110, 30); x.fill();
+  x.fillStyle = '#F4F1FF'; [[-12, -14], [10, 12]].forEach(([dx, r]) => { x.save(); x.translate(W / 2 + dx, 160); x.rotate(r * Math.PI / 180); x.beginPath(); x.ellipse(0, 0, 10, 24, 0, 0, 7); x.fill(); x.restore(); }); x.beginPath(); x.arc(W / 2, 200, 18, 0, 7); x.fill();
+  x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = QINK;
+  const t = (s, y, f, col = QINK) => { x.font = f; x.fillStyle = col; x.fillText(s, W / 2, y); };
+  t('شهادة إتمام', 340, '800 96px "Baloo Bhaijaan 2", Tajawal, sans-serif');
+  t('تشهد منصة قفزة أن', 430, '500 40px Tajawal, sans-serif');
+  t(State.user?.name || '', 540, '800 88px "Baloo Bhaijaan 2", Tajawal, sans-serif', '#6A3BF0');
+  t(`أتمّ بنجاح جميع كورسات ${pkg}`, 640, '500 42px Tajawal, sans-serif');
+  t(new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }), 900, '500 34px Tajawal, sans-serif');
+  t(State.home?.settings?.coachName || '', 820, '700 44px "Baloo Bhaijaan 2", Tajawal, sans-serif');
+  x.fillStyle = '#FFD166'; x.beginPath(); x.arc(W / 2, 980, 62, 0, 7); x.fill(); t('قفزة', 994, '800 34px "Baloo Bhaijaan 2", sans-serif');
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+overlay.handlers['cert-dl'] = async (b) => { setBusy(b, true); try { const blob = await certPng(b.dataset.pkg); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'qafza-certificate.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('اتنزلت الشهادة'); } finally { setBusy(b, false); } };
+overlay.handlers['cert-share'] = async (b) => {
+  const text = `خلّصت ${b.dataset.pkg} على قفزة! 🎉`; const url = location.origin + location.pathname;
+  try { if (navigator.share) { const blob = await certPng(b.dataset.pkg); const file = new File([blob], 'qafza-certificate.png', { type: 'image/png' }); if (navigator.canShare?.({ files: [file] })) await navigator.share({ title: 'شهادة قفزة', text, files: [file] }); else await navigator.share({ title: 'شهادة قفزة', text, url }); } else { await navigator.clipboard.writeText(`${text} ${url}`); toast('اتنسخ نص المشاركة'); } } catch (e) { if (e?.name !== 'AbortError') toast('مقدرناش نشارك دلوقتي', 'error'); }
+};
+Actions.ceremony = (el) => ceremony(el.dataset.pkg);
+
+/* بعد أي تقدم: نحدد الاحتفال المناسب */
+async function celebrate(before, after, points) {
+  const bMap = new Map((before || []).map(l => [l.packageId, l]));
+  const ch = (after || []).map(a => ({ a, b: bMap.get(a.packageId) || { completed: 0, total: a.total } })).filter(x => x.a.completed > x.b.completed);
+  if (!ch.length) { if (points) levelUp(points, 0); return; }
+  const fin = ch.find(x => x.a.total && x.a.completed >= x.a.total && x.b.completed < x.a.total);
+  const top = fin || ch[0]; const sA = stageOf(top.a.completed, top.a.total), sB = stageOf(top.b.completed, top.b.total);
+  if (sA > sB) await evolve(sA, points); else levelUp(points, sA);
+  if (fin) { await sleep(250); await ceremony(`باقة ${fin.a.packageName}`); }
+}
+
+/* ---------------------------- السباق ---------------------------- */
+const RACE_COLORS = ['#FFD166', '#1FD1C1', '#FF9EC4', '#9B7BFF', '#7FE3A0', '#FFB27A', '#8EC5FF', '#F78FB3', '#C3F584', '#FFC2E2', '#9FE7F5', '#E9B9FF', '#FFE08A'];
+function racePos(i, n) { const p = .93 - i * (0.86 / Math.max(1, n - 1 || 1)), a = Math.PI / 2 + p * Math.PI * 1.9; return { x: (380 + 330 * Math.cos(a)) / 760 * 100, y: (260 + 200 * Math.sin(a) - 46) / 520 * 100 }; }
+page('/race', async (p, q) => {
+  const period = q.period === 'month' ? 'month' : 'all'; const d = await GET('/api/leaderboard' + qs({ period }));
+  const L = d.list.slice(0, 13); const top3 = L.slice(0, 3);
+  const racers = L.map((r, i) => { const pos = racePos(i, L.length); const c = RACE_COLORS[i % RACE_COLORS.length];
+    return `<div class="racer ${r.me ? 'is-me' : ''}" data-x="${pos.x.toFixed(2)}" data-y="${pos.y.toFixed(2)}" style="left:50%;top:78%;z-index:${r.me ? 30 : 20 - i};--dl:${(i % 4) * .1}s">
+      ${r.me ? '<span class="me-ring"></span>' : ''}${r.avatarFileId ? `<span class="rav">${img(r.avatarFileId, r.name)}</span>` : ''}
+      <div class="rb"><i class="puff" style="--px:16px"></i><i class="puff" style="--px:22px;animation-delay:calc(var(--dl) + .42s)"></i>${kHead(c)}</div><span class="rsh"></span>
+      <span class="tag">${fmtNum(r.rank)}. ${esc(r.name)} · ${fmtNum(r.points)}</span></div>`; }).join('');
+  const me = d.me; const V = d.values;
+  const meCard = me ? `<div class="race-me card"><div class="row between"><b class="h-font" style="font-size:1.3rem">مركزك</b><b class="h-font" style="font-size:1.6rem">#${fmtNum(me.rank)}</b></div>
+      <div class="grid g2 mt1"><div class="stat-mini"><div class="xs">نقاطك ${period === 'month' ? 'الشهر ده' : ''}</div><b data-count="${me.points}">${fmtNum(me.points)}</b></div><div class="stat-mini race-streak"><div class="xs">سلسلة الأيام</div><b><span class="flame">🔥</span> ${fmtNum(me.streak)} ${me.streak === 1 ? 'يوم' : 'أيام'}</b></div></div>
+      <div class="small mt1">${me.ahead ? `فاضلك ${fmtNum(me.ahead.gap)} نقطة وتعدّي ${esc(me.ahead.name)}` : 'إنت في المركز الأول! 👑'}</div>
+      <div class="badges-q mt2">${me.badges.map(b => `<div class="bq ${b.got ? 'got' : ''}" title="${esc(b.name)}"><span>${b.icon}</span>${esc(b.name)}</div>`).join('')}</div></div>`
+    : `<div class="race-me card"><b class="h-font" style="font-size:1.3rem">${State.user ? 'السباق للطلاب' : 'ادخل السباق'}</b><p class="small muted mt1">${State.user ? 'حساب المدير مش بيتسابق، بس تقدر تتابع الترتيب من هنا.' : 'اعمل حساب مجاني، وكل فيديو تتفرج عليه وكل كورس تخلّصه يقدّم أرنبك على الحلبة.'}</p>${State.user ? '' : '<a class="btn btn-primary mt1" href="#/register">اعمل حسابك</a>'}</div>`;
+  const rows = [['Video', 'مشاهدة فيديو'], ['Course', 'إكمال كورس'], ['Contest', 'مشاركة في مسابقة'], ['Winner', 'فوز في مسابقة'], ['Review', 'رأي في كورس'], ['Daily', 'دخول يومي']].filter(([k]) => V[k]);
+  return `<section class="sec race-page"><div class="container">
+    <div class="sec-head"><div><h2>السباق 🏁</h2><p class="muted">كل ما تتعلم وتشارك، أرنبك يتقدم على الحلبة.</p></div>
+      <div class="row wrap"><nav class="seg" aria-label="فترة السباق"><a href="#/race?period=month" class="${period === 'month' ? 'on' : ''}" aria-current="${period === 'month'}">هذا الشهر</a><a href="#/race" class="${period === 'all' ? 'on' : ''}" aria-current="${period === 'all'}">كل الأوقات</a></nav><button class="btn" data-action="guide-tour" data-set="race">جولة مع جدو</button></div></div>
+    <div class="race-grid">
+      <div class="race-track" role="img" aria-label="حلبة السباق: ${L.map(r => `${r.rank}. ${r.name} ${r.points} نقطة`).join('، ')}"><div class="race-box">
+        <svg viewBox="0 0 760 520" aria-hidden="true"><ellipse cx="380" cy="260" rx="330" ry="200" fill="none" stroke="var(--surface2)" stroke-width="74"/><ellipse cx="380" cy="260" rx="330" ry="200" fill="none" stroke="var(--border2)" stroke-width="2" stroke-dasharray="14 12"/><ellipse cx="380" cy="260" rx="292" ry="162" fill="var(--bg2)"/>
+          <g transform="translate(380 422)">${[0, 1, 2, 3, 4, 5].map(k => `<rect x="${k % 2 ? 0 : -6}" y="${-38 + k * 12}" width="6" height="12" fill="${k % 2 ? '#150F33' : '#fff'}"/><rect x="${k % 2 ? -6 : 0}" y="${-38 + k * 12}" width="6" height="12" fill="${k % 2 ? '#fff' : '#150F33'}"/>`).join('')}</g></svg>
+        <div class="race-podium">${[1, 0, 2].map(i => top3[i] ? `<div class="pod p${i + 1}"><b>${i === 0 ? '<span class="crownD">👑</span><br>' : ''}${esc(top3[i].name)}</b><div class="pod-b">${i + 1}</div></div>` : '').join('')}</div>
+        ${racers}
+      </div></div>
+      <aside class="col" style="gap:1rem">${meCard}
+        <div class="card race-points"><b>إزاي تاخد نقط؟</b><div class="pts-tbl mt1">${rows.map(([k, l]) => `<span>${l}</span><b>+${fmtNum(V[k])}</b>`).join('')}</div><div class="xs muted mt1">النقاط بتتحسب تلقائيًا، وسباق الشهر بيبدأ من الصفر أول كل شهر.</div></div>
+        ${me ? `<label class="card race-photo row between" style="cursor:pointer"><span><b class="small">إظهار صورتي في السباق</b><div class="xs muted">${me.hasAvatar ? 'مقفولة افتراضيًا. اسمك بيظهر في الحالتين.' : 'ارفع صورة من ملفك الشخصي الأول.'}</div></span><span class="switch"><input type="checkbox" data-change="race-photo" ${me.showPhoto ? 'checked' : ''} ${me.hasAvatar ? '' : 'disabled'}><span></span></span></label>` : ''}
+      </aside></div></div></section>`;
+}, { after: () => { const go_ = () => $$('.racer[data-x]').forEach((r, i) => setTimeout(() => { r.style.left = r.dataset.x + '%'; r.style.top = r.dataset.y + '%'; }, motionOK() ? 120 + i * 70 : 0)); requestAnimationFrame(() => requestAnimationFrame(go_)); } });
+Changes['race-photo'] = async (el) => { try { await PATCH('/api/me/profile', { showPhoto: el.checked }); await refreshAuth(); toast(el.checked ? 'صورتك هتظهر في السباق' : 'صورتك مش هتظهر في السباق'); render(true); } catch (e) { el.checked = !el.checked; toastErr(e); } };
+
+/* ---------------------------- جدو المرشد ---------------------------- */
+const GUIDE_SETS = {
+  home: () => [
+    { sel: '.nav a[href="#/packages"]', t: 'الباقات', x: 'هنا الباقات يا بني. كل باقة فيها كورسات، اختار اللي يناسبك واشترك في دقيقة.' },
+    { sel: '.nav a[href="#/race"]', t: 'السباق', x: 'ودي حلبة السباق! كل ما تتعلم وتشارك تاخد نقط، واسمك يطلع قدام زمايلك.' },
+    { sel: '#sec-programs', t: 'الكورسات', x: 'هنا الكورسات. تقدر تشوف تفاصيلها من غير ما تعمل حساب.' },
+    { sel: '#sec-lectures, #sec-videos', t: 'المحاضرات والفيديوهات', x: 'محاضرات مباشرة مع المدرب، ولو فاتك درس الفيديو المسجل مستنيك.' },
+    State.user ? { sel: '.pub-header a[href="#/me"], .pub-header a[href="#/admin"]', t: 'لوحتك', x: 'ومن هنا تدخل لوحتك: سلم تقدمك، وقفّوز الصغير اللي بيكبر معاك.' }
+      : { sel: '.pub-header a[href="#/register"]', t: 'يلا نبدأ', x: 'جاهز؟ اعمل حسابك من هنا، ونطلع أول درجة سوا!' },
+  ],
+  race: () => [
+    { sel: '.race-track', t: 'الحلبة', x: 'كل أرنب هنا طالب. أرنبك بيجري على قد نقطك.' },
+    { sel: '.race-podium', t: 'المنصة', x: 'الثلاثة الأوائل بيطلعوا على المنصة في النص.' },
+    { sel: '.race-me', t: 'مكانك', x: 'هنا ترتيبك ونقاطك، وكام نقطة فاضلة وتعدّي اللي قدامك.' },
+    { sel: '.race-points', t: 'النقط', x: 'ودي طرق جمع النقط. ومتنساش: سباق الشهر بيبدأ من الصفر كل شهر، يعني فرصتك دايمًا موجودة!' },
+  ],
+  me: () => [
+    { sel: '.ladder-card', t: 'سلمك', x: 'كل كورس تخلّصه بيطلعك درجة لحد الشهادة.' },
+    { sel: '.stage-chip', t: 'قفّوز بتاعك', x: 'قفّوز بيكبر مع كل مرحلة: شنطة، نظارة، قبعة تخرج، ولحد التاج.' },
+    { sel: '.me-points', t: 'نقاطك', x: 'نقاطك في السباق. ادخل كل يوم عشان السلسلة 🔥 تكبر.' },
+  ],
+};
+const GUIDE_HELP = [
+  ['/race', 'دي حلبة السباق. اعرف ترتيبك، وإزاي تجمع نقط أكتر.', 'race'],
+  ['/me/courses', 'هنا كورساتك. لما تخلّص كورس دوس «أكملت الكورس» وقفّوز يطلع درجة.'],
+  ['/me/videos', 'هنا الفيديوهات المسجلة. كل فيديو جديد تتفرج عليه بنقطة في السباق.'],
+  ['/me/contests', 'المسابقات المتاحة لباقتك. المشاركة بنقط، والفوز بنقط أكتر!'],
+  ['/me', 'دي لوحتك يا بني. سلمك ونقاطك وكل حاجة تخصك.', 'me'],
+  ['/packages', 'قارن الباقات براحتك، وكل باقة مكتوب فيها الكورسات اللي بتفتحها.'],
+  ['/', 'دي الصفحة الرئيسية، ومنها توصل لكل حاجة.', 'home'],
+];
+const Guide = (() => {
+  let steps = [], i = 0, root = null, onKey = null, onMove = null;
+  const pathNow = () => (location.hash.slice(1) || '/').split('?')[0];
+  function close() { if (!root) return; const r = root; root = null; r.classList.add('q-out'); setTimeout(() => r.remove(), 300); document.removeEventListener('keydown', onKey); removeEventListener('resize', onMove); removeEventListener('scroll', onMove, true); ls.set('qafza_guide', 1); }
+  function mount(html, cls) { close(); root = document.createElement('div'); root.id = 'guide'; root.className = cls; root.innerHTML = html; document.body.appendChild(root);
+    onKey = (e) => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', onKey);
+    root.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; const a = b.dataset.g; if (a === 'close') close(); else if (a === 'next') step(i + 1); else if (a === 'prev') step(i - 1); else if (a === 'tour') tour(b.dataset.set); }); }
+  function hello(again = false) {
+    const help = GUIDE_HELP.find(([p]) => pathNow() === p || (p !== '/' && pathNow().startsWith(p)));
+    const title = again ? 'محتاج مساعدة يا بني؟' : 'أهلًا بيك في قفزة!';
+    const text = again ? (help?.[1] || 'قولّي تحب تعرف إيه.') : 'أنا جدو قفّوز، وعارف المكان ده حتة حتة. تحب أفرّجك عليه؟';
+    const set = again ? help?.[2] : 'home'; const on = motionOK();
+    mount(`<div class="g-dim" data-g="close"></div><div class="g-hello-wrap"><div class="${on && !again ? 'g-walkin' : ''}"><div class="${on && !again ? 'g-steps' : ''}">${gSvg({ size: innerWidth < 640 ? 150 : 220 })}</div></div>
+      <div class="g-bub" role="dialog" aria-modal="true" aria-label="${esc(title)}" style="animation-delay:${on && !again ? 1.25 : 0}s"><b class="h-font g-t">${esc(title)}</b><p>${wordsHtml(text, on && !again ? 1.5 : .2)}</p>
+      <div class="row wrap">${set ? `<button class="btn btn-primary" data-g="tour" data-set="${set}">${again ? 'فرّجني على الصفحة' : 'يلا بينا'}</button>` : ''}<button class="btn" data-g="close">${again ? 'شكرًا يا جدو' : 'بعدين'}</button></div></div></div>`, 'g-hello');
+    setTimeout(() => $('#guide .g-bub .btn')?.focus({ preventScroll: true }), on && !again ? 1400 : 50);
+  }
+  function tour(set) {
+    const make = GUIDE_SETS[set]; if (!make) return close();
+    steps = make().filter(s => { const el = $(s.sel); return el && el.getClientRects().length && el.offsetParent !== null; });
+    if (!steps.length) return close();
+    mount(`<div class="g-spot"><span class="g-ring"></span></div><div class="g-pos"><div class="g-gp">${gSvg({ size: innerWidth < 640 ? 90 : 130 })}</div><div class="g-bub" role="dialog" aria-modal="true" aria-live="polite"></div></div><button class="btn btn-sm g-skip" data-g="close">تخطي الجولة</button>`, 'g-tour');
+    onMove = () => place(); addEventListener('resize', onMove); addEventListener('scroll', onMove, true);
+    step(0);
+  }
+  function place() {
+    if (!root || !steps[i]) return; const el = $(steps[i].sel); if (!el) return; const r = el.getBoundingClientRect(); const pad = 10;
+    const sp = $('.g-spot', root); Object.assign(sp.style, { left: (r.left - pad) + 'px', top: (r.top - pad) + 'px', width: (r.width + pad * 2) + 'px', height: (r.height + pad * 2) + 'px' });
+    const pos = $('.g-pos', root); if (innerWidth < 640) { pos.style.left = ''; pos.style.top = ''; return; }
+    const pw = pos.offsetWidth || 500, ph = pos.offsetHeight || 220;
+    let top = r.bottom + 16; if (top + ph > innerHeight - 12) top = Math.max(12, r.top - ph - 16);
+    let left = r.left + r.width / 2 - pw / 2; left = Math.max(12, Math.min(innerWidth - pw - 12, left));
+    pos.style.left = left + 'px'; pos.style.top = top + 'px';
+  }
+  async function step(n) {
+    if (!root) return; if (n >= steps.length) return close(); i = Math.max(0, n); const s = steps[i];
+    const el = $(s.sel); el.scrollIntoView({ block: 'center', behavior: motionOK() ? 'smooth' : 'auto' });
+    const gp = $('.g-gp', root); gp.classList.add('walking'); setTimeout(() => gp?.classList.remove('walking'), 900);
+    const bub = $('.g-bub', root); bub.classList.remove('bub-in'); void bub.offsetWidth; bub.classList.add('bub-in');
+    bub.innerHTML = `<b class="h-font g-t">${esc(s.t)}</b><p>${wordsHtml(s.x, .3)}</p><div class="row between wrap"><div class="g-dots">${steps.map((_, j) => `<span class="${j === i ? 'on' : ''}"></span>`).join('')}</div><div class="row"><button class="btn btn-sm" data-g="prev" ${i ? '' : 'disabled'}>السابق</button><button class="btn btn-sm btn-primary" data-g="next">${i === steps.length - 1 ? 'يلا نبدأ' : 'التالي'}</button></div></div>`;
+    bub.setAttribute('aria-label', s.t); setTimeout(() => $('[data-g="next"]', bub)?.focus({ preventScroll: true }), 60);
+    await sleep(motionOK() ? 380 : 0); place();
+  }
+  return { hello, tour, close };
+})();
+Actions['guide-tour'] = (el) => Guide.tour(el.dataset.set);
+Actions['guide-ask'] = () => Guide.hello(true);
+
+/* ------------------------- ربط بعد كل صفحة ------------------------- */
+window.QafzaAfter = (path, query, r) => {
+  const isAdmin = r?.layout === 'admin';
+  let ask = $('#ask-gp');
+  if (!ask) { ask = document.createElement('button'); ask.id = 'ask-gp'; ask.type = 'button'; ask.dataset.action = 'guide-ask'; ask.setAttribute('aria-label', 'اسأل جدو'); ask.innerHTML = `<span class="ask-face">${gSvg({ size: 64, label: '' })}</span><span>اسأل جدو</span>`; document.body.appendChild(ask); }
+  ask.hidden = isAdmin || ['/login', '/register', '/setup'].includes(path);
+  const season = State.home?.settings?.season;
+  if (season && season !== 'none' && !isAdmin) {
+    const logo = $('.pub-header .logo'); if (logo && !$('.season-deco', logo)) { const d = document.createElement('span'); d.className = 'season-deco ' + season; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = season === 'ramadan' ? '<svg width="26" height="54" viewBox="-14 0 28 58"><line x1="0" y1="0" x2="0" y2="14" stroke="#C9A227" stroke-width="2"/><g class="lantern"><path d="M-9 14 L9 14 L12 24 L8 46 L-8 46 L-12 24 Z" fill="#FFD166" stroke="#2A1F5C" stroke-width="2.5"/><path d="M-5 26 L5 26 L4 40 L-4 40 Z" fill="#FF9EC4"/></g></svg>'
+        : '<svg width="40" height="56" viewBox="0 0 40 56"><g class="balloon"><ellipse cx="12" cy="14" rx="9" ry="11" fill="#1FD1C1" stroke="#2A1F5C" stroke-width="2"/><path d="M12 25 Q16 38 10 54" stroke="var(--muted)" stroke-width="1.4" fill="none"/></g><g class="balloon b2"><ellipse cx="28" cy="18" rx="8" ry="10" fill="#FF9EC4" stroke="#2A1F5C" stroke-width="2"/><path d="M28 28 Q24 40 30 54" stroke="var(--muted)" stroke-width="1.4" fill="none"/></g></svg>';
+      logo.appendChild(d); }
+  }
+  if (path === '/' && !isAdmin) {
+    const want = query.guide === '1'; if (want || !ls.get('qafza_guide')) {
+      const wait = () => { if (document.getElementById('preloader')) return setTimeout(wait, 300); setTimeout(() => { if ((location.hash.slice(1) || '/').split('?')[0] === '/') { ls.set('qafza_guide', 1); Guide.hello(false); } }, want ? 300 : 900); };
+      wait();
+    }
+  }
+};
+{ const i = ROUTES.findIndex(x => !x.keys.length && x.re.test('/tour')); if (i >= 0) ROUTES.splice(i, 1); }
+page('/tour', async () => { setTimeout(() => go('#/?guide=1'), 0); return ''; });
+{ const i = ROUTES.findIndex(x => x.notFound); if (i >= 0) ROUTES.splice(i, 1); }
+page('/404', async () => `<div class="container lost">${kSvg({ size: 170, cls: 'k-tilt', label: 'قفّوز تايه', extra: `<g transform="rotate(180 100 175)"><rect x="56" y="150" width="88" height="56" rx="6" fill="#FFFDF5" stroke="${QINK}" stroke-width="4"/><path d="M70 160 L90 190 L110 165 L130 195" stroke="#E55" stroke-width="4" fill="none" stroke-dasharray="6 5"/></g>` })}<h1 class="h-font">قفّوز تاه!</h1><p class="muted">الصفحة دي مش موجودة، أو اتنقلت لمكان تاني.</p><a class="btn btn-primary btn-lg" href="#/">رجّعني للرئيسية</a></div>`, { notFound: true });
+
+/* ---------------------- أرنب الدخول: عيون وتفاعل ---------------------- */
+document.addEventListener('pointermove', (e) => {
+  const b = $('.auth-art .bunny'); if (!b || !motionOK()) return; const r = b.getBoundingClientRect();
+  const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 300)), dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * .45)) / 300));
+  b.style.setProperty('--ex', (dx * 5).toFixed(2) + 'px'); b.style.setProperty('--ey', (dy * 4).toFixed(2) + 'px');
+}, { passive: true });
+document.addEventListener('input', (e) => {
+  if (!e.target.closest?.('.auth-split') || e.target.type === 'password') return; const b = $('.auth-art .bunny'); if (!b) return;
+  const n = Math.min(24, e.target.value.length); b.style.setProperty('--ex', (6 - n * .5).toFixed(2) + 'px'); b.style.setProperty('--ey', '3px');
+});
+function authReact(cls, ms) { const b = $('.auth-art .bunny'); if (!b) return; b.classList.remove('sad', 'yay'); void b.getBoundingClientRect(); b.classList.add(cls); setTimeout(() => b.classList.remove(cls), ms); }
+{
+  const _mood = authMood; authMood = (key) => { _mood(key); if (key === 'err') authReact('sad', 900); };
+  const _sw = showWelcome; showWelcome = async (k, n) => { if ($('.auth-art .bunny') && motionOK()) { authReact('yay', 700); await sleep(520); } return _sw(k, n); };
+}
+
+/* ---------------------- تبديل الوضع: قفّوز ينام/يصحى ---------------------- */
+{
+  const _t = Actions.theme; Actions.theme = (el) => { _t(el); if (!motionOK()) return; const dark = State.theme === 'dark';
+    $('#theme-k')?.remove(); const k = document.createElement('div'); k.id = 'theme-k'; k.setAttribute('aria-hidden', 'true');
+    k.innerHTML = kSvg({ size: 70, label: '', eyes: dark ? 'closed' : 'open', extra: dark ? '<path d="M52 82 Q70 20 150 46 Q178 56 180 90 Q130 64 52 82 Z" fill="#7B4DFF" stroke="#2A1F5C" stroke-width="4"/><circle cx="182" cy="94" r="10" fill="#fff" stroke="#2A1F5C" stroke-width="3"/>' : '<circle cx="168" cy="40" r="18" fill="#FFD166"/>' }) + `<span>${dark ? 'تصبح على خير 🌙' : 'صباح الفل ☀️'}</span>`;
+    document.body.appendChild(k); setTimeout(() => k.classList.add('q-out'), 1700); setTimeout(() => k.remove(), 2100); };
+}
 
 /* ============================== ADMIN UI ============================== */
 const ADMIN_NAV = [
@@ -2880,9 +3596,12 @@ Actions['student-details'] = async (el) => {
   const d = await GET(`/api/admin/students/${el.dataset.id}/details`); await loadOpts([{ type: 'rel', rel: 'packages' }]);
   Modal.open({ title: `${d.user.name}`, size: 'lg', body: `<div class="muted small">${esc(d.user.email)} · ${esc(d.user.phone || '')} · مسجل منذ ${fmtDate(d.user.createdAt)} · ${fmtNum(d.submissions)} مشاركة</div>
     <h4 class="mt2">الاشتراكات</h4>${d.subscriptions.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>الباقة</th><th>من</th><th>إلى</th><th>المصدر</th><th>الحالة</th><th></th></tr></thead><tbody>${d.subscriptions.map(s => `<tr><td>${esc(s.packageName)}</td><td>${fmtDate(s.startAt)}</td><td>${fmtDate(s.endAt)}</td><td class="xs">${s.source === 'MANUAL' ? 'يدوي' : 'دفع'}</td><td>${badge(s.status, 'subStatus')}</td><td>${s.status === 'ACTIVE' ? `<button class="btn btn-sm btn-danger" data-action="sub-revoke" data-id="${s.id}" data-user="${d.user.id}">إلغاء</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<div class="muted small">لا توجد اشتراكات</div>'}
+    <h4 class="mt2">النقاط في السباق</h4><div class="row wrap"><span class="badge b-accent">🏁 ${fmtNum(d.points)} نقطة</span><span class="badge">🔥 ${fmtNum(d.streak)} يوم متواصل</span></div>
+    <form class="row mt1 wrap" data-form="grant-points" data-id="${d.user.id}"><input class="input" name="amount" type="number" min="-1000" max="1000" required placeholder="عدد النقاط" style="max-width:140px" aria-label="عدد النقاط"><input class="input grow" name="note" maxlength="120" placeholder="السبب (يظهر للطالب)" aria-label="السبب"><button class="btn" type="submit">منح نقاط مكافأة</button></form>
     <form class="row mt2" data-form="grant" data-id="${d.user.id}"><select class="input" name="packageId" required>${State.opts.packages.map(p => `<option value="${p.id}">${esc(p.label)}</option>`).join('')}</select><button class="btn btn-primary" type="submit">منح/تمديد اشتراك يدويًا</button></form>
     <h4 class="mt3">المدفوعات</h4>${d.payments.length ? `<div class="col small">${d.payments.map(p => `<div class="row between"><span class="mono">${esc(p.txnNo)}</span><span>${esc(p.packageName || '')}</span><span>${fmtMoney(p.amount)}</span>${badge(p.status, 'payStatus')}</div>`).join('')}</div>` : '<div class="muted small">لا يوجد</div>'}` });
 };
+Forms['grant-points'] = async (f) => { const r = await POST(`/api/admin/students/${f.dataset.id}/points`, { amount: Number(f.amount.value), note: f.note.value }); toast(`تم. رصيده الآن ${fmtNum(r.total)} نقطة`); Modal.close(); };
 Forms.grant = async (f) => { await POST(`/api/admin/students/${f.dataset.id}/grant`, { packageId: f.packageId.value }); toast('تم منح الاشتراك'); Modal.close(); reloadTable('students'); };
 Actions['sub-revoke'] = async (el) => { if (!(await confirmDialog({ title: 'إلغاء الاشتراك', message: 'سيفقد الطالب الوصول فورًا.', danger: true, confirmText: 'إلغاء الاشتراك' }))) return; await POST(`/api/admin/subscriptions/${el.dataset.id}/revoke`); Modal.close(); toast('تم الإلغاء'); reloadTable('students'); };
 Actions['lec-postpone'] = async (el) => {
@@ -2943,7 +3662,7 @@ page('/admin/settings', async () => {
   setTitle('إعدادات الموقع'); const s = await GET('/api/admin/settings');
   const group = (title, keys) => `<div class="card mb2"><h3 class="mt0">${title}</h3><div class="grid g2">${SETTINGS_FIELDS.filter(f => keys.includes(f.key)).map(f => renderField(f, s[f.key], {})).join('')}</div></div>`;
   return `<div class="page-head"><h1>🛠️ إعدادات الموقع</h1><button class="btn btn-primary" type="submit" form="settings-form">حفظ الإعدادات</button></div><form id="settings-form" data-form="settings" novalidate>
-   ${group('الهوية', ['siteName', 'tagline', 'heroImageFileId'])}${group('المدرب', ['coachName', 'coachTitle', 'coachBio', 'coachImageFileId'])}${group('التواصل', ['email', 'whatsapp', 'facebook', 'youtube', 'instagram', 'footerText'])}${group('الحركة والأنيميشن', ['animations'])}${group('آراء الطلاب', ['reviewsAllowEdit', 'reviewsMaxPerStudent'])}
+   ${group('الهوية', ['siteName', 'tagline', 'heroImageFileId'])}${group('المدرب', ['coachName', 'coachTitle', 'coachBio', 'coachImageFileId'])}${group('التواصل', ['email', 'whatsapp', 'facebook', 'youtube', 'instagram', 'footerText'])}${group('الحركة والأنيميشن', ['animations'])}${group('آراء الطلاب', ['reviewsAllowEdit', 'reviewsMaxPerStudent'])}${group('النقاط والسباق', ['pointsVideo', 'pointsCourse', 'pointsContest', 'pointsWinner', 'pointsReview', 'pointsDaily', 'pointsDailyVideoCap'])}${group('زينة المناسبات', ['season'])}
    <div class="card"><div class="row between"><h3 class="mt0">الأسئلة الشائعة</h3><button type="button" class="btn btn-sm" data-action="faq-add">+ سؤال</button></div><div id="faq-list" class="col mt2">${(s.faq || []).map(faqRow).join('')}</div></div></form>`;
 }, A);
 const faqRow = (f = { q: '', a: '' }) => `<div class="card faq-row" style="background:var(--surface2);padding:.8rem"><div class="row"><input class="input grow" data-q placeholder="السؤال" value="${esc(f.q)}"><button type="button" class="btn btn-sm btn-danger" data-action="faq-del" aria-label="حذف">🗑</button></div><textarea class="input mt1" data-a placeholder="الإجابة">${esc(f.a)}</textarea></div>`;
