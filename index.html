@@ -164,7 +164,8 @@ table.table{width:100%;border-collapse:collapse;font-size:.88rem}
 .logo-mark{width:38px;height:38px;flex-shrink:0;display:block}.logo-mark svg{width:100%;height:100%;display:block}
 .logo small{font-family:var(--font-b);font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:2px;display:block;line-height:1}
 .nav{display:flex;gap:.2rem;margin-inline-start:1rem}
-.nav a{padding:.4rem .75rem;border-radius:8px;color:var(--muted);font-weight:600;font-size:.9rem}
+.nav a{padding:.4rem .65rem;border-radius:8px;color:var(--muted);font-weight:600;font-size:.9rem;white-space:nowrap}
+@media(max-width:1180px) and (min-width:961px){.nav a{padding:.4rem .45rem;font-size:.84rem}}
 .nav a:hover,.nav a.active{color:var(--text);background:var(--surface2)}
 @media(max-width:960px){.nav{display:none}.nav.open{display:flex;flex-direction:column;position:absolute;top:66px;inset-inline:0;background:var(--surface);padding:1rem;border-bottom:1px solid var(--border)}}
 .menu-btn{display:none}@media(max-width:960px){.menu-btn{display:inline-flex}}
