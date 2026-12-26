@@ -9,13 +9,14 @@ const BUCKET = 'files';
 const __mem = new Map();
 globalThis.localStorage = { getItem: (k) => (__mem.has(k) ? __mem.get(k) : null), setItem: (k, v) => __mem.set(k, String(v)), removeItem: (k) => __mem.delete(k) };
 globalThis.location = { search: '?env=production', hash: '', origin: '', pathname: '/' };
-globalThis.QAFZA_SECRET = Deno.env.get('QAFZA_SECRET') || '';
+// المفتاح النهائي = مفتاح الخدمة الداخلي (طويل وسري) + القيمة اللي المدير حطها، فيبقى قوي مهما كان طول القيمة
+globalThis.QAFZA_SECRET = (Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '') + '|' + (Deno.env.get('QAFZA_SECRET') || '');
 // بدون كود إعداد محدد، إنشاء حساب المدير مقفول تمامًا
 globalThis.QAFZA_SETUP_CODE = (Deno.env.get('QAFZA_SETUP_CODE') || '').trim() || ('__locked__' + crypto.randomUUID());
 let __reqSid = null, __outSid;
 globalThis.QAFZA_EDGE = { cookie: { get: () => __reqSid, set: (v) => { __outSid = v; }, clear: () => { __outSid = ''; } } };
-const __NOT_READY = !globalThis.QAFZA_SECRET || globalThis.QAFZA_SECRET.length < 16;
-if (__NOT_READY) console.error('QAFZA_SECRET is missing or shorter than 16 characters');
+const __NOT_READY = !Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+if (__NOT_READY) console.error('SUPABASE_SERVICE_ROLE_KEY is missing');
 
 
 // عنوان الخادم الحقيقي (Supabase Edge Function)
