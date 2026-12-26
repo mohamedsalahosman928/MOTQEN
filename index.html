@@ -723,6 +723,32 @@ html:not(.motion-on) .cer-ov .curtain{display:none}
 @media(max-width:640px){.cer-king{inset-inline-start:2%;transform:scale(.6);transform-origin:bottom}.cer-gp{inset-inline-end:0;transform:scale(.6);transform-origin:bottom}.cert{padding:1rem}.cert-h,.cert-n{font-size:1.6rem}}
 @media(prefers-reduced-motion:reduce){.racer{transition:none}#ask-gp,.evo,.cert-in,.cone,.burst,.cf,.tw,.pts-float{animation:none!important}}
 
+
+/* شات جدو */
+#gchat{position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:360;width:min(390px,calc(100vw - 2rem));height:min(600px,calc(100vh - 2rem));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border2);border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden;opacity:0;transform:translateY(20px) scale(.96);transform-origin:bottom left;transition:opacity .28s var(--e-out),transform .4s var(--e-spring)}
+#gchat.in{opacity:1;transform:none}
+.gc-head{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;background:linear-gradient(135deg,var(--primary),#5B33D6);color:#fff}
+.gc-head .muted{color:rgba(255,255,255,.8)}
+.gc-face{width:46px;height:46px;border-radius:50%;background:#E4E1F0;overflow:hidden;display:flex;justify-content:center;flex-shrink:0}.gc-face svg{margin-top:3px}
+.gc-head .icon-btn{color:#fff;background:rgba(255,255,255,.15);border:0;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+.gc-body{flex:1;overflow-y:auto;padding:1rem .8rem;display:flex;flex-direction:column;gap:.7rem;scroll-behavior:smooth}
+.gc-msg{display:flex;gap:.45rem;align-items:flex-end;max-width:92%}
+.gc-msg p{margin:0;padding:.6rem .85rem;border-radius:18px;line-height:1.7;font-size:.95rem;white-space:pre-line}
+.gc-msg.me{align-self:flex-start;flex-direction:row-reverse}.gc-msg.me p{background:var(--primary);color:#fff;border-bottom-left-radius:6px}
+.gc-msg.gp-m{align-self:flex-end}.gc-msg.gp-m p{background:#F5F3FF;color:#2A1F5C;border-bottom-right-radius:6px}
+.gc-av{width:34px;height:34px;border-radius:50%;background:#E4E1F0;overflow:hidden;flex-shrink:0;display:flex;justify-content:center}.gc-av svg{margin-top:2px}
+.motion-on .gc-msg{animation:gcIn .35s var(--e-spring) both}
+@keyframes gcIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.gc-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+.chip{font:inherit;font-size:.82rem;font-weight:700;background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:99px;padding:.35rem .75rem;cursor:pointer;text-align:start;transition:background var(--d-fast),border-color var(--d-fast)}
+.chip:hover{border-color:var(--accent)}.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip-tour{background:rgba(31,209,193,.12);border-color:var(--accent)}
+.gc-tools{display:flex;gap:.35rem;overflow-x:auto;padding:.4rem .8rem;border-top:1px solid var(--border);scrollbar-width:thin}.gc-tools .chip{white-space:nowrap;flex-shrink:0}
+.gc-tools:empty{display:none}
+.gc-form{display:flex;gap:.4rem;padding:.6rem .8rem .8rem}.gc-form .input{flex:1}
+.typing p{display:flex;gap:4px;padding:.8rem .9rem}.typing i{width:7px;height:7px;border-radius:50%;background:#9B8FD6;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media(max-width:640px){#gchat{inset:auto .5rem .5rem .5rem;width:auto;height:min(78vh,620px)}}
 </style>
 </head>
 <body>
@@ -774,6 +800,8 @@ html:not(.motion-on) .cer-ov .curtain{display:none}
 <script>
 window.__plStart = performance.now();
 'use strict';
+// عنوان الخادم الحقيقي (Supabase Edge Function)
+const QAFZA_API_BASE = 'https://njrwwidzafdqdayraeax.supabase.co/functions/v1/qafza';
 /* =====================================================================
    QAFZA | قفزة — منصة تعليمية لمدرب واحد
    هذا الملف تطبيق كامل يعمل في المتصفح:
@@ -787,11 +815,13 @@ window.__plStart = performance.now();
 
 const CONFIG = {
   // غيّر إلى 'production' لإلغاء محاكي الطالب وبيانات البذور (Seed) وتفعيل شاشة إنشاء المدير الأول
-  ENV: (new URLSearchParams(location.search).get('env') === 'production') ? 'production' : 'development',
+  // الخادم الحقيقي على Supabase. افتح الموقع بـ ?local=1 لتجربة النسخة المحلية ببيانات تجريبية
+  API_BASE: (typeof QAFZA_API_BASE === 'string' && !new URLSearchParams(location.search).has('local')) ? QAFZA_API_BASE : '',
+  ENV: (new URLSearchParams(location.search).get('env') === 'production' || (typeof QAFZA_API_BASE === 'string' && !new URLSearchParams(location.search).has('local'))) ? 'production' : 'development',
   APP_VERSION: '2.0.0',
   LATENCY_MS: 180,
   DB_KEY: 'qafza_db_v2_' + ((new URLSearchParams(location.search).get('env') === 'production') ? 'prod' : 'dev'),
-  SESSION_KEY: 'qafza_sid',
+  SESSION_KEY: (typeof QAFZA_API_BASE === 'string' && !new URLSearchParams(location.search).has('local')) ? 'qafza_sid_live' : 'qafza_sid',
   SESSION_TTL_H: 24 * 7,
   SIGNED_URL_TTL_S: 300,
   DEFAULT_TZ: 'Africa/Cairo',
@@ -924,6 +954,7 @@ const BlobStore = (() => {
    =================================================================== */
 const ENUMS = {
   role: { ADMIN: 'مدير', STUDENT: 'طالب' },
+  gqStatus: { NEW: 'جديد', ANSWERED: 'تم الرد', CLOSED: 'مغلق' },
   season: { none: 'بدون زينة', ramadan: 'رمضان (فانوس)', eid: 'العيد (بالونات)' },
   userStatus: { ACTIVE: 'نشط', SUSPENDED: 'موقوف' },
   pubStatus: { PUBLISHED: 'منشور', DRAFT: 'مسودة', HIDDEN: 'مخفي' },
@@ -1126,6 +1157,17 @@ const RESOURCES = {
       { key: 'order', label: 'الترتيب', type: 'number', default: 0 },
     ],
   },
+  guideQuestions: {
+    label: 'أسئلة لجدو', single: 'سؤال', icon: '💬', table: 'guideQuestions', search: ['text', 'name'], orderBy: '-createdAt', noCreate: true,
+    fields: [
+      { key: 'text', label: 'السؤال', type: 'textarea', readonly: true, list: true },
+      { key: 'name', label: 'من', type: 'text', readonly: true, list: true },
+      { key: 'contact', label: 'رقم للتواصل', type: 'text', readonly: true },
+      { key: 'status', label: 'الحالة', type: 'select', options: 'gqStatus', default: 'NEW', list: true, filter: true },
+      { key: 'reply', label: 'ردك', type: 'textarea', max: 1500, hint: 'لو السائل طالب مسجّل، الرد بيوصله إشعار. ولو السؤال بيتكرر، ضيفه للأسئلة الشائعة في إعدادات الموقع.' },
+      { key: 'createdAt', label: 'وقت السؤال', type: 'datetime', list: true, readonly: true },
+    ],
+  },
   broadcasts: {
     label: 'الإشعارات', single: 'إشعار', icon: '🔔', table: 'broadcasts', search: ['title', 'body'], orderBy: '-createdAt',
     fields: [
@@ -1218,16 +1260,18 @@ class HttpError extends Error { constructor(status, code, message, details) { su
 
 const Server = (() => {
   // في الإنتاج: process.env.SERVER_SECRET (لا يُخزّن في الواجهة أبدًا)
-  const SERVER_SECRET = 'qafza::server-secret::rotate-me';
+  const SERVER_SECRET = globalThis.QAFZA_SECRET || 'qafza::server-secret::rotate-me';
+  const EDGE = globalThis.QAFZA_EDGE || null;
   const TABLES = ['users', 'sessions', 'packages', 'courses', 'lectures', 'videoGroups', 'videos', 'contests', 'submissions', 'albums', 'photos',
     'reviews', 'paymentMethods', 'payments', 'subscriptions', 'notifications', 'broadcasts', 'files', 'auditLogs',
     'packageCourseAccess', 'packageLectureAccess', 'packageVideoAccess', 'packageContestAccess', 'packageFiles',
-    'lectureStudentAccess', 'lectureFiles', 'videoAttachments', 'contestFiles', 'contestStudentAccess', 'courseCompletions', 'videoViews', 'points'];
+    'lectureStudentAccess', 'lectureFiles', 'videoAttachments', 'contestFiles', 'contestStudentAccess', 'courseCompletions', 'videoViews', 'points', 'guideQuestions'];
   let db = null;
   const rate = new Map();
 
   const emptyDB = () => { const d = { _meta: { version: 5, createdAt: nowISO() }, settings: defaultSettings(), layout: null }; TABLES.forEach(t => d[t] = []); d.layout = { draft: defaultLayout(), published: defaultLayout(), updatedAt: nowISO(), publishedAt: nowISO() }; return d; };
-  const persist = () => { if (!ls.set(CONFIG.DB_KEY, db)) console.error('Persist failed: storage quota?'); };
+  let dirty = false;
+  const persist = () => { dirty = true; if (!EDGE && !ls.set(CONFIG.DB_KEY, db)) console.error('Persist failed: storage quota?'); };
   async function tx(fn) { const snap = clone(db); try { const r = await fn(); persist(); return r; } catch (e) { db = snap; throw e; } }
   const T = (name) => db[name];
   const find = (t, id) => db[t].find(x => x.id === id);
@@ -1239,11 +1283,7 @@ const Server = (() => {
       coachName: 'م. أحمد سامي', coachTitle: 'مدرب تحليل بيانات وذكاء أعمال', coachBio: 'أكثر من 10 سنوات خبرة في تحليل البيانات وبناء لوحات المعلومات للشركات، درّب أكثر من 5,000 متدرب في مصر والوطن العربي.',
       coachImageFileId: null, heroImageFileId: null, email: 'hello@qafza.local', whatsapp: '+201000000000', facebook: '', youtube: '', instagram: '',
       footerText: 'جميع الحقوق محفوظة', animations: true, reviewsAllowEdit: true, reviewsMaxPerStudent: 1, pointsVideo: 1, pointsCourse: 50, pointsContest: 20, pointsWinner: 100, pointsReview: 10, pointsDaily: 2, pointsDailyVideoCap: 30, season: 'none', currency: 'ج.م', timezone: 'Africa/Cairo',
-      faq: [
-        { q: 'كيف أشترك في باقة؟', a: 'اختر الباقة المناسبة، ثم ادفع عبر InstaPay أو Vodafone Cash وارفع إثبات الدفع، أو ادفع إلكترونيًا ويتم التفعيل تلقائيًا.' },
-        { q: 'متى يتم تفعيل اشتراكي بعد التحويل اليدوي؟', a: 'تتم مراجعة إثبات الدفع خلال 24 ساعة كحد أقصى، وستصلك رسالة إشعار عند القبول.' },
-        { q: 'هل يمكنني الترقية من باقة لأخرى؟', a: 'نعم، يمكن الترقية من الباقات القابلة للترقية في أي وقت.' },
-      ],
+      faq: [{ q: "إزاي أشترك في باقة؟", a: "ادخل صفحة «الباقات» واختار الباقة اللي تناسبك، واضغط «اشترك». لو معندكش حساب هيطلب منك تعمله الأول في دقيقة، وبعدها تكمّل الدفع.", k: "اشترك اشتراك باقة ادفع أسجل", h: true }, { q: "الاشتراك بيتفعّل إمتى بعد الدفع؟", a: "لو دفعت إلكترونيًا بيتفعّل على طول. ولو حوّلت يدويًا ورفعت صورة الإيصال، المدرب بيراجعه وبيتفعّل في خلال 24 ساعة بحد أقصى، وبيوصلك إشعار.", k: "تفعيل اتفعل امتى دفعت حولت إيصال", h: true }, { q: "إيه طرق الدفع المتاحة؟", a: "طرق الدفع المفعّلة بتظهر لك في صفحة الدفع وإنت بتشترك، زي إنستاباي وفودافون كاش أو الكارت.", k: "دفع فودافون كاش انستاباي فيزا كارت فوري محفظة", h: true }, { q: "نسيت كلمة السر، أعمل إيه؟", a: "ولا يهمك يا بني. ابعت للمدرب على الواتساب باسم المستخدم بتاعك، وهو يعمل لك كلمة سر جديدة من لوحة الإدارة، وبعدها غيّرها من ملفك الشخصي.", k: "نسيت كلمة السر الباسورد باسورد مش عارف ادخل", h: true }, { q: "أغيّر بياناتي أو صورتي منين؟", a: "من «لوحتي» ادخل «الملف الشخصي»، وهناك تغيّر اسمك وصورتك ورقمك.", k: "تغيير بيانات ملف شخصي صورة اسم رقم", h: false }, { q: "أقدر أرقّي باقتي؟", a: "أيوه، لو الباقة قابلة للترقية هتلاقي زر «ترقية / تجديد» في لوحتك، أو ادخل صفحة الباقات واختار الأعلى.", k: "ترقية ارقي اغير الباقة أعلى", h: true }, { q: "الفيديوهات مش ظاهرة أو مقفولة؟", a: "الفيديوهات بتتفتح على حسب باقتك. اتأكد إن اشتراكك نشط من «لوحتي». ولو نشط والفيديو مش شغال، حدّث الصفحة أو جرّب متصفح تاني، ولو المشكلة فضلت ابعتلي السؤال وأنا أوصّله للمدرب.", k: "فيديو فيديوهات مش شغال مش ظاهر مقفول مش بيفتح", h: false }, { q: "المحاضرات المباشرة بتتعمل إزاي؟", a: "مواعيد المحاضرات بتظهر في «لوحتي ← المحاضرات» ومعاها عداد تنازلي، ولينك الدخول بيتفتح قبل الميعاد بشوية.", k: "محاضرة محاضرات مباشرة لايف زوم ميعاد مواعيد", h: false }, { q: "إزاي أجمع نقط في السباق؟", a: "كل فيديو جديد تتفرج عليه بنقطة، وكل كورس تخلّصه بنقط أكتر، والمشاركة والفوز في المسابقات والدخول كل يوم كمان. التفاصيل كلها في صفحة «السباق».", k: "نقط نقاط سباق ترتيب مركز أجمع", h: false }, { q: "قفّوز بيكبر إزاي؟", a: "مع كل كورس تخلّصه قفّوز بيطلع مرحلة: شنطة، ثم نظارة، ثم قبعة تخرج، ولما تخلّص الباقة كلها يلبس التاج وتتعمل لك حفلة تكريم.", k: "قفوز يكبر مرحلة ترقية تاج", h: false }, { q: "الشهادة بتطلع إزاي؟", a: "لما تخلّص كل كورسات الباقة بتتفتح حفلة التكريم، ومنها تنزّل شهادتك صورة أو تشاركها. وتقدر ترجع لها أي وقت من سلم التقدم في «لوحتي».", k: "شهادة الشهادة تكريم حفلة", h: false }, { q: "إزاي أشارك في مسابقة؟", a: "المسابقات المتاحة لباقتك بتظهر في «لوحتي ← المسابقات». افتح المسابقة وسلّم إجابتك أو ملفك قبل ميعاد النهاية.", k: "مسابقة مسابقات أشارك تسليم", h: false }, { q: "اشتراكي خلص، أجدّده إزاي؟", a: "من «لوحتي» اضغط «ترقية / تجديد»، أو ادخل صفحة الباقات واشترك تاني. تقدمك ونقاطك محفوظين.", k: "انتهى خلص انتهاء تجديد أجدد", h: false }, { q: "أتواصل مع المدرب إزاي؟", a: "تقدر تكلم المدرب على الواتساب من الزر اللي تحت، أو تكتب لي سؤالك وأنا أوصّله له.", k: "تواصل المدرب واتساب رقم أكلم", h: false }, { q: "أقدر أذاكر من الموبايل؟", a: "أكيد! الموقع شغال على الموبايل والتابلت، افتحه من المتصفح وسجّل دخول عادي.", k: "موبايل تليفون تطبيق ابلكيشن تابلت", h: false }],
     };
   }
   function defaultLayout() {
@@ -1450,21 +1490,21 @@ const Server = (() => {
   const studentMw = (ctx) => { authMw(ctx); if (ctx.user.role !== 'STUDENT') throw new HttpError(403, 'STUDENT_ONLY', 'هذا الإجراء للطلاب فقط'); };
   const devMw = () => { if (!IS_DEV) throw new HttpError(404, 'NOT_FOUND', 'غير موجود'); };
   const rateMw = (bucket, limit, windowMs) => (ctx) => {
-    const k = bucket + ':' + (ctx.body?.email || ctx.user?.id || 'anon'); const n = Date.now();
+    const k = bucket + ':' + (ctx.body?.identifier || ctx.body?.email || ctx.user?.id || '') + '@' + (ctx.ip || 'local'); const n = Date.now();
     const arr = (rate.get(k) || []).filter(t => n - t < windowMs); if (arr.length >= limit) throw new HttpError(429, 'RATE_LIMITED', 'محاولات كثيرة، حاول بعد دقيقة'); arr.push(n); rate.set(k, arr);
   };
   const body = (fields, opts) => (ctx) => { const r = validate(fields, ctx.body || {}, opts); if (!r.ok) throw new HttpError(400, 'VALIDATION', 'تحقق من البيانات المدخلة', r.errors); ctx.data = r.data; };
-  const Cookie = { get: () => ls.get(CONFIG.SESSION_KEY), set: (v) => ls.set(CONFIG.SESSION_KEY, v), clear: () => ls.del(CONFIG.SESSION_KEY) }; // يحاكي HttpOnly Cookie
+  const Cookie = EDGE ? EDGE.cookie : { get: () => ls.get(CONFIG.SESSION_KEY), set: (v) => ls.set(CONFIG.SESSION_KEY, v), clear: () => ls.del(CONFIG.SESSION_KEY) }; // في الخادم الحقيقي: توكن الجلسة في هيدر Authorization
   function createSession(user) {
     const token = uid('sess_') + uid();
     db.sessions.push({ id: token, userId: user.id, createdAt: nowISO(), expiresAt: new Date(Date.now() + CONFIG.SESSION_TTL_H * 3600e3).toISOString() });
     Cookie.set(token); persist();
   }
 
-  async function handle(method, url, payload) {
-    await sleep(CONFIG.LATENCY_MS * (0.6 + Math.random() * 0.8));
+  async function handle(method, url, payload, meta = {}) {
+    if (!EDGE) await sleep(CONFIG.LATENCY_MS * (0.6 + Math.random() * 0.8));
     const u = new URL(url, 'http://qafza.local');
-    const ctx = { method, path: u.pathname, query: Object.fromEntries(u.searchParams), body: payload, params: {}, user: null };
+    const ctx = { method, path: u.pathname, query: Object.fromEntries(u.searchParams), body: payload, params: {}, user: null, ip: meta.ip || '' };
     try {
       housekeeping();
       const sid = Cookie.get();
@@ -1520,9 +1560,10 @@ const Server = (() => {
   });
   route('POST', '/api/auth/logout', (ctx) => { db.sessions = db.sessions.filter(s => s.id !== ctx.sid); Cookie.clear(); persist(); return true; });
   route('GET', '/api/auth/me', (ctx) => publicUser(ctx.user));
-  route('GET', '/api/setup/status', () => ({ needsSetup: !db.users.some(u => u.role === 'ADMIN'), env: CONFIG.ENV }));
+  route('GET', '/api/setup/status', () => ({ needsSetup: !db.users.some(u => u.role === 'ADMIN'), env: CONFIG.ENV, needsCode: !!globalThis.QAFZA_SETUP_CODE }));
   route('POST', '/api/setup/admin', body(REG_FIELDS, { isCreate: true }), async (ctx) => {
     if (db.users.some(u => u.role === 'ADMIN')) throw new HttpError(409, 'ALREADY_SETUP', 'تم إعداد المنصة مسبقًا');
+    if (globalThis.QAFZA_SETUP_CODE && String(ctx.body?.setupCode || '').trim() !== globalThis.QAFZA_SETUP_CODE) throw new HttpError(403, 'BAD_SETUP_CODE', 'كود الإعداد غير صحيح', { setupCode: 'غير صحيح' });
     checkUnique(ctx.data);
     const { hash, salt } = await Crypto.hashPassword(ctx.data.password);
     const u = await tx(async () => { const u = { id: uid('us_'), name: ctx.data.name, username: normU(ctx.data.username), email: ctx.data.email || '', phone: ctx.data.phone || '', role: 'ADMIN', status: 'ACTIVE', passwordHash: hash, salt, createdAt: nowISO(), updatedAt: nowISO() }; db.users.push(u); audit({ user: u }, 'SETUP_ADMIN', 'users', u.id); return u; });
@@ -1614,6 +1655,60 @@ const Server = (() => {
       points: totals('all').get(u.id) || 0, streak: streakOf(u.id),
     };
   });
+
+  /* ------------------------- جدو: أسئلة وأجوبة محفوظة ------------------------- */
+  const AR_STOP = new Set('في من على عن الى إلى انا أنا انت إنت هو هي ده دي دا دى ايه إيه اي أي ازاي إزاي كيف هل لو يا مش مو عايز عاوز ممكن اقدر أقدر عشان علشان بس طيب و او أو ما لا اللي الي التي الذي كده كدا ليه لماذا امتى إمتى متى فين اين أين عندي عندى معايا بتاع بتاعي بتاعتي اعمل أعمل محتاج محتاجه عايزه عاوزه حاجه حاجة شويه سمحت الموقع موقع ابغي'.split(' ').map(w => w));
+  const arNorm = (t) => String(t || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\p{L}\p{N}\s]/gu, ' ');
+  const arStem = (w) => { let x = w; if (x.length > 4 && x.startsWith('ال')) x = x.slice(2); if (x.length > 4 && /^(وال|بال|كال|فال|لل)/.test(x)) x = x.slice(3); else if (x.length > 3 && /^[وبفل]/.test(x)) x = x.slice(1);
+    if (x.length > 4) x = x.replace(/(هما|كما|كم|هم|ها|نا|ات|ين|ون|يه|ته)$/, ''); if (x.length > 3) x = x.replace(/[هيت]$/, ''); return x; };
+  const arTokens = (t) => arNorm(t).split(/\s+/).filter(w => w && !AR_STOP.has(w) && w.length > 1).map(arStem).filter(w => w.length > 1);
+  function faqMatch(q) {
+    const qt = arTokens(q); if (!qt.length) return [];
+    const has = (tok, set) => set.some(w => w === tok || (tok.length > 3 && w.length > 3 && (w.startsWith(tok) || tok.startsWith(w))));
+    return (db.settings.faq || []).map((f, i) => {
+      const qs_ = arTokens(f.q), ks = arTokens(f.k || ''); let sc = 0;
+      let hit = 0; qt.forEach(t => { const a = has(t, ks), b = has(t, qs_); if (a) sc += 2; if (b) sc += 1.5; if (a || b) hit++; });
+      return { i, f, score: sc / Math.sqrt(Math.max(2, qt.length)), cover: hit / qt.length };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+  }
+  function personalAnswer(q, u) {
+    if (!u || u.role !== 'STUDENT') return null; const t = arNorm(q);
+    if (/(اشتراكي|باقتي|اشتراك بتاعي|الاشتراك بتاعي|الباقه بتاعتي)/.test(t) && /(ينتهي|تنتهي|خلص|ينتهى|فاضل|لحد|امتي)/.test(t)) {
+      const subs = db.subscriptions.filter(s => s.userId === u.id && s.status === 'ACTIVE');
+      if (!subs.length) return 'معندكش اشتراك نشط دلوقتي يا بني. تقدر تشترك من صفحة «الباقات».';
+      return subs.map(s => `اشتراكك في ${find('packages', s.packageId)?.name || 'الباقة'} شغال لحد ${fmtDate(s.endAt)}.`).join(' ');
+    }
+    if (/(دفعت|حولت|دفعتي|ايصالي|فلوسي|الدفعه بتاعتي|التحويل بتاعي)/.test(t) && /(حاله|اتقبل|وصل|اتراجع|اتفعل|فين|اتاخر|لسه)/.test(t)) {
+      const p = db.payments.filter(x => x.userId === u.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+      if (!p) return 'ملقتش أي دفعة باسمك لسه.';
+      const st = { PENDING: 'لسه تحت المراجعة، والمدرب هيراجعها قريب', APPROVED: 'اتقبلت واشتراكك اتفعّل 🎉', REJECTED: `اترفضت${p.rejectionReason ? ` والسبب: ${p.rejectionReason}` : ''}` }[p.status] || p.status;
+      return `آخر دفعة ليك (${fmtMoney(p.amount)} بتاريخ ${fmtDate(p.createdAt)}) ${st}.`;
+    }
+    if (/(نقط|نقاط|ترتيب|مركز|سباق)/.test(t) && /(كام|بتاعي|عندي|انا|مركزي|ترتيبي|نقطي|نقاطي)/.test(t)) {
+      const list = rankList('all'); const i = list.findIndex(r => r.u.id === u.id);
+      return `معاك ${fmtNum(list[i]?.pts || 0)} نقطة، وترتيبك ${fmtNum(i + 1)} من ${fmtNum(list.length)} في السباق. ${i > 0 ? `فاضلك ${fmtNum(list[i - 1].pts - list[i].pts + 1)} نقطة وتعدّي اللي قدامك!` : 'إنت الأول، حافظ على مكانك 👑'}`;
+    }
+    return null;
+  }
+  const waLink = () => { const n = String(db.settings.whatsapp || '').replace(/\D/g, ''); return n.length >= 10 && !/^20?10{7,}$/.test(n) ? `https://wa.me/${n}` : null; };
+  route('GET', '/api/guide/suggest', (ctx) => {
+    const faq = db.settings.faq || []; const p = String(ctx.query.path || '/');
+    const pref = p.startsWith('/race') ? /نقط|قفوز/ : p.startsWith('/checkout') || p.startsWith('/packages') ? /اشترك|دفع|تفعيل|ترقي/ : p.startsWith('/me') ? /فيديو|محاضر|شهاد|مسابق|نقط/ : null;
+    const ranked = faq.map((f, i) => ({ f, i, s: pref && pref.test(arNorm(f.q)) ? 0 : 1 })).sort((a, b) => a.s - b.s || a.i - b.i);
+    return { suggestions: ranked.slice(0, 5).map(x => x.f.q), whatsapp: waLink(), coach: db.settings.coachName || '' };
+  });
+  route('POST', '/api/guide/ask', rateMw('guide', 30, 60e3), body([{ key: 'q', label: 'السؤال', type: 'text', required: true, min: 2, max: 400 }]), (ctx) => {
+    const mine = personalAnswer(ctx.data.q, ctx.user); if (mine) return { answer: mine, matched: true, related: [] };
+    const m = faqMatch(ctx.data.q);
+    if (m.length && m[0].score >= 1 && m[0].cover >= .5) return { answer: m[0].f.a, question: m[0].f.q, matched: true, related: m.slice(1, 4).filter(x => x.score >= .7).map(x => x.f.q), whatsapp: /تواصل|واتساب|المدرب/.test(m[0].f.q) ? waLink() : null };
+    return { matched: false, answer: 'السؤال ده لسه مش عندي إجابته يا بني. تحب أوصّله للمدرب؟', related: m.slice(0, 3).map(x => x.f.q), whatsapp: waLink() };
+  });
+  route('POST', '/api/guide/forward', rateMw('guidefwd', 5, 60e3), body([{ key: 'q', label: 'السؤال', type: 'text', required: true, min: 2, max: 400 }, { key: 'name', label: 'الاسم', type: 'text', max: 80 }, { key: 'contact', label: 'رقم للتواصل', type: 'text', max: 40 }]), (ctx) => tx(() => {
+    const row = { id: uid('gq_'), text: ctx.data.q, name: ctx.user?.name || ctx.data.name || 'زائر', contact: ctx.user?.phone || ctx.data.contact || '', userId: ctx.user?.id || null, status: 'NEW', reply: '', createdAt: nowISO() };
+    db.guideQuestions.unshift(row); if (db.guideQuestions.length > 500) db.guideQuestions.length = 500;
+    notify(adminIds(), { title: 'سؤال جديد لجدو 💬', body: `${row.name}: ${row.text.slice(0, 120)}`, link: '#/admin/r/guideQuestions', type: 'INFO' });
+    return { ok: true, canReply: !!row.userId };
+  }));
 
   /* ------------------------- Points & Race ------------------------- */
   // كل النقاط تُحسب هنا على الخادم فقط — الواجهة لا ترسل قيمة نقاط أبدًا
@@ -1989,6 +2084,9 @@ const Server = (() => {
       impact: (row) => [['إشعارات مُرسلة ستُسحب من الطلاب', db.notifications.filter(n => n.broadcastId === row.id).length]],
       beforeDelete(ctx, row) { db.notifications = db.notifications.filter(n => n.broadcastId !== row.id); },
     },
+    guideQuestions: {
+      afterSave(ctx, row, isCreate, before) { if (!isCreate && row.reply && row.reply !== before?.reply) { row.status = 'ANSWERED'; if (row.userId) notify([row.userId], { title: 'المدرب رد على سؤالك 💬', body: `«${row.text.slice(0, 60)}» — ${row.reply}`, link: '#/me/notifications', type: 'INFO' }); persist(); } },
+    },
     reviews: { impact: () => [] },
   };
 
@@ -2160,7 +2258,7 @@ const Server = (() => {
   // Settings & Layout
   route('GET', '/api/admin/settings', adminMw, () => ({ ...db.settings }));
   route('PUT', '/api/admin/settings', adminMw, body(SETTINGS_FIELDS, { partial: true }), (ctx) => tx(() => {
-    const b = { ...db.settings }; const faq = Array.isArray(ctx.body?.faq) ? ctx.body.faq.filter(x => x && x.q && x.a).map(x => ({ q: String(x.q).slice(0, 200), a: String(x.a).slice(0, 2000) })) : b.faq;
+    const b = { ...db.settings }; const faq = Array.isArray(ctx.body?.faq) ? ctx.body.faq.filter(x => x && x.q && x.a).map(x => ({ q: String(x.q).slice(0, 200), a: String(x.a).slice(0, 2000), k: String(x.k || '').slice(0, 300), h: x.h !== false })) : b.faq;
     ['coachImageFileId', 'heroImageFileId'].forEach(k => { if (ctx.data[k]) attachFiles('settings', 'site', { visibility: 'public', label: k }, ctx.data[k]); });
     db.settings = { ...db.settings, ...ctx.data, faq }; audit(ctx, 'SETTINGS_UPDATE', 'settings', 'site', b, db.settings); return db.settings;
   }));
@@ -2287,14 +2385,31 @@ const Server = (() => {
     if (!db || !db._meta || db._meta.version !== 5) { db = emptyDB(); if (IS_DEV) await seed(); persist(); }
     TABLES.forEach(t => { if (!Array.isArray(db[t])) db[t] = []; });
   }
-  return { init, handle, storage };
+  return { init, handle, storage, __edge: { get: () => db, set: (d) => { db = d; TABLES.forEach(t => { if (!Array.isArray(db[t])) db[t] = []; }); }, dirty: () => dirty, clean: () => { dirty = false; }, fresh: () => emptyDB() } };
 })();
 
 /* =====================================================================
    FRONTEND — API client, state, UI kit, router
    ===================================================================== */
+// الاتصال بالخادم الحقيقي (Supabase Edge Function)
+async function remoteHandle(method, url, body) {
+  const headers = {}; const tok = ls.get(CONFIG.SESSION_KEY); if (tok) headers.Authorization = 'Bearer ' + tok;
+  let payload;
+  if (body !== undefined && body !== null) {
+    if (Object.values(body).some(v => v instanceof Blob)) { payload = new FormData(); Object.entries(body).forEach(([k, v]) => { if (v instanceof Blob) payload.append(k, v, v.name || 'file'); else if (v != null) payload.append(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); }); }
+    else { headers['Content-Type'] = 'application/json'; payload = JSON.stringify(body); }
+  }
+  let r; try { r = await fetch(CONFIG.API_BASE + url, { method, headers, body: payload }); } catch { return { status: 0, body: { error: { code: 'NETWORK', message: 'تعذر الاتصال بالخادم. اتأكد من الإنترنت وحاول تاني' } } }; }
+  const sid = r.headers.get('x-qafza-session'); if (sid !== null) { if (sid) ls.set(CONFIG.SESSION_KEY, sid); else ls.del(CONFIG.SESSION_KEY); }
+  let b; try { b = await r.json(); } catch { b = { error: { code: 'BAD_RESPONSE', message: 'رد غير متوقع من الخادم، حاول تاني' } }; }
+  return { status: r.status, body: b };
+}
+async function fetchStorage(url) {
+  if (!CONFIG.API_BASE) return Server.storage(url);
+  const r = await fetch(CONFIG.API_BASE + url); if (!r.ok) throw new Error('تعذر تحميل الملف'); return r.blob();
+}
 async function api(method, url, body) {
-  const r = await Server.handle(method, url, body);
+  const r = CONFIG.API_BASE ? await remoteHandle(method, url, body) : await Server.handle(method, url, body);
   if (r.status >= 400) { const e = new Error(r.body.error.message); e.status = r.status; e.code = r.body.error.code; e.details = r.body.error.details; throw e; }
   return r.body.data;
 }
@@ -2317,10 +2432,10 @@ const PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://w
 const mediaCache = new Map();
 function fileObjectUrl(fid) {
   if (mediaCache.has(fid)) return mediaCache.get(fid);
-  const p = (async () => { const { url } = await GET(`/api/files/${fid}/url`); const blob = await Server.storage(url); return URL.createObjectURL(blob); })();
+  const p = (async () => { const { url } = await GET(`/api/files/${fid}/url`); const blob = await fetchStorage(url); return URL.createObjectURL(blob); })();
   mediaCache.set(fid, p); p.catch(() => mediaCache.delete(fid)); return p;
 }
-async function urlObjectUrl(url) { const blob = await Server.storage(url); return URL.createObjectURL(blob); }
+async function urlObjectUrl(url) { const blob = await fetchStorage(url); return URL.createObjectURL(blob); }
 const img = (fid, alt = '', cls = '', fallback = '') => fid ? `<img data-fid="${esc(fid)}" src="${PH}" alt="${esc(alt)}" class="${cls}" loading="lazy">` : (fallback || `<div class="${cls}" style="display:grid;place-items:center;height:100%;background:var(--surface2);color:var(--faint);font-size:1.6rem">◇</div>`);
 function hydrateMedia(root = document) {
   $$('img[data-fid]:not([data-loaded])', root).forEach(el => { el.dataset.loaded = '1'; fileObjectUrl(el.dataset.fid).then(u => { el.src = u; }).catch(() => { el.alt = 'تعذر تحميل الصورة'; }); });
@@ -2527,7 +2642,7 @@ const SECTION_RENDER = {
   gallery: (s, h) => `<section class="sec" id="sec-gallery"><div class="container">${secHead(s, '<a class="btn btn-ghost" href="#/gallery">المعرض ←</a>')}${h.albums.length ? `<div class="grid g3">${h.albums.slice(0, s.limit).map(albumCard).join('')}</div>` : empty('لا توجد مجموعات صور')}</div></section>`,
   contests: (s, h) => `<section class="sec alt" id="sec-contests"><div class="container">${secHead(s, State.user ? '<a class="btn btn-ghost" href="#/me/contests">مسابقاتي ←</a>' : '')}${h.contests.length ? `<div class="grid g3">${h.contests.slice(0, s.limit).map(c => `<div class="card reveal"><div class="card-media">${img(c.imageFileId, c.title)}</div><div class="row between">${badge(c.status, 'contestStatus')}<span class="badge">${esc(ENUMS.contestType[c.type])}</span></div><h3 class="mt1" style="font-size:1.1rem">${esc(c.title)}</h3><div class="xs muted">📅 ${fmtDate(c.startAt)} ← ${fmtDate(c.endAt)}</div>${new Date(c.startAt) > new Date() ? `<div class="cd-chip mt1"><svg class="cd-clock" viewBox="-12 -12 24 24" width="22" height="22" aria-hidden="true"><circle r="10" fill="#FFFDF5" stroke="#2A1F5C" stroke-width="2"/><line class="hand" x1="0" y1="0" x2="0" y2="-7" stroke="#7B4DFF" stroke-width="2" stroke-linecap="round"/></svg><span>تبدأ بعد</span>${countdownHtml(c.startAt, false)}</div>` : ''}${c.prizes ? `<div class="small mt1" style="white-space:pre-line">🎁 ${esc(c.prizes.split('\n')[0])}</div>` : ''}<a class="btn btn-sm mt2" href="#/me/contests/${c.id}">التفاصيل والمشاركة</a></div>`).join('')}</div>` : empty('لا توجد مسابقات حاليًا')}</div></section>`,
   achievements: (s, h) => h.achievements.length ? `<section class="sec" id="sec-achievements"><div class="container">${secHead(s)}<div class="photo-grid">${h.achievements.slice(0, s.limit).map(p => photoTile(p, 'ach')).join('')}</div></div></section>` : '',
-  faq: (s, h) => h.settings.faq?.length ? `<section class="sec alt" id="sec-faq"><div class="container" style="max-width:820px">${secHead(s)}<div class="faq">${h.settings.faq.map(f => `<details><summary>${esc(f.q)}</summary><p class="muted mb2" style="margin-bottom:0">${esc(f.a)}</p></details>`).join('')}</div></div></section>` : '',
+  faq: (s, h) => h.settings.faq?.some(f => f.h !== false) ? `<section class="sec alt" id="sec-faq"><div class="container" style="max-width:820px">${secHead(s)}<div class="faq">${h.settings.faq.filter(f => f.h !== false).map(f => `<details><summary>${esc(f.q)}</summary><p class="muted mb2" style="margin-bottom:0">${esc(f.a)}</p></details>`).join('')}</div></div></section>` : '',
   footer: (s, h) => `<footer class="site" id="sec-footer"><div class="container grid g3"><div>${logoHtml(h.settings.siteName)}<p class="muted small mt2">${esc(h.settings.tagline)}</p></div><div><h4>${esc(s.title)}</h4><div class="col small muted">${h.settings.email ? `<a href="mailto:${esc(h.settings.email)}">✉️ ${esc(h.settings.email)}</a>` : ''}${h.settings.whatsapp ? `<a href="https://wa.me/${esc(h.settings.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">💬 ${esc(h.settings.whatsapp)}</a>` : ''}</div></div><div><h4>روابط</h4><div class="col small muted">${(h.layout.nav || []).filter(n => n.visible).map(n => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join('')}</div></div></div></footer>`,
   cta: (s) => `<a class="cta-band" href="#/packages" aria-label="${esc(s.title)}" data-cursor="اشترك"><div class="mq-track">${Array.from({ length: 8 }, () => `<span>${esc(s.title)}</span>`).join('')}</div></a>`,
   custom: (s) => `<section class="sec" id="sec-${esc(s.id)}"><div class="container">${secHead(s)}<div class="card" style="white-space:pre-line">${esc(s.body)}</div></div></section>`,
@@ -2562,7 +2677,7 @@ const REGISTER_FIELDS = [{ key: 'name', label: 'الاسم', type: 'text', requi
 const regForm = (form, btn) => `<form data-form="${form}" novalidate>${REGISTER_FIELDS.map(f => `<div class="field" data-field="${f.key}"><label>${f.label}${f.required ? ' <span class="req">*</span>' : ''}</label><input class="input" name="${f.key}" type="${f.type === 'text' ? 'text' : f.type}" ${f.key === 'password' ? 'autocomplete="new-password"' : ''}></div>`).join('')}<button class="btn btn-primary btn-lg" style="width:100%" type="submit">${btn}</button></form>`;
 page('/register', async () => State.user ? (go('#/me'), '') : `<div class="auth-wrap"><div class="card auth-card reveal"><h2>إنشاء حساب</h2><p class="muted small">ابدأ رحلتك مع قفزة</p>${regForm('register', 'إنشاء الحساب')}<p class="small center mt2">لديك حساب؟ <a href="#/login" style="color:var(--primary)">سجّل الدخول</a></p></div></div>`, { noFooter: true });
 Forms.register = async (f) => { const d = formObj(f); const v = validate(REGISTER_FIELDS, d, { isCreate: true }); if (!v.ok) { showFormErrors(f, v.errors); return; } await POST('/api/auth/register', d); await refreshAuth(); toast('تم إنشاء حسابك بنجاح'); go('#/packages'); };
-page('/setup', async () => { const s = await GET('/api/setup/status'); if (!s.needsSetup) { go('#/login'); return ''; } return `<div class="auth-wrap"><div class="card auth-card"><h2>إعداد المنصة</h2><p class="muted small">إنشاء حساب المدير الأول (يظهر مرة واحدة فقط).</p>${regForm('setup', 'إنشاء حساب المدير')}</div></div>`; }, { noFooter: true });
+page('/setup', async () => { const s = await GET('/api/setup/status'); if (!s.needsSetup) { go('#/login'); return ''; } return `<div class="auth-wrap"><div class="card auth-card"><h2>إعداد المنصة</h2><p class="muted small">إنشاء حساب المدير الأول (يظهر مرة واحدة فقط).</p>${s.needsCode ? '<div class="banner info small mb2">اكتب كود الإعداد اللي وصلك، عشان محدش غيرك يقدر ينشئ حساب المدير.</div>' : ''}${s.needsCode ? regForm('setup', 'إنشاء حساب المدير').replace(/(<button[^>]*type="submit")/, '<div class="field" data-field="setupCode"><label for="f-setupCode">كود الإعداد <span class="req">*</span></label><input class="input" id="f-setupCode" name="setupCode" required autocomplete="off" dir="ltr"></div>$1') : regForm('setup', 'إنشاء حساب المدير')}</div></div>`; }, { noFooter: true });
 Forms.setup = async (f) => { const d = formObj(f); const v = validate(REGISTER_FIELDS, d, { isCreate: true }); if (!v.ok) { showFormErrors(f, v.errors); return; } await POST('/api/setup/admin', d); await refreshAuth(); toast('تم إعداد المنصة'); go('#/admin'); };
 
 /* ------------------------------ Checkout ------------------------------ */
@@ -3381,11 +3496,61 @@ function authReact(cls, ms) { const b = $('.auth-art .bunny'); if (!b) return; b
     document.body.appendChild(k); setTimeout(() => k.classList.add('q-out'), 1700); setTimeout(() => k.remove(), 2100); };
 }
 
+/* ---------------------- جدو بيرد: شات بأسئلة محفوظة ---------------------- */
+const GChat = (() => {
+  let root = null, sugg = null; const KEY = 'qafza_gchat';
+  const hist = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch { return []; } };
+  const save = (h) => { try { sessionStorage.setItem(KEY, JSON.stringify(h.slice(-30))); } catch { } };
+  const pathNow = () => (location.hash.slice(1) || '/').split('?')[0];
+  const bubble = (m) => m.from === 'me' ? `<div class="gc-msg me"><p>${esc(m.text)}</p></div>`
+    : `<div class="gc-msg gp-m"><span class="gc-av">${gSvg({ size: 34, label: '' })}</span><div><p>${esc(m.text)}</p>${m.chips?.length ? `<div class="gc-chips">${m.chips.map(c => `<button type="button" class="chip" data-gc="ask" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}${m.fwd ? `<div class="gc-chips"><button type="button" class="btn btn-sm btn-primary" data-gc="fwd" data-q="${esc(m.fwd)}">وصّل السؤال للمدرب</button>${m.wa ? `<a class="btn btn-sm" href="${esc(m.wa)}" target="_blank" rel="noopener">كلّم المدرب واتساب</a>` : ''}</div>` : (m.wa ? `<div class="gc-chips"><a class="btn btn-sm" href="${esc(m.wa)}" target="_blank" rel="noopener">كلّم المدرب واتساب</a></div>` : '')}</div></div>`;
+  function draw() { const box = $('.gc-body', root); box.innerHTML = hist().map(bubble).join(''); box.scrollTop = box.scrollHeight; }
+  function push(m) { const h = hist(); h.push(m); save(h); draw(); }
+  async function open() {
+    Guide.close(); if (root) { $('.gc-input', root)?.focus(); return; }
+    root = document.createElement('div'); root.id = 'gchat'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'اسأل جدو قفّوز');
+    root.innerHTML = `<div class="gc-head"><span class="gc-face">${gSvg({ size: 48, label: '' })}</span><div class="grow"><b class="h-font">جدو قفّوز</b><div class="xs muted">بيرد على أسئلتك عن الموقع</div></div><button type="button" class="icon-btn" data-gc="close" aria-label="إغلاق">✕</button></div>
+      <div class="gc-body" aria-live="polite"></div><div class="gc-tools"></div>
+      <form class="gc-form" data-gc-form><input class="input gc-input" maxlength="400" placeholder="اكتب سؤالك هنا…" aria-label="سؤالك لجدو" autocomplete="off"><button class="btn btn-primary" type="submit" aria-label="إرسال">إرسال</button></form>`;
+    document.body.appendChild(root); requestAnimationFrame(() => root.classList.add('in'));
+    root.addEventListener('click', onClick); root.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.gc-input', root); const q = i.value.trim(); if (q) { i.value = ''; ask(q); } });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    if (!hist().length) push({ from: 'gp', text: State.user ? `أهلًا يا ${State.user.name.split(' ')[0]}! أنا جدو قفّوز. اسألني عن أي حاجة في الموقع، أو اختار سؤال من تحت.` : 'أهلًا بيك يا بني! أنا جدو قفّوز. اسألني عن الاشتراك أو الدفع أو أي حاجة في الموقع.' }); else draw();
+    try { sugg = await GET('/api/guide/suggest' + qs({ path: pathNow() })); } catch { sugg = { suggestions: [] }; }
+    const set = GUIDE_HELP.find(([p]) => pathNow() === p || (p !== '/' && pathNow().startsWith(p)))?.[2];
+    $('.gc-tools', root).innerHTML = `${set ? `<button type="button" class="chip chip-tour" data-gc="tour" data-set="${set}">🧭 فرّجني على الصفحة</button>` : ''}${(sugg.suggestions || []).map(q => `<button type="button" class="chip" data-gc="ask" data-q="${esc(q)}">${esc(q)}</button>`).join('')}`;
+    setTimeout(() => $('.gc-input', root)?.focus({ preventScroll: true }), 80);
+  }
+  function close() { if (!root) return; const r = root; root = null; r.classList.remove('in'); setTimeout(() => r.remove(), 280); }
+  async function ask(q) {
+    push({ from: 'me', text: q }); const box = $('.gc-body', root);
+    box.insertAdjacentHTML('beforeend', `<div class="gc-msg gp-m typing"><span class="gc-av">${gSvg({ size: 34, label: '' })}</span><div><p><i></i><i></i><i></i></p></div></div>`); box.scrollTop = box.scrollHeight;
+    try {
+      const [r] = await Promise.all([POST('/api/guide/ask', { q }), sleep(650)]);
+      $('.typing', root)?.remove();
+      push({ from: 'gp', text: r.answer, chips: r.related || [], fwd: r.matched ? null : q, wa: r.whatsapp || null });
+    } catch (e) { $('.typing', root)?.remove(); push({ from: 'gp', text: e.message || 'حصلت مشكلة، جرّب تاني كمان شوية.' }); }
+  }
+  async function forward(btn) {
+    const q = btn.dataset.q; let extra = {};
+    if (!State.user) { const c = prompt('اكتب رقمك أو بريدك عشان المدرب يرد عليك (اختياري):') || ''; extra = { contact: c.slice(0, 40) }; }
+    setBusy(btn, true);
+    try { const r = await POST('/api/guide/forward', { q, ...extra }); btn.closest('.gc-chips')?.remove(); push({ from: 'gp', text: r.canReply ? 'وصّلت سؤالك للمدرب ✅ ولما يرد هيوصلك إشعار.' : 'وصّلت سؤالك للمدرب ✅ وهيتواصل معاك على البيانات اللي كتبتها.' }); }
+    catch (e) { toastErr(e); } finally { setBusy(btn, false); }
+  }
+  function onClick(e) {
+    const b = e.target.closest('[data-gc]'); if (!b) return; const a = b.dataset.gc;
+    if (a === 'close') close(); else if (a === 'ask') ask(b.dataset.q); else if (a === 'fwd') forward(b); else if (a === 'tour') { close(); Guide.tour(b.dataset.set); }
+  }
+  return { open, close };
+})();
+Actions['guide-ask'] = () => GChat.open();
+
 /* ============================== ADMIN UI ============================== */
 const ADMIN_NAV = [
   ['/admin', '📊', 'Dashboard'], ['/admin/r/students', '👥', 'الطلاب'], ['/admin/r/packages', '💎', 'الباقات'], ['/admin/r/courses', '📚', 'الكورسات'],
   ['/admin/r/lectures', '🗓️', 'المحاضرات'], ['/admin/r/videos', '🎬', 'الفيديوهات المسجلة'], ['/admin/r/contests', '🏆', 'المسابقات'], ['/admin/r/albums', '🖼️', 'معرض الصور'],
-  ['/admin/r/reviews', '⭐', 'آراء الطلاب', 'reviews'], ['/admin/r/payments', '💳', 'المدفوعات', 'payments'], ['/admin/r/broadcasts', '🔔', 'الإشعارات'], ['/admin/settings', '🛠️', 'إعدادات الموقع'],
+  ['/admin/r/reviews', '⭐', 'آراء الطلاب', 'reviews'], ['/admin/r/payments', '💳', 'المدفوعات', 'payments'], ['/admin/r/broadcasts', '🔔', 'الإشعارات'], ['/admin/r/guideQuestions', '💬', 'أسئلة لجدو'], ['/admin/settings', '🛠️', 'إعدادات الموقع'],
   ['/admin/r/paymentMethods', '⚙️', 'إعدادات الدفع'], ['/admin/layout', '🧩', 'ترتيب الصفحة الرئيسية'],
 ];
 const ADMIN_TOOLS = [['/admin/audit', '🧾', 'سجل التدقيق'], ['/admin/docs', '📘', 'التوثيق التقني'], ['/', '🌐', 'عرض الموقع']];
@@ -3663,12 +3828,12 @@ page('/admin/settings', async () => {
   const group = (title, keys) => `<div class="card mb2"><h3 class="mt0">${title}</h3><div class="grid g2">${SETTINGS_FIELDS.filter(f => keys.includes(f.key)).map(f => renderField(f, s[f.key], {})).join('')}</div></div>`;
   return `<div class="page-head"><h1>🛠️ إعدادات الموقع</h1><button class="btn btn-primary" type="submit" form="settings-form">حفظ الإعدادات</button></div><form id="settings-form" data-form="settings" novalidate>
    ${group('الهوية', ['siteName', 'tagline', 'heroImageFileId'])}${group('المدرب', ['coachName', 'coachTitle', 'coachBio', 'coachImageFileId'])}${group('التواصل', ['email', 'whatsapp', 'facebook', 'youtube', 'instagram', 'footerText'])}${group('الحركة والأنيميشن', ['animations'])}${group('آراء الطلاب', ['reviewsAllowEdit', 'reviewsMaxPerStudent'])}${group('النقاط والسباق', ['pointsVideo', 'pointsCourse', 'pointsContest', 'pointsWinner', 'pointsReview', 'pointsDaily', 'pointsDailyVideoCap'])}${group('زينة المناسبات', ['season'])}
-   <div class="card"><div class="row between"><h3 class="mt0">الأسئلة الشائعة</h3><button type="button" class="btn btn-sm" data-action="faq-add">+ سؤال</button></div><div id="faq-list" class="col mt2">${(s.faq || []).map(faqRow).join('')}</div></div></form>`;
+   <div class="card"><div class="row between"><h3 class="mt0">الأسئلة الشائعة وإجابات جدو</h3><button type="button" class="btn btn-sm" data-action="faq-add">+ سؤال</button></div><div id="faq-list" class="col mt2">${(s.faq || []).map(faqRow).join('')}</div></div></form>`;
 }, A);
-const faqRow = (f = { q: '', a: '' }) => `<div class="card faq-row" style="background:var(--surface2);padding:.8rem"><div class="row"><input class="input grow" data-q placeholder="السؤال" value="${esc(f.q)}"><button type="button" class="btn btn-sm btn-danger" data-action="faq-del" aria-label="حذف">🗑</button></div><textarea class="input mt1" data-a placeholder="الإجابة">${esc(f.a)}</textarea></div>`;
+const faqRow = (f = { q: '', a: '', k: '', h: true }) => `<div class="card faq-row" style="background:var(--surface2);padding:.8rem"><div class="row"><input class="input grow" data-q placeholder="السؤال" aria-label="السؤال" value="${esc(f.q)}"><button type="button" class="btn btn-sm btn-danger" data-action="faq-del" aria-label="حذف">🗑</button></div><textarea class="input mt1" data-a placeholder="الإجابة (جدو هيرد بيها)" aria-label="الإجابة">${esc(f.a)}</textarea><div class="row mt1 wrap"><input class="input grow" data-k placeholder="كلمات بيكتبها الطلاب (مثال: باسورد نسيت دخول)" aria-label="كلمات مفتاحية" value="${esc(f.k || '')}"><label class="row small" style="gap:.4rem"><input type="checkbox" data-h ${f.h !== false ? 'checked' : ''}> يظهر في الرئيسية</label></div></div>`;
 Actions['faq-add'] = () => $('#faq-list').insertAdjacentHTML('beforeend', faqRow());
 Actions['faq-del'] = (el) => el.closest('.faq-row').remove();
-Forms.settings = async (f) => { const data = collectForm(f, SETTINGS_FIELDS); const v = validate(SETTINGS_FIELDS, data, { partial: true }); if (!v.ok) { showFormErrors(f, v.errors); return; } data.faq = $$('.faq-row', f).map(r => ({ q: $('[data-q]', r).value.trim(), a: $('[data-a]', r).value.trim() })).filter(x => x.q && x.a); await PUT('/api/admin/settings', data); invalidate(); toast('تم حفظ الإعدادات'); };
+Forms.settings = async (f) => { const data = collectForm(f, SETTINGS_FIELDS); const v = validate(SETTINGS_FIELDS, data, { partial: true }); if (!v.ok) { showFormErrors(f, v.errors); return; } data.faq = $$('.faq-row', f).map(r => ({ q: $('[data-q]', r).value.trim(), a: $('[data-a]', r).value.trim(), k: $('[data-k]', r)?.value.trim() || '', h: !!$('[data-h]', r)?.checked })).filter(x => x.q && x.a); await PUT('/api/admin/settings', data); invalidate(); toast('تم حفظ الإعدادات'); };
 
 /* ------------------------------ Layout builder ------------------------------ */
 const SECTION_NAMES = { cta: 'شريط دعوة متحرك', hero: 'Hero', about: 'نبذة عن المدرب', programs: 'البرامج التعليمية', packages: 'الباقات', lectures: 'المحاضرات القادمة', videos: 'الفيديوهات المسجلة', reviews: 'آراء الطلاب', gallery: 'معرض الصور', contests: 'المسابقات', achievements: 'إنجازات الطلاب', faq: 'الأسئلة الشائعة', footer: 'Footer', custom: 'قسم مخصص' };
@@ -4045,7 +4210,7 @@ page('/admin/docs', async (p, q) => {
 (async function boot() {
   document.documentElement.dataset.theme = State.theme;
   try {
-    await Server.init();
+    if (!CONFIG.API_BASE) await Server.init();
     await refreshAuth();
     if (!IS_DEV) { const s = await GET('/api/setup/status'); if (s.needsSetup && !location.hash.startsWith('#/setup')) location.hash = '#/setup'; }
     await render();
