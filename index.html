@@ -749,6 +749,37 @@ html:not(.motion-on) .cer-ov .curtain{display:none}
 .typing p{display:flex;gap:4px;padding:.8rem .9rem}.typing i{width:7px;height:7px;border-radius:50%;background:#9B8FD6;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 @media(max-width:640px){#gchat{inset:auto .5rem .5rem .5rem;width:auto;height:min(78vh,620px)}}
+
+/* زينة المناسبات */
+.pub-header{position:relative}
+.garland{position:absolute;top:100%;left:0;right:0;height:120px;pointer-events:none;z-index:40;overflow:visible}
+.g-rope{position:absolute;inset:0 0 auto 0;width:100%;height:40px}
+.garland .gl,.garland .gsign,.garland .gflag{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.garland .gstr{display:block;width:1.5px;height:var(--drop,20px);background:#C9A227}
+.garland .gl .lan{filter:drop-shadow(0 4px 10px rgba(255,209,102,.35))}
+.garland .lglow{position:absolute;bottom:4px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.45;mix-blend-mode:screen}
+.garland .gsign em{font-style:normal;font-family:var(--font-h);font-weight:800;font-size:.95rem;background:linear-gradient(135deg,#FFD166,#FFB84D);color:#2A1F5C;border:2px solid #2A1F5C;border-radius:10px;padding:.2rem .8rem;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.garland .gsign .gstr{height:14px}
+.garland .gstar{position:absolute;color:#FFE9A8;font-size:.8rem;opacity:.8}
+.garland .gflag{width:0;height:0;border-inline:12px solid transparent;border-top:22px solid var(--c);margin-top:2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.garland .gbal{position:absolute;top:40px;width:28px;height:34px;border-radius:50% 50% 46% 46%;background:var(--c);border:2px solid #2A1F5C}
+.garland .gbal::after{content:'';position:absolute;top:100%;left:50%;width:1.5px;height:40px;background:var(--muted)}
+.garland .gbal.small{width:20px;height:25px;top:56px}
+.motion-on .garland .gl{animation:gSwing 3.2s ease-in-out infinite}
+.motion-on .garland .gsign{animation:gSwing 4.5s ease-in-out infinite}
+.motion-on .garland .lglow{animation:lanGlow 2.2s ease-in-out infinite}
+.motion-on .garland .gstar{animation:twinkle 2.6s ease-in-out infinite}
+.motion-on .garland .gflag{animation:gFlag 2.4s ease-in-out infinite}
+.motion-on .garland .gbal{animation:balloonF 3.4s ease-in-out infinite}
+@keyframes gSwing{0%,100%{transform:translateX(-50%) rotate(-6deg)}50%{transform:translateX(-50%) rotate(6deg)}}
+@keyframes gFlag{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(5deg) scaleY(.92)}}
+@keyframes lanGlow{0%,100%{opacity:.3;transform:scale(.9)}45%{opacity:.6;transform:scale(1.15)}55%{opacity:.4}}
+.motion-on .kq .lan-glow,.motion-on .bunny .lan-glow{animation:lanGlow 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.motion-on .kq .lan-sw,.motion-on .bunny .lan-sw{animation:qLanSw 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.motion-on .kq .bal-f,.motion-on .bunny .bal-f{animation:balloonF 3s ease-in-out infinite}
+@keyframes qLanSw{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+@media(max-width:640px){.garland .gl:nth-of-type(even),.garland .gflag:nth-of-type(odd),.garland .gstar{display:none}.garland .gsign em{font-size:.8rem}}
+@media(max-width:960px){.garland{height:100px}}
 </style>
 </head>
 <body>
@@ -3011,6 +3042,7 @@ function bunnySvg({ size = 220, scarf = '#7B4DFF', mood = 'open', cls = '', wave
     <ellipse cx="68" cy="124" rx="9" ry="6" fill="#FF9EC4" opacity=".8"/><ellipse cx="132" cy="124" rx="9" ry="6" fill="#FF9EC4" opacity=".8"/>
     ${mouth}${arms}
     <ellipse cx="76" cy="212" rx="18" ry="8" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/><ellipse cx="124" cy="212" rx="18" ry="8" fill="#F4F1FF" stroke="#2A1F5C" stroke-width="4"/>
+    ${seasonWear('k')}
   </svg>`;
 }
 
@@ -3545,6 +3577,61 @@ const GChat = (() => {
   return { open, close };
 })();
 Actions['guide-ask'] = () => GChat.open();
+
+/* ---------------------- زينة المناسبات ولبس الشخصيات ---------------------- */
+const curSeason = () => { const s = State.home?.settings?.season; return s && s !== 'none' ? s : ''; };
+const lanternSvg = (glass = '#FF9EC4', body = '#FFD166', w = 26) => `<svg class="lan" width="${w}" height="${Math.round(w * 1.8)}" viewBox="-14 -2 28 50" aria-hidden="true"><circle cx="0" cy="1" r="3" fill="none" stroke="${body}" stroke-width="2"/><path d="M-7 6 L7 6 L10 12 L-10 12 Z" fill="${body}" stroke="#2A1F5C" stroke-width="1.6"/><path d="M-10 12 L10 12 L12 22 L8 38 L-8 38 L-12 22 Z" fill="${body}" stroke="#2A1F5C" stroke-width="1.8" stroke-linejoin="round"/><path d="M-6 15 L6 15 L7.5 22 L5 34 L-5 34 L-7.5 22 Z" fill="${glass}" class="lan-glass"/><path d="M0 15 L0 34 M-7 22 L7 22" stroke="#2A1F5C" stroke-width="1" opacity=".5"/><path d="M-8 38 L8 38 L4 43 L-4 43 Z" fill="${body}" stroke="#2A1F5C" stroke-width="1.6"/><path d="M0 43 L0 48" stroke="${body}" stroke-width="2" stroke-linecap="round"/></svg>`;
+// لبس قفّوز (نفس إحداثيات رسمة الأرنب 200×240)
+function seasonWear(kind, { acc = [], small = false } = {}) {
+  const s = curSeason(); if (!s) return '';
+  if (kind === 'g') {
+    if (s === 'ramadan') return `<path d="M68 86 Q110 36 152 86 Q110 70 68 86 Z" fill="#FFFDF5" stroke="#2A1F5C" stroke-width="4" stroke-linejoin="round"/><path d="M80 78 Q110 62 140 78" stroke="#C9A227" stroke-width="2.5" fill="none" stroke-dasharray="3 4"/>
+      <path d="M204 128 L204 146" stroke="#C9A227" stroke-width="2"/><g class="rg lan-sw" transform="translate(204 146)"><circle r="16" fill="#FFD166" opacity=".35" class="lan-glow"/><g transform="scale(.8) translate(0 -2)">${lanternSvg().replace(/<svg[^>]*>|<\/svg>/g, '')}</g></g>`;
+    if (s === 'eid') return `<path d="M96 158 L110 166 L96 174 Z M124 158 L110 166 L124 174 Z" fill="#FF6B8B" stroke="#2A1F5C" stroke-width="3" stroke-linejoin="round"/><circle cx="110" cy="166" r="4.5" fill="#FFD166" stroke="#2A1F5C" stroke-width="2"/>
+      <g transform="rotate(14 132 40)"><path d="M118 62 L146 62 L132 16 Z" fill="#1FD1C1" stroke="#2A1F5C" stroke-width="3.5" stroke-linejoin="round"/><path d="M124 48 L140 48 M128 34 L136 34" stroke="#FFD166" stroke-width="4"/><circle cx="132" cy="15" r="6" fill="#FF9EC4" stroke="#2A1F5C" stroke-width="2.5"/></g>`;
+    return '';
+  }
+  if (s === 'ramadan') return `<path d="M88 150 a8 8 0 1 0 8 10 a6 6 0 1 1 -8 -10 Z" fill="#FFD166" stroke="#2A1F5C" stroke-width="1.5"/>${small ? '' : `<g class="rg lan-sw" transform="translate(30 168)"><circle r="20" fill="#FFD166" opacity=".3" class="lan-glow"/><g transform="translate(0 -18)">${lanternSvg('#FF9EC4', '#FFD166', 30).replace(/<svg[^>]*>|<\/svg>/g, '')}</g></g>`}`;
+  if (s === 'eid') {
+    const hat = acc.includes('cap') || acc.includes('cr') ? '' : `<g transform="rotate(-8 100 40)"><path d="M84 64 L116 64 L100 12 Z" fill="#FF9EC4" stroke="#2A1F5C" stroke-width="4" stroke-linejoin="round"/><path d="M89 50 L111 50 M94 34 L106 34" stroke="#FFD166" stroke-width="5"/><circle cx="100" cy="11" r="7" fill="#1FD1C1" stroke="#2A1F5C" stroke-width="3"/></g>`;
+    return hat + (small ? '' : `<path d="M150 170 Q162 120 168 74" stroke="#9B8FD6" stroke-width="2" fill="none"/><g class="rg bal-f"><ellipse cx="170" cy="56" rx="15" ry="18" fill="#1FD1C1" stroke="#2A1F5C" stroke-width="3"/><path d="M166 74 L174 74 L170 78 Z" fill="#1FD1C1" stroke="#2A1F5C" stroke-width="2"/><ellipse cx="164" cy="50" rx="4" ry="6" fill="#fff" opacity=".6"/></g>`);
+  }
+  return '';
+}
+{
+  const _k = kInner; kInner = (o = {}) => _k(o) + (o.noSeason ? '' : seasonWear('k', { acc: o.acc || [], small: o.shadow === false }));
+  const _g = gInner; gInner = (o = {}) => _g(o) + seasonWear('g');
+}
+// شريط الزينة تحت الهيدر
+function garlandHtml(s) {
+  const rope = '<svg class="g-rope" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q250 64 500 10 Q750 64 1000 4" stroke="#C9A227" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+  const yRope = (x) => { const u = (x % 50) / 50, a = x < 50 ? 4 : 10, b = x < 50 ? 10 : 4; return ((1 - u) ** 2 * a + 2 * u * (1 - u) * 64 + u ** 2 * b) ; };
+  if (s === 'ramadan') {
+    const L = [[5, 26], [14, 40], [23, 22], [33, 46], [42, 28], [58, 30], [67, 44], [77, 24], [86, 38], [95, 22]];
+    const C = [['#FF9EC4', '#FFD166'], ['#7FF0E5', '#FFD166'], ['#FFF1A8', '#C9A227'], ['#C7B5FF', '#FFD166']];
+    return `<div class="garland ramadan" aria-hidden="true">${rope}
+      ${L.map(([x, d], i) => `<span class="gl" style="left:${x}%;top:${yRope(x).toFixed(1)}px;--drop:${d}px;animation-delay:${(-i * .37).toFixed(2)}s"><i class="gstr"></i>${lanternSvg(C[i % 4][0], C[i % 4][1], i % 3 === 1 ? 30 : 24)}<b class="lglow" style="--c:${C[i % 4][0]}"></b></span>`).join('')}
+      <span class="gsign" style="left:50%;top:${yRope(50).toFixed(1)}px"><i class="gstr"></i><em>رمضان كريم 🌙</em></span>
+      ${[[9, 10], [28, 6], [37, 14], [62, 8], [72, 16], [91, 6]].map(([x, t], i) => `<span class="gstar" style="left:${x}%;top:${t + 18}px;animation-delay:${i * .5}s">✦</span>`).join('')}
+    </div>`;
+  }
+  if (s === 'eid') {
+    const cols = ['#FF9EC4', '#FFD166', '#1FD1C1', '#9B7BFF', '#7FE3A0'];
+    const flags = Array.from({ length: 24 }, (_, i) => { const x = 2 + i * 4.15; if (x > 44 && x < 56) return ''; return `<span class="gflag" style="left:${x.toFixed(2)}%;top:${yRope(x).toFixed(1)}px;--c:${cols[i % 5]};animation-delay:${(-i * .2).toFixed(1)}s"></span>`; }).join('');
+    return `<div class="garland eid" aria-hidden="true">${rope}${flags}<span class="gsign" style="left:50%;top:${yRope(50).toFixed(1)}px"><i class="gstr"></i><em>عيد سعيد 🎉</em></span>
+      <span class="gbal" style="left:3%;--c:#1FD1C1"></span><span class="gbal" style="right:4%;--c:#FF9EC4;animation-delay:-1.4s"></span><span class="gbal small" style="right:9%;--c:#FFD166;animation-delay:-.7s"></span></div>`;
+  }
+  return '';
+}
+{
+  const _after = window.QafzaAfter; window.QafzaAfter = (path, query, r) => {
+    $$('.season-deco').forEach(x => x.remove());
+    _after(path, query, r); $$('.season-deco').forEach(x => x.remove());
+    const s = curSeason(), hdr = $('.pub-header');
+    if (!hdr || r?.layout === 'admin' || !s) return;
+    if (!$('.garland', hdr)) hdr.insertAdjacentHTML('beforeend', garlandHtml(s));
+  };
+}
 
 /* ============================== ADMIN UI ============================== */
 const ADMIN_NAV = [
