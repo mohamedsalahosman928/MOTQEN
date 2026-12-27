@@ -803,7 +803,7 @@ const Server = (() => {
   const pubVideo = (v) => ({ id: v.id, title: v.title, description: v.description, coverFileId: v.coverFileId, courseId: v.courseId, courseTitle: find('courses', v.courseId)?.title, groupTitle: find('videoGroups', v.groupId)?.title, duration: v.duration });
   const pubContest = (c) => ({ id: c.id, title: c.title, description: c.description, imageFileId: c.imageFileId, startAt: c.startAt, endAt: c.endAt, type: c.type, prizes: c.prizes, status: c.status, terms: c.terms });
   const shortName = (n = '') => { const p = n.trim().split(/\s+/); return p.length > 1 ? `${p[0]} ${p[1][0]}.` : p[0]; };
-  const pubReview = (r) => { const u = find('users', r.userId); return { id: r.id, name: r.displayName || shortName(u?.name || 'طالب'), rating: r.rating, comment: r.comment, photoFileId: r.photoFileId || u?.avatarFileId || null, featured: r.featured, createdAt: r.createdAt }; };
+  const pubReview = (r) => { const u = find('users', r.userId); return { id: r.id, name: r.displayName || shortName(u?.name || 'طالب'), rating: r.rating, comment: r.comment, photoFileId: r.photoFileId || u?.avatarFileId || null, featured: r.featured, demo: !!r.demo, createdAt: r.createdAt }; };
   const achievementsAlbum = () => db.albums.find(a => a.system === 'ACHIEVEMENTS');
   route('GET', '/api/public/home', (ctx) => {
     const preview = ctx.query.preview === '1' && Access.isAdmin(ctx.user);
